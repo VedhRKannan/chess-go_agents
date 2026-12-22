@@ -18,8 +18,7 @@ __pycache__/
 .vscode/
 .idea/
 
-# Generated game artifacts (large: frames, gifs, mp4s)
-games/*/frames/
+# Generated game artifacts (frames are committed: GitHub Pages viewers need them)
 *.mp4
 *.gif
 *.log

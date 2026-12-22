@@ -1,0 +1,10 @@
+chess
+cairosvg
+pillow
+imageio[ffmpeg]
+numpy
+python-dotenv
+anthropic
+openai
+google-genai
+ipykernel

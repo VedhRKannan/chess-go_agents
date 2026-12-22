@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent A vs Agent B</title>
+<style>
+  :root { --bg:#18181b; --panel:#232327; --line:#3a3a40; --fg:#f0f0f0; --muted:#a0a0aa; --accent:#baca2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  .viewer { display:flex; gap:20px; padding:20px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+  .stage { width:min(640px, 100%); }
+  .stage img { width:100%; display:block; border-radius:6px; aspect-ratio:640/768; background:var(--panel); }
+  .controls { display:flex; gap:6px; align-items:center; margin-top:10px; }
+  button { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px;
+           padding:6px 10px; font:inherit; cursor:pointer; min-width:40px; }
+  button:hover { border-color:var(--muted); }
+  input[type=range] { flex:1; accent-color:var(--accent); min-width:60px; }
+  .counter { color:var(--muted); font-variant-numeric:tabular-nums; min-width:4.5em; text-align:right; }
+  .side { width:280px; max-width:100%; display:flex; flex-direction:column; gap:10px; }
+  .meta h1 { font-size:17px; margin:0 0 4px; }
+  .meta p { margin:0; color:var(--muted); }
+  .moves { position:relative; max-height:420px; overflow:auto; background:var(--panel); border-radius:6px; padding:6px 0;
+           display:grid; grid-template-columns:3em 1fr 1fr; align-content:start; }
+  .moves .n { color:var(--muted); text-align:right; padding:3px 8px; }
+  .moves .m { padding:3px 8px; margin:0 4px; cursor:pointer; border-radius:4px; }
+  .moves .m:hover { background:#2f2f35; }
+  .moves .m.cur { background:var(--accent); color:#111; font-weight:600; }
+  .comment { background:var(--panel); border-radius:6px; padding:10px; min-height:3em; color:var(--fg); }
+  .comment .who { color:var(--muted); font-size:13px; display:block; margin-bottom:2px; }
+  .links a { color:var(--muted); margin-right:12px; font-size:13px; }
+  .hint { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="viewer">
+  <div class="stage">
+    <img id="board" alt="Board position">
+    <div class="controls">
+      <button id="first" title="Start (Home)">⏮</button>
+      <button id="prev" title="Previous move (←)">◀</button>
+      <button id="play" title="Play / pause (Space)">▶</button>
+      <button id="next" title="Next move (→)">▶︎|</button>
+      <button id="last" title="End (End)">⏭</button>
+      <input id="slider" type="range" min="0" value="0" aria-label="Move">
+      <span class="counter" id="counter"></span>
+      <button id="flip" title="Flip board (F)">⇅ Flip</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="meta">
+      <h1 id="title"></h1>
+      <p id="sub"></p>
+    </div>
+    <div class="moves" id="moves"></div>
+    <div class="comment" id="comment"></div>
+    <div class="links" id="links"></div>
+    <div class="hint">← → step · Space play · F flip · click any move</div>
+  </div>
+</div>
+
+<script type="application/json" id="game">{"game_id": "test_scholars_mate", "white": "Agent A", "black": "Agent B", "result": "1-0", "termination": "Checkmate", "perspectives": ["white", "black"], "start_frames": {"white": "frames/white/000.png", "black": "frames/black/000.png"}, "moves": [{"ply": 1, "move_number": 1, "color": "white", "san": "e4", "uci": "e2e4", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "comment": "Take the center.", "frames": {"white": "frames/white/001.png", "black": "frames/black/001.png"}}, {"ply": 2, "move_number": 1, "color": "black", "san": "e5", "uci": "e7e5", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "comment": "Mirror in the center.", "frames": {"white": "frames/white/002.png", "black": "frames/black/002.png"}}, {"ply": 3, "move_number": 2, "color": "white", "san": "Bc4", "uci": "f1c4", "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2", "comment": "Bishop eyes f7.", "frames": {"white": "frames/white/003.png", "black": "frames/black/003.png"}}, {"ply": 4, "move_number": 2, "color": "black", "san": "Nc6", "uci": "b8c6", "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3", "comment": "Develop the knight.", "frames": {"white": "frames/white/004.png", "black": "frames/black/004.png"}}, {"ply": 5, "move_number": 3, "color": "white", "san": "Qh5", "uci": "d1h5", "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3", "comment": "Queen joins the attack on f7.", "frames": {"white": "frames/white/005.png", "black": "frames/black/005.png"}}, {"ply": 6, "move_number": 3, "color": "black", "san": "Nf6", "uci": "g8f6", "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "comment": "Hits the queen, but misses the threat.", "frames": {"white": "frames/white/006.png", "black": "frames/black/006.png"}}, {"ply": 7, "move_number": 4, "color": "white", "san": "Qxf7#", "uci": "h5f7", "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4", "comment": "Checkmate.", "frames": {"white": "frames/white/007.png", "black": "frames/black/007.png"}}], "pgn": "game.pgn", "gif": {"white": "game_white.gif", "black": "game_black.gif"}, "mp4": {"white": "game_white.mp4", "black": "game_black.mp4"}, "viewer": "index.html", "links": true}</script>
+<script>
+(() => {
+  const G = JSON.parse(document.getElementById("game").textContent);
+  const N = G.moves.length;
+  const $ = (id) => document.getElementById(id);
+  let ply = 0, side = "white", timer = null;
+
+  // Restore position from the URL hash, e.g. #ply=5&side=black
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has("ply")) ply = Math.max(0, Math.min(N, parseInt(h.get("ply"), 10) || 0));
+  if (G.perspectives.includes(h.get("side"))) side = h.get("side");
+
+  const src = (p, s) => (p === 0 ? G.start_frames[s] : G.moves[p - 1].frames[s]);
+
+  // Preload every frame so stepping is instant
+  for (const s of G.perspectives) for (let p = 0; p <= N; p++) new Image().src = src(p, s);
+
+  $("title").textContent = `${G.white} vs ${G.black}`;
+  $("sub").textContent = `${G.result} · ${G.termination}`;
+  $("slider").max = N;
+
+  // Move list: one row per full move
+  const cells = [];
+  const list = $("moves");
+  for (let i = 0; i < N; i += 2) {
+    const n = document.createElement("div");
+    n.className = "n"; n.textContent = G.moves[i].move_number + ".";
+    list.appendChild(n);
+    for (const j of [i, i + 1]) {
+      const c = document.createElement("div");
+      if (j < N) {
+        c.className = "m"; c.textContent = G.moves[j].san;
+        c.onclick = () => { stop(); go(j + 1); };
+        cells[j + 1] = c;
+      }
+      list.appendChild(c);
+    }
+  }
+
+  function renderLinks() {
+    const L = $("links");
+    L.replaceChildren();
+    if (!G.links) return;
+    for (const [label, href] of [["MP4", G.mp4[side]], ["GIF", G.gif[side]], ["PGN", G.pgn]]) {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = label; a.download = "";
+      L.appendChild(a);
+    }
+  }
+
+  function go(p) {
+    ply = Math.max(0, Math.min(N, p));
+    $("board").src = src(ply, side);
+    $("slider").value = ply;
+    $("counter").textContent = `${ply} / ${N}`;
+    cells.forEach((c) => c && c.classList.remove("cur"));
+    const cur = cells[ply];
+    if (cur) {                                   // keep the current move visible without scrolling the page
+      cur.classList.add("cur");
+      if (cur.offsetTop < list.scrollTop) list.scrollTop = cur.offsetTop - 6;
+      else if (cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = cur.offsetTop + cur.offsetHeight - list.clientHeight + 6;
+    }
+    const m = G.moves[ply - 1];
+    const box = $("comment");
+    box.replaceChildren();
+    if (m) {
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = `${m.color === "white" ? G.white : G.black} · ${m.move_number}${m.color === "white" ? "." : "..."} ${m.san}`;
+      box.append(who, document.createTextNode(m.comment || "No comment."));
+    } else {
+      box.textContent = "Starting position.";
+    }
+    try { history.replaceState(null, "", `#ply=${ply}&side=${side}`); } catch (e) {}
+  }
+
+  function stop() { clearInterval(timer); timer = null; $("play").textContent = "▶"; }
+  function play() {
+    if (ply >= N) go(0);
+    $("play").textContent = "⏸";
+    timer = setInterval(() => { if (ply >= N) stop(); else go(ply + 1); }, 1000);
+  }
+  function flip() { side = side === "white" ? "black" : "white"; renderLinks(); go(ply); }
+
+  $("first").onclick = () => { stop(); go(0); };
+  $("prev").onclick  = () => { stop(); go(ply - 1); };
+  $("next").onclick  = () => { stop(); go(ply + 1); };
+  $("last").onclick  = () => { stop(); go(N); };
+  $("play").onclick  = () => (timer ? stop() : play());
+  $("flip").onclick  = flip;
+  $("slider").oninput = (e) => { stop(); go(+e.target.value); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" && e.key !== " ") return;
+    const k = e.key;
+    if (k === "ArrowLeft") { stop(); go(ply - 1); }
+    else if (k === "ArrowRight") { stop(); go(ply + 1); }
+    else if (k === "Home") { stop(); go(0); }
+    else if (k === "End") { stop(); go(N); }
+    else if (k === " ") { timer ? stop() : play(); }
+    else if (k === "f" || k === "F") flip();
+    else return;
+    e.preventDefault();
+  });
+
+  renderLinks();
+  go(ply);
+})();
+</script>
+</body>
+</html>

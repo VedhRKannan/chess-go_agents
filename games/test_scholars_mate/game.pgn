@@ -1,0 +1,10 @@
+[Event "Pipeline test"]
+[Site "?"]
+[Date "2026.12.22"]
+[Round "?"]
+[White "Agent A"]
+[Black "Agent B"]
+[Result "1-0"]
+[Termination "Checkmate"]
+
+1. e4 { Take the center. } 1... e5 { Mirror in the center. } 2. Bc4 { Bishop eyes f7. } 2... Nc6 { Develop the knight. } 3. Qh5 { Queen joins the attack on f7. } 3... Nf6 { Hits the queen, but misses the threat. } 4. Qxf7# { Checkmate. } 1-0

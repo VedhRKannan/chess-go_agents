@@ -1,0 +1,2529 @@
+{
+  "game_id": "gemini_vs_claude",
+  "event": "LLM chess",
+  "white": "Gemini 4 Carbon",
+  "black": "Claude Opus 5.5",
+  "players": {
+    "white": {
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "model": "gemini-4-carbon",
+      "effort": "high",
+      "price_per_mtok": [
+        4.0,
+        20.0
+      ]
+    },
+    "black": {
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "price_per_mtok": [
+        4.0,
+        20.0
+      ]
+    }
+  },
+  "status": "finished",
+  "result": "1-0",
+  "termination": "Checkmate",
+  "started": "2026-12-22T21:07:13",
+  "ended": "2026-12-22T22:46:31",
+  "cost_usd": {
+    "white": 10.0713,
+    "black": 1.05
+  },
+  "perspectives": [
+    "white",
+    "black"
+  ],
+  "start_frames": {
+    "white": "frames/white/000.png",
+    "black": "frames/black/000.png"
+  },
+  "moves": [
+    {
+      "ply": 1,
+      "move_number": 1,
+      "color": "white",
+      "san": "e4",
+      "uci": "e2e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "comment": "Stake a claim in the center and open lines for the queen and bishop.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 586,
+        "output_tokens": 357,
+        "seconds": 6.1,
+        "cost_usd": 0.00948,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/001.png",
+        "black": "frames/black/001.png"
+      }
+    },
+    {
+      "ply": 2,
+      "move_number": 1,
+      "color": "black",
+      "san": "c5",
+      "uci": "c7c5",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "comment": "The Sicilian Defense, fighting for d4 and creating an imbalanced game.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 690,
+        "output_tokens": 44,
+        "seconds": 1.3,
+        "cost_usd": 0.00364,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/002.png",
+        "black": "frames/black/002.png"
+      }
+    },
+    {
+      "ply": 3,
+      "move_number": 2,
+      "color": "white",
+      "san": "Nf3",
+      "uci": "g1f3",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "comment": "Develops the knight toward the center and prepares to open the game with d4.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 625,
+        "output_tokens": 477,
+        "seconds": 7.1,
+        "cost_usd": 0.01204,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/003.png",
+        "black": "frames/black/003.png"
+      }
+    },
+    {
+      "ply": 4,
+      "move_number": 2,
+      "color": "black",
+      "san": "d6",
+      "uci": "d7d6",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "comment": "Classic Sicilian setup, preparing Nf6 and flexible development.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 718,
+        "output_tokens": 41,
+        "seconds": 1.0,
+        "cost_usd": 0.00369,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/004.png",
+        "black": "frames/black/004.png"
+      }
+    },
+    {
+      "ply": 5,
+      "move_number": 3,
+      "color": "white",
+      "san": "d4",
+      "uci": "d2d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+      "comment": "I strike in the center to open lines and enter the Open Sicilian.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 629,
+        "output_tokens": 488,
+        "seconds": 6.8,
+        "cost_usd": 0.01228,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/005.png",
+        "black": "frames/black/005.png"
+      }
+    },
+    {
+      "ply": 6,
+      "move_number": 3,
+      "color": "black",
+      "san": "cxd4",
+      "uci": "c5d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "comment": "Standard Open Sicilian: trading the c-pawn for White's central d-pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 769,
+        "output_tokens": 47,
+        "seconds": 0.9,
+        "cost_usd": 0.00402,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/006.png",
+        "black": "frames/black/006.png"
+      }
+    },
+    {
+      "ply": 7,
+      "move_number": 4,
+      "color": "white",
+      "san": "Nxd4",
+      "uci": "f3d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+      "comment": "Recapturing centrally with the knight to maintain space and enter the Open Sicilian.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 662,
+        "output_tokens": 495,
+        "seconds": 7.1,
+        "cost_usd": 0.01255,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/007.png",
+        "black": "frames/black/007.png"
+      }
+    },
+    {
+      "ply": 8,
+      "move_number": 4,
+      "color": "black",
+      "san": "Nf6",
+      "uci": "g8f6",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "comment": "Standard Open Sicilian: developing and attacking the e4 pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 770,
+        "output_tokens": 43,
+        "seconds": 0.9,
+        "cost_usd": 0.00394,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/008.png",
+        "black": "frames/black/008.png"
+      }
+    },
+    {
+      "ply": 9,
+      "move_number": 5,
+      "color": "white",
+      "san": "Nc3",
+      "uci": "b1c3",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+      "comment": "Developing the knight to defend the central e4 pawn and control d5.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 684,
+        "output_tokens": 427,
+        "seconds": 7.3,
+        "cost_usd": 0.01128,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/009.png",
+        "black": "frames/black/009.png"
+      }
+    },
+    {
+      "ply": 10,
+      "move_number": 5,
+      "color": "black",
+      "san": "a6",
+      "uci": "a7a6",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "comment": "The Najdorf: a flexible move preparing ...e5 or ...b5 queenside expansion.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 807,
+        "output_tokens": 49,
+        "seconds": 1.2,
+        "cost_usd": 0.00421,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/010.png",
+        "black": "frames/black/010.png"
+      }
+    },
+    {
+      "ply": 11,
+      "move_number": 6,
+      "color": "white",
+      "san": "Be3",
+      "uci": "c1e3",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6",
+      "comment": "Initiating the aggressive English Attack, preparing queenside castling and a kingside pawn storm.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 701,
+        "output_tokens": 803,
+        "seconds": 10.5,
+        "cost_usd": 0.01886,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/011.png",
+        "black": "frames/black/011.png"
+      }
+    },
+    {
+      "ply": 12,
+      "move_number": 6,
+      "color": "black",
+      "san": "e5",
+      "uci": "e7e5",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+      "comment": "Classic Najdorf response to the English Attack, gaining central space and kicking the knight.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 816,
+        "output_tokens": 45,
+        "seconds": 1.1,
+        "cost_usd": 0.00416,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/012.png",
+        "black": "frames/black/012.png"
+      }
+    },
+    {
+      "ply": 13,
+      "move_number": 7,
+      "color": "white",
+      "san": "Nb3",
+      "uci": "d4b3",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R b KQkq - 1 7",
+      "comment": "Retreating the knight to b3 keeps the d-file open to pressure Black's d6-pawn.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 718,
+        "output_tokens": 692,
+        "seconds": 12.9,
+        "cost_usd": 0.01671,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/013.png",
+        "black": "frames/black/013.png"
+      }
+    },
+    {
+      "ply": 14,
+      "move_number": 7,
+      "color": "black",
+      "san": "Be6",
+      "uci": "c8e6",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R w KQkq - 2 8",
+      "comment": "Standard English Attack Najdorf development, eyeing b3 knight and preparing ...Be7.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 836,
+        "output_tokens": 49,
+        "seconds": 1.6,
+        "cost_usd": 0.00432,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/014.png",
+        "black": "frames/black/014.png"
+      }
+    },
+    {
+      "ply": 15,
+      "move_number": 8,
+      "color": "white",
+      "san": "f3",
+      "uci": "f2f3",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R b KQkq - 0 8",
+      "comment": "Securing e4, preventing Ng4, and preparing a kingside pawn storm.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 731,
+        "output_tokens": 757,
+        "seconds": 10.1,
+        "cost_usd": 0.01806,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/015.png",
+        "black": "frames/black/015.png"
+      }
+    },
+    {
+      "ply": 16,
+      "move_number": 8,
+      "color": "black",
+      "san": "Be7",
+      "uci": "f8e7",
+      "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R w KQkq - 1 9",
+      "comment": "Solid Najdorf English Attack development, preparing to castle before queenside counterplay.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 867,
+        "output_tokens": 45,
+        "seconds": 1.2,
+        "cost_usd": 0.00437,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/016.png",
+        "black": "frames/black/016.png"
+      }
+    },
+    {
+      "ply": 17,
+      "move_number": 9,
+      "color": "white",
+      "san": "Qd2",
+      "uci": "d1d2",
+      "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R b KQkq - 2 9",
+      "comment": "Developing the queen to prepare queenside castling and a kingside pawn storm.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 735,
+        "output_tokens": 1443,
+        "seconds": 18.3,
+        "cost_usd": 0.0318,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/017.png",
+        "black": "frames/black/017.png"
+      }
+    },
+    {
+      "ply": 18,
+      "move_number": 9,
+      "color": "black",
+      "san": "O-O",
+      "uci": "e8g8",
+      "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQ - 3 10",
+      "comment": "Castling to safety before the English Attack pawn storm begins.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 883,
+        "output_tokens": 37,
+        "seconds": 1.1,
+        "cost_usd": 0.00427,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/018.png",
+        "black": "frames/black/018.png"
+      }
+    },
+    {
+      "ply": 19,
+      "move_number": 10,
+      "color": "white",
+      "san": "O-O-O",
+      "uci": "e1c1",
+      "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R b - - 4 10",
+      "comment": "White castles queenside to secure the king and prepare a kingside pawn storm.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 748,
+        "output_tokens": 1019,
+        "seconds": 11.7,
+        "cost_usd": 0.02337,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/019.png",
+        "black": "frames/black/019.png"
+      }
+    },
+    {
+      "ply": 20,
+      "move_number": 10,
+      "color": "black",
+      "san": "Nbd7",
+      "uci": "b8d7",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 5 11",
+      "comment": "Standard development, preparing ...b5 and queenside counterplay against White's king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 879,
+        "output_tokens": 109,
+        "seconds": 1.5,
+        "cost_usd": 0.0057,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/020.png",
+        "black": "frames/black/020.png"
+      }
+    },
+    {
+      "ply": 21,
+      "move_number": 11,
+      "color": "white",
+      "san": "g4",
+      "uci": "g2g4",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11",
+      "comment": "Launching the kingside pawn storm to dislodge Black's knight and seize the initiative.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 735,
+        "output_tokens": 1725,
+        "seconds": 19.9,
+        "cost_usd": 0.03744,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/021.png",
+        "black": "frames/black/021.png"
+      }
+    },
+    {
+      "ply": 22,
+      "move_number": 11,
+      "color": "black",
+      "san": "b5",
+      "uci": "b7b5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12",
+      "comment": "Classic Najdorf English Attack race: launching queenside pawns toward White's king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 885,
+        "output_tokens": 44,
+        "seconds": 1.2,
+        "cost_usd": 0.00442,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/022.png",
+        "black": "frames/black/022.png"
+      }
+    },
+    {
+      "ply": 23,
+      "move_number": 12,
+      "color": "white",
+      "san": "g5",
+      "uci": "g4g5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p1P1/4P3/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+      "comment": "Push g5 to drive away Black's knight and gain space on the kingside.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 748,
+        "output_tokens": 2848,
+        "seconds": 30.3,
+        "cost_usd": 0.05995,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/023.png",
+        "black": "frames/black/023.png"
+      }
+    },
+    {
+      "ply": 24,
+      "move_number": 12,
+      "color": "black",
+      "san": "b4",
+      "uci": "b5b4",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13",
+      "comment": "Counterattacking the c3 knight; if gxf6, bxc3 opens lines toward White's king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 890,
+        "output_tokens": 281,
+        "seconds": 3.5,
+        "cost_usd": 0.00918,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/024.png",
+        "black": "frames/black/024.png"
+      }
+    },
+    {
+      "ply": 25,
+      "move_number": 13,
+      "color": "white",
+      "san": "Ne2",
+      "uci": "c3e2",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1N2BP2/PPPQN2P/2KR1B1R b - - 1 13",
+      "comment": "Retreating the knight to reroute it toward the kingside while keeping pressure on f6.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 756,
+        "output_tokens": 6497,
+        "seconds": 71.3,
+        "cost_usd": 0.13296,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/025.png",
+        "black": "frames/black/025.png"
+      }
+    },
+    {
+      "ply": 26,
+      "move_number": 13,
+      "color": "black",
+      "san": "Ne8",
+      "uci": "f6e8",
+      "fen": "r2qnrk1/3nbppp/p2pb3/4p1P1/1p2P3/1N2BP2/PPPQN2P/2KR1B1R w - - 2 14",
+      "comment": "Standard retreat in the English Attack, keeping the knight safe and preparing ...a5-a4.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 896,
+        "output_tokens": 220,
+        "seconds": 3.2,
+        "cost_usd": 0.00798,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/026.png",
+        "black": "frames/black/026.png"
+      }
+    },
+    {
+      "ply": 27,
+      "move_number": 14,
+      "color": "white",
+      "san": "f4",
+      "uci": "f3f4",
+      "fen": "r2qnrk1/3nbppp/p2pb3/4p1P1/1p2PP2/1N2B3/PPPQN2P/2KR1B1R b - - 0 14",
+      "comment": "White strikes immediately with f4, threatening f5 to seize the initiative before Black counterattacks.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 748,
+        "output_tokens": 28226,
+        "seconds": 264.7,
+        "cost_usd": 0.56751,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/027.png",
+        "black": "frames/black/027.png"
+      }
+    },
+    {
+      "ply": 28,
+      "move_number": 14,
+      "color": "black",
+      "san": "a5",
+      "uci": "a6a5",
+      "fen": "r2qnrk1/3nbppp/3pb3/p3p1P1/1p2PP2/1N2B3/PPPQN2P/2KR1B1R w - - 0 15",
+      "comment": "Racing on the queenside: a5-a4 hits the b3 knight and opens lines.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 907,
+        "output_tokens": 195,
+        "seconds": 2.8,
+        "cost_usd": 0.00753,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/028.png",
+        "black": "frames/black/028.png"
+      }
+    },
+    {
+      "ply": 29,
+      "move_number": 15,
+      "color": "white",
+      "san": "Kb1",
+      "uci": "c1b1",
+      "fen": "r2qnrk1/3nbppp/3pb3/p3p1P1/1p2PP2/1N2B3/PPPQN2P/1K1R1B1R b - - 1 15",
+      "comment": "Tucking the king safely away and vacating c1 to meet Black's queenside advance.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 753,
+        "output_tokens": 19528,
+        "seconds": 200.7,
+        "cost_usd": 0.39357,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/029.png",
+        "black": "frames/black/029.png"
+      }
+    },
+    {
+      "ply": 30,
+      "move_number": 15,
+      "color": "black",
+      "san": "a4",
+      "uci": "a5a4",
+      "fen": "r2qnrk1/3nbppp/3pb3/4p1P1/pp2PP2/1N2B3/PPPQN2P/1K1R1B1R w - - 0 16",
+      "comment": "Kicking the b3 knight to fuel Black's queenside pawn storm toward White's king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 918,
+        "output_tokens": 383,
+        "seconds": 5.1,
+        "cost_usd": 0.01133,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/030.png",
+        "black": "frames/black/030.png"
+      }
+    },
+    {
+      "ply": 31,
+      "move_number": 16,
+      "color": "white",
+      "san": "Nbc1",
+      "uci": "b3c1",
+      "fen": "r2qnrk1/3nbppp/3pb3/4p1P1/pp2PP2/4B3/PPPQN2P/1KNR1B1R b - - 1 16",
+      "comment": "Retreating the knight to defend the king while targeting Black's loose b4 pawn.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 773,
+        "output_tokens": 14022,
+        "seconds": 134.0,
+        "cost_usd": 0.28353,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/031.png",
+        "black": "frames/black/031.png"
+      }
+    },
+    {
+      "ply": 32,
+      "move_number": 16,
+      "color": "black",
+      "san": "exf4",
+      "uci": "e5f4",
+      "fen": "r2qnrk1/3nbppp/3pb3/6P1/pp2Pp2/4B3/PPPQN2P/1KNR1B1R w - - 0 17",
+      "comment": "Trading the f4 pawn frees the e5 square for my knight and opens lines.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 945,
+        "output_tokens": 579,
+        "seconds": 7.2,
+        "cost_usd": 0.01536,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/032.png",
+        "black": "frames/black/032.png"
+      }
+    },
+    {
+      "ply": 33,
+      "move_number": 17,
+      "color": "white",
+      "san": "Bxf4",
+      "uci": "e3f4",
+      "fen": "r2qnrk1/3nbppp/3pb3/6P1/pp2PB2/8/PPPQN2P/1KNR1B1R b - - 0 17",
+      "comment": "Recapturing with the bishop defends g5, pressures b4, and prepares Nd4.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 761,
+        "output_tokens": 18513,
+        "seconds": 261.0,
+        "cost_usd": 0.3733,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/033.png",
+        "black": "frames/black/033.png"
+      }
+    },
+    {
+      "ply": 34,
+      "move_number": 17,
+      "color": "black",
+      "san": "Qb6",
+      "uci": "d8b6",
+      "fen": "r3nrk1/3nbppp/1q1pb3/6P1/pp2PB2/8/PPPQN2P/1KNR1B1R w - - 1 18",
+      "comment": "Defends the b4 pawn and eyes the dark-square diagonal toward White's king side.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 954,
+        "output_tokens": 1059,
+        "seconds": 12.2,
+        "cost_usd": 0.025,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/034.png",
+        "black": "frames/black/034.png"
+      }
+    },
+    {
+      "ply": 35,
+      "move_number": 18,
+      "color": "white",
+      "san": "Nd4",
+      "uci": "e2d4",
+      "fen": "r3nrk1/3nbppp/1q1pb3/6P1/pp1NPB2/8/PPPQ3P/1KNR1B1R b - - 2 18",
+      "comment": "Centralizing the knight on d4 stops Black's queenside break and opens the f1-bishop.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 759,
+        "output_tokens": 14196,
+        "seconds": 144.4,
+        "cost_usd": 0.28696,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/035.png",
+        "black": "frames/black/035.png"
+      }
+    },
+    {
+      "ply": 36,
+      "move_number": 18,
+      "color": "black",
+      "san": "Nc5",
+      "uci": "d7c5",
+      "fen": "r3nrk1/4bppp/1q1pb3/2n3P1/pp1NPB2/8/PPPQ3P/1KNR1B1R w - - 3 19",
+      "comment": "Centralizes the knight, eyeing e4 and b3 while supporting the queenside pawn storm.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1004,
+        "output_tokens": 577,
+        "seconds": 7.6,
+        "cost_usd": 0.01556,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/036.png",
+        "black": "frames/black/036.png"
+      }
+    },
+    {
+      "ply": 37,
+      "move_number": 19,
+      "color": "white",
+      "san": "Bg2",
+      "uci": "f1g2",
+      "fen": "r3nrk1/4bppp/1q1pb3/2n3P1/pp1NPB2/8/PPPQ2BP/1KNR3R b - - 4 19",
+      "comment": "Developing the bishop to defend e4, connect the rooks, and eye the long diagonal.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 799,
+        "output_tokens": 20181,
+        "seconds": 206.8,
+        "cost_usd": 0.40682,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/037.png",
+        "black": "frames/black/037.png"
+      }
+    },
+    {
+      "ply": 38,
+      "move_number": 19,
+      "color": "black",
+      "san": "b3",
+      "uci": "b4b3",
+      "fen": "r3nrk1/4bppp/1q1pb3/2n3P1/p2NPB2/1p6/PPPQ2BP/1KNR3R w - - 0 20",
+      "comment": "Thematic pawn break to pry open lines against White's king on the queenside.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1024,
+        "output_tokens": 1019,
+        "seconds": 11.0,
+        "cost_usd": 0.02448,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/038.png",
+        "black": "frames/black/038.png"
+      }
+    },
+    {
+      "ply": 39,
+      "move_number": 20,
+      "color": "white",
+      "san": "cxb3",
+      "uci": "c2b3",
+      "fen": "r3nrk1/4bppp/1q1pb3/2n3P1/p2NPB2/1P6/PP1Q2BP/1KNR3R b - - 0 20",
+      "comment": "We capture with the c-pawn, preparing a3 next to lock down the queenside.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 811,
+        "output_tokens": 14215,
+        "seconds": 149.0,
+        "cost_usd": 0.28754,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/039.png",
+        "black": "frames/black/039.png"
+      }
+    },
+    {
+      "ply": 40,
+      "move_number": 20,
+      "color": "black",
+      "san": "axb3",
+      "uci": "a4b3",
+      "fen": "r3nrk1/4bppp/1q1pb3/2n3P1/3NPB2/1p6/PP1Q2BP/1KNR3R w - - 0 21",
+      "comment": "Recapturing toward the king, opening the a-file and threatening bxa2+.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1042,
+        "output_tokens": 833,
+        "seconds": 10.0,
+        "cost_usd": 0.02083,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/040.png",
+        "black": "frames/black/040.png"
+      }
+    },
+    {
+      "ply": 41,
+      "move_number": 21,
+      "color": "white",
+      "san": "a3",
+      "uci": "a2a3",
+      "fen": "r3nrk1/4bppp/1q1pb3/2n3P1/3NPB2/Pp6/1P1Q2BP/1KNR3R b - - 0 21",
+      "comment": "Locking the queenside files keeps White's king safe before launching our own attack.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 819,
+        "output_tokens": 10259,
+        "seconds": 123.7,
+        "cost_usd": 0.20846,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/041.png",
+        "black": "frames/black/041.png"
+      }
+    },
+    {
+      "ply": 42,
+      "move_number": 21,
+      "color": "black",
+      "san": "Bc4",
+      "uci": "e6c4",
+      "fen": "r3nrk1/4bppp/1q1p4/2n3P1/2bNPB2/Pp6/1P1Q2BP/1KNR3R w - - 1 22",
+      "comment": "Activates the bishop toward the king, controlling a2 and f1 while sidestepping Nxe6.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1041,
+        "output_tokens": 2116,
+        "seconds": 23.2,
+        "cost_usd": 0.04648,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/042.png",
+        "black": "frames/black/042.png"
+      }
+    },
+    {
+      "ply": 43,
+      "move_number": 22,
+      "color": "white",
+      "san": "Qc3",
+      "uci": "d2c3",
+      "fen": "r3nrk1/4bppp/1q1p4/2n3P1/2bNPB2/PpQ5/1P4BP/1KNR3R b - - 2 22",
+      "comment": "Qc3 targets the undefended c4-bishop, adds pressure to b3, and eyes g7.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 825,
+        "output_tokens": 27647,
+        "seconds": 266.5,
+        "cost_usd": 0.55624,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/043.png",
+        "black": "frames/black/043.png"
+      }
+    },
+    {
+      "ply": 44,
+      "move_number": 22,
+      "color": "black",
+      "san": "Be6",
+      "uci": "c4e6",
+      "fen": "r3nrk1/4bppp/1q1pb3/2n3P1/3NPB2/PpQ5/1P4BP/1KNR3R w - - 3 23",
+      "comment": "Retreating the hanging bishop; Nxe6 would open the f-file against Bf4.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1055,
+        "output_tokens": 3187,
+        "seconds": 34.8,
+        "cost_usd": 0.06796,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/044.png",
+        "black": "frames/black/044.png"
+      }
+    },
+    {
+      "ply": 45,
+      "move_number": 23,
+      "color": "white",
+      "san": "Nf5",
+      "uci": "d4f5",
+      "fen": "r3nrk1/4bppp/1q1pb3/2n2NP1/4PB2/PpQ5/1P4BP/1KNR3R b - - 4 23",
+      "comment": "Nf5 attacks Black's dark-squared bishop, opens the d-file, and creates mating threats on g7.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 34472,
+        "output_tokens": 36818,
+        "seconds": 411.6,
+        "cost_usd": 0.87425,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/045.png",
+        "black": "frames/black/045.png"
+      }
+    },
+    {
+      "ply": 46,
+      "move_number": 23,
+      "color": "black",
+      "san": "Bxf5",
+      "uci": "e6f5",
+      "fen": "r3nrk1/4bppp/1q1p4/2n2bP1/4PB2/PpQ5/1P4BP/1KNR3R w - - 0 24",
+      "comment": "Removing the knight before Nxe7+ wins material, keeping my queenside attack alive.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1050,
+        "output_tokens": 816,
+        "seconds": 9.2,
+        "cost_usd": 0.02052,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/046.png",
+        "black": "frames/black/046.png"
+      }
+    },
+    {
+      "ply": 47,
+      "move_number": 24,
+      "color": "white",
+      "san": "exf5",
+      "uci": "e4f5",
+      "fen": "r3nrk1/4bppp/1q1p4/2n2PP1/5B2/PpQ5/1P4BP/1KNR3R b - - 0 24",
+      "comment": "Recapturing on f5 opens the long diagonal to attack Black's rook.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 855,
+        "output_tokens": 4878,
+        "seconds": 52.5,
+        "cost_usd": 0.10098,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/047.png",
+        "black": "frames/black/047.png"
+      }
+    },
+    {
+      "ply": 48,
+      "move_number": 24,
+      "color": "black",
+      "san": "Bf6",
+      "uci": "e7f6",
+      "fen": "r3nrk1/5ppp/1q1p1b2/2n2PP1/5B2/PpQ5/1P4BP/1KNR3R w - - 1 25",
+      "comment": "Hitting the queen and aiming the bishop down the long diagonal at b2.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1038,
+        "output_tokens": 2426,
+        "seconds": 27.2,
+        "cost_usd": 0.05267,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/048.png",
+        "black": "frames/black/048.png"
+      }
+    },
+    {
+      "ply": 49,
+      "move_number": 25,
+      "color": "white",
+      "san": "gxf6",
+      "uci": "g5f6",
+      "fen": "r3nrk1/5ppp/1q1p1P2/2n2P2/5B2/PpQ5/1P4BP/1KNR3R b - - 0 25",
+      "comment": "White captures the bishop while keeping Black's rook under attack and opening the g-file.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 875,
+        "output_tokens": 7303,
+        "seconds": 74.3,
+        "cost_usd": 0.14956,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/049.png",
+        "black": "frames/black/049.png"
+      }
+    },
+    {
+      "ply": 50,
+      "move_number": 25,
+      "color": "black",
+      "san": "Nxf6",
+      "uci": "e8f6",
+      "fen": "r4rk1/5ppp/1q1p1n2/2n2P2/5B2/PpQ5/1P4BP/1KNR3R w - - 0 26",
+      "comment": "Recapture the pawn and shore up the kingside against mating threats on g7.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1041,
+        "output_tokens": 1992,
+        "seconds": 21.3,
+        "cost_usd": 0.044,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/050.png",
+        "black": "frames/black/050.png"
+      }
+    },
+    {
+      "ply": 51,
+      "move_number": 26,
+      "color": "white",
+      "san": "Bxa8",
+      "uci": "g2a8",
+      "fen": "B4rk1/5ppp/1q1p1n2/2n2P2/5B2/PpQ5/1P5P/1KNR3R b - - 0 26",
+      "comment": "Capture the undefended rook on a8 to establish a decisive material advantage.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 882,
+        "output_tokens": 4819,
+        "seconds": 65.7,
+        "cost_usd": 0.09991,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/051.png",
+        "black": "frames/black/051.png"
+      }
+    },
+    {
+      "ply": 52,
+      "move_number": 26,
+      "color": "black",
+      "san": "Rxa8",
+      "uci": "f8a8",
+      "fen": "r5k1/5ppp/1q1p1n2/2n2P2/5B2/PpQ5/1P5P/1KNR3R w - - 0 27",
+      "comment": "Recapturing the stranded bishop on a8, regaining material and eyeing a3.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1054,
+        "output_tokens": 1256,
+        "seconds": 14.7,
+        "cost_usd": 0.02934,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/052.png",
+        "black": "frames/black/052.png"
+      }
+    },
+    {
+      "ply": 53,
+      "move_number": 27,
+      "color": "white",
+      "san": "Qb4",
+      "uci": "c3b4",
+      "fen": "r5k1/5ppp/1q1p1n2/2n2P2/1Q3B2/Pp6/1P5P/1KNR3R b - - 1 27",
+      "comment": "Offering a queen trade while attacking the c5-knight to simplify our material advantage.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 866,
+        "output_tokens": 15435,
+        "seconds": 153.1,
+        "cost_usd": 0.31216,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/053.png",
+        "black": "frames/black/053.png"
+      }
+    },
+    {
+      "ply": 54,
+      "move_number": 27,
+      "color": "black",
+      "san": "Qxb4",
+      "uci": "b6b4",
+      "fen": "r5k1/5ppp/3p1n2/2n2P2/1q3B2/Pp6/1P5P/1KNR3R w - - 0 28",
+      "comment": "Trading queens eases the pressure on my king while my b3 pawn stays strong.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1099,
+        "output_tokens": 2970,
+        "seconds": 31.9,
+        "cost_usd": 0.0638,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/054.png",
+        "black": "frames/black/054.png"
+      }
+    },
+    {
+      "ply": 55,
+      "move_number": 28,
+      "color": "white",
+      "san": "axb4",
+      "uci": "a3b4",
+      "fen": "r5k1/5ppp/3p1n2/2n2P2/1P3B2/1p6/1P5P/1KNR3R b - - 0 28",
+      "comment": "Recapturing the queen simplifies into a winning endgame with an extra rook.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 828,
+        "output_tokens": 1872,
+        "seconds": 26.9,
+        "cost_usd": 0.04075,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/055.png",
+        "black": "frames/black/055.png"
+      }
+    },
+    {
+      "ply": 56,
+      "move_number": 28,
+      "color": "black",
+      "san": "Nce4",
+      "uci": "c5e4",
+      "fen": "r5k1/5ppp/3p1n2/5P2/1P2nB2/1p6/1P5P/1KNR3R w - - 1 29",
+      "comment": "Centralizes the knight, guards d6, and threatens Nf2 forking both rooks.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1065,
+        "output_tokens": 1132,
+        "seconds": 12.5,
+        "cost_usd": 0.0269,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/056.png",
+        "black": "frames/black/056.png"
+      }
+    },
+    {
+      "ply": 57,
+      "move_number": 29,
+      "color": "white",
+      "san": "Rd4",
+      "uci": "d1d4",
+      "fen": "r5k1/5ppp/3p1n2/5P2/1P1RnB2/1p6/1P5P/1KN4R b - - 2 29",
+      "comment": "Rd4 attacks d6, defends b4, and prevents forks before capturing on b3.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 830,
+        "output_tokens": 11339,
+        "seconds": 111.8,
+        "cost_usd": 0.2301,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/057.png",
+        "black": "frames/black/057.png"
+      }
+    },
+    {
+      "ply": 58,
+      "move_number": 29,
+      "color": "black",
+      "san": "Nf2",
+      "uci": "e4f2",
+      "fen": "r5k1/5ppp/3p1n2/5P2/1P1R1B2/1p6/1P3n1P/1KN4R w - - 3 30",
+      "comment": "The knight hits the h1 rook and heads for d3, attacking b2, b4 and f4.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1067,
+        "output_tokens": 2423,
+        "seconds": 26.5,
+        "cost_usd": 0.05273,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/058.png",
+        "black": "frames/black/058.png"
+      }
+    },
+    {
+      "ply": 59,
+      "move_number": 30,
+      "color": "white",
+      "san": "Rf1",
+      "uci": "h1f1",
+      "fen": "r5k1/5ppp/3p1n2/5P2/1P1R1B2/1p6/1P3n1P/1KN2R2 b - - 4 30",
+      "comment": "Saving the rook with tempo by attacking Black's knight on f2 and defending f5.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 840,
+        "output_tokens": 7231,
+        "seconds": 84.2,
+        "cost_usd": 0.14798,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/059.png",
+        "black": "frames/black/059.png"
+      }
+    },
+    {
+      "ply": 60,
+      "move_number": 30,
+      "color": "black",
+      "san": "N2e4",
+      "uci": "f2e4",
+      "fen": "r5k1/5ppp/3p1n2/5P2/1P1RnB2/1p6/1P5P/1KN2R2 w - - 5 31",
+      "comment": "Rescues the attacked knight and centralizes it, defended by its partner on f6.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1086,
+        "output_tokens": 1425,
+        "seconds": 15.7,
+        "cost_usd": 0.03284,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/060.png",
+        "black": "frames/black/060.png"
+      }
+    },
+    {
+      "ply": 61,
+      "move_number": 31,
+      "color": "white",
+      "san": "Nxb3",
+      "uci": "c1b3",
+      "fen": "r5k1/5ppp/3p1n2/5P2/1P1RnB2/1N6/1P5P/1K3R2 b - - 0 31",
+      "comment": "Eliminating the dangerous queenside pawn while activating the knight and freeing our king.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 854,
+        "output_tokens": 3105,
+        "seconds": 37.9,
+        "cost_usd": 0.06552,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/061.png",
+        "black": "frames/black/061.png"
+      }
+    },
+    {
+      "ply": 62,
+      "move_number": 31,
+      "color": "black",
+      "san": "d5",
+      "uci": "d6d5",
+      "fen": "r5k1/5ppp/5n2/3p1P2/1P1RnB2/1N6/1P5P/1K3R2 w - - 0 32",
+      "comment": "Shoring up the e4 knight and keeping the center solid despite the material deficit.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1093,
+        "output_tokens": 905,
+        "seconds": 10.3,
+        "cost_usd": 0.02247,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/062.png",
+        "black": "frames/black/062.png"
+      }
+    },
+    {
+      "ply": 63,
+      "move_number": 32,
+      "color": "white",
+      "san": "Rc1",
+      "uci": "f1c1",
+      "fen": "r5k1/5ppp/5n2/3p1P2/1P1RnB2/1N6/1P5P/1KR5 b - - 1 32",
+      "comment": "White seizes the open c-file and creates dangerous back-rank threats against Black's king.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 880,
+        "output_tokens": 3729,
+        "seconds": 43.8,
+        "cost_usd": 0.0781,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/063.png",
+        "black": "frames/black/063.png"
+      }
+    },
+    {
+      "ply": 64,
+      "move_number": 32,
+      "color": "black",
+      "san": "h6",
+      "uci": "h7h6",
+      "fen": "r5k1/5pp1/5n1p/3p1P2/1P1RnB2/1N6/1P5P/1KR5 w - - 0 33",
+      "comment": "Creating luft for the king to defuse back-rank threats from White's rooks.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1099,
+        "output_tokens": 708,
+        "seconds": 8.3,
+        "cost_usd": 0.01856,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/064.png",
+        "black": "frames/black/064.png"
+      }
+    },
+    {
+      "ply": 65,
+      "move_number": 33,
+      "color": "white",
+      "san": "Nc5",
+      "uci": "b3c5",
+      "fen": "r5k1/5pp1/5n1p/2Np1P2/1P1RnB2/8/1P5P/1KR5 b - - 1 33",
+      "comment": "Challenging Black's active knight to simplify the position and pressure the d5 pawn.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 896,
+        "output_tokens": 6288,
+        "seconds": 69.4,
+        "cost_usd": 0.12934,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/065.png",
+        "black": "frames/black/065.png"
+      }
+    },
+    {
+      "ply": 66,
+      "move_number": 33,
+      "color": "black",
+      "san": "Nxc5",
+      "uci": "e4c5",
+      "fen": "r5k1/5pp1/5n1p/2np1P2/1P1R1B2/8/1P5P/1KR5 w - - 0 34",
+      "comment": "Eliminating White's powerful c5 knight while keeping d5 defended.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1117,
+        "output_tokens": 782,
+        "seconds": 8.4,
+        "cost_usd": 0.02011,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/066.png",
+        "black": "frames/black/066.png"
+      }
+    },
+    {
+      "ply": 67,
+      "move_number": 34,
+      "color": "white",
+      "san": "bxc5",
+      "uci": "b4c5",
+      "fen": "r5k1/5pp1/5n1p/2Pp1P2/3R1B2/8/1P5P/1KR5 b - - 0 34",
+      "comment": "Recapturing with the pawn undoubles our pawns and creates a powerful passed c-pawn.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 888,
+        "output_tokens": 1578,
+        "seconds": 18.9,
+        "cost_usd": 0.03511,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/067.png",
+        "black": "frames/black/067.png"
+      }
+    },
+    {
+      "ply": 68,
+      "move_number": 34,
+      "color": "black",
+      "san": "Rc8",
+      "uci": "a8c8",
+      "fen": "2r3k1/5pp1/5n1p/2Pp1P2/3R1B2/8/1P5P/1KR5 w - - 1 35",
+      "comment": "Targeting the dangerous c-pawn to blockade it before it can advance.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1096,
+        "output_tokens": 1141,
+        "seconds": 12.7,
+        "cost_usd": 0.0272,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/068.png",
+        "black": "frames/black/068.png"
+      }
+    },
+    {
+      "ply": 69,
+      "move_number": 35,
+      "color": "white",
+      "san": "b4",
+      "uci": "b2b4",
+      "fen": "2r3k1/5pp1/5n1p/2Pp1P2/1P1R1B2/8/7P/1KR5 b - - 0 35",
+      "comment": "Create connected passed pawns on the queenside to march steadily toward promotion.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 905,
+        "output_tokens": 7495,
+        "seconds": 121.1,
+        "cost_usd": 0.15352,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/069.png",
+        "black": "frames/black/069.png"
+      }
+    },
+    {
+      "ply": 70,
+      "move_number": 35,
+      "color": "black",
+      "san": "Ne4",
+      "uci": "f6e4",
+      "fen": "2r3k1/5pp1/7p/2Pp1P2/1P1RnB2/8/7P/1KR5 w - - 1 36",
+      "comment": "Centralizing the knight, eyeing c5 and the Nc3+ fork tricks.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1088,
+        "output_tokens": 438,
+        "seconds": 6.0,
+        "cost_usd": 0.01311,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/070.png",
+        "black": "frames/black/070.png"
+      }
+    },
+    {
+      "ply": 71,
+      "move_number": 36,
+      "color": "white",
+      "san": "Rxd5",
+      "uci": "d4d5",
+      "fen": "2r3k1/5pp1/7p/2PR1P2/1P2nB2/8/7P/1KR5 b - - 0 36",
+      "comment": "Capturing d5 opens the d-file and clears the way for White's passed pawns.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 907,
+        "output_tokens": 4826,
+        "seconds": 55.5,
+        "cost_usd": 0.10015,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/071.png",
+        "black": "frames/black/071.png"
+      }
+    },
+    {
+      "ply": 72,
+      "move_number": 36,
+      "color": "black",
+      "san": "Nf6",
+      "uci": "e4f6",
+      "fen": "2r3k1/5pp1/5n1p/2PR1P2/1P3B2/8/7P/1KR5 w - - 1 37",
+      "comment": "Hitting the d5 rook while repositioning the knight to fight White's passed pawns.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1113,
+        "output_tokens": 627,
+        "seconds": 7.7,
+        "cost_usd": 0.01699,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/072.png",
+        "black": "frames/black/072.png"
+      }
+    },
+    {
+      "ply": 73,
+      "move_number": 37,
+      "color": "white",
+      "san": "Rd4",
+      "uci": "d5d4",
+      "fen": "2r3k1/5pp1/5n1p/2P2P2/1P1R1B2/8/7P/1KR5 b - - 2 37",
+      "comment": "Sidestepping the knight while defending everything and preparing to push the queenside passed pawns.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 917,
+        "output_tokens": 4682,
+        "seconds": 58.4,
+        "cost_usd": 0.09731,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/073.png",
+        "black": "frames/black/073.png"
+      }
+    },
+    {
+      "ply": 74,
+      "move_number": 37,
+      "color": "black",
+      "san": "Ne8",
+      "uci": "f6e8",
+      "fen": "2r1n1k1/5pp1/7p/2P2P2/1P1R1B2/8/7P/1KR5 w - - 3 38",
+      "comment": "Redeploying the knight to blockade the c-pawn and guard c7 and d6.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1116,
+        "output_tokens": 734,
+        "seconds": 8.5,
+        "cost_usd": 0.01914,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/074.png",
+        "black": "frames/black/074.png"
+      }
+    },
+    {
+      "ply": 75,
+      "move_number": 38,
+      "color": "white",
+      "san": "c6",
+      "uci": "c5c6",
+      "fen": "2r1n1k1/5pp1/2P4p/5P2/1P1R1B2/8/7P/1KR5 b - - 0 38",
+      "comment": "Pushing the passed c-pawn brings it closer to promotion and paralyzes Black's defense.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 935,
+        "output_tokens": 6555,
+        "seconds": 78.8,
+        "cost_usd": 0.13484,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/075.png",
+        "black": "frames/black/075.png"
+      }
+    },
+    {
+      "ply": 76,
+      "move_number": 38,
+      "color": "black",
+      "san": "Kf8",
+      "uci": "g8f8",
+      "fen": "2r1nk2/5pp1/2P4p/5P2/1P1R1B2/8/7P/1KR5 w - - 1 39",
+      "comment": "Bringing the king toward e7 and d8 to blockade White's dangerous c-pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1095,
+        "output_tokens": 3055,
+        "seconds": 32.8,
+        "cost_usd": 0.06548,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/076.png",
+        "black": "frames/black/076.png"
+      }
+    },
+    {
+      "ply": 77,
+      "move_number": 39,
+      "color": "white",
+      "san": "c7",
+      "uci": "c6c7",
+      "fen": "2r1nk2/2P2pp1/7p/5P2/1P1R1B2/8/7P/1KR5 b - - 0 39",
+      "comment": "Pushing the passed pawn to c7 forces decisive material gains or immediate promotion.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 944,
+        "output_tokens": 3858,
+        "seconds": 49.9,
+        "cost_usd": 0.08094,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/077.png",
+        "black": "frames/black/077.png"
+      }
+    },
+    {
+      "ply": 78,
+      "move_number": 39,
+      "color": "black",
+      "san": "Ke7",
+      "uci": "f8e7",
+      "fen": "2r1n3/2P1kpp1/7p/5P2/1P1R1B2/8/7P/1KR5 w - - 1 40",
+      "comment": "The king covers d8, stopping Rd8 and supporting the blockade against c7.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1095,
+        "output_tokens": 745,
+        "seconds": 8.7,
+        "cost_usd": 0.01928,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/078.png",
+        "black": "frames/black/078.png"
+      }
+    },
+    {
+      "ply": 79,
+      "move_number": 40,
+      "color": "white",
+      "san": "Re1+",
+      "uci": "c1e1",
+      "fen": "2r1n3/2P1kpp1/7p/5P2/1P1R1B2/8/7P/1K2R3 b - - 2 40",
+      "comment": "Checking the king to overload Black's back rank and push the c-pawn home.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 947,
+        "output_tokens": 4684,
+        "seconds": 59.4,
+        "cost_usd": 0.09747,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/079.png",
+        "black": "frames/black/079.png"
+      }
+    },
+    {
+      "ply": 80,
+      "move_number": 40,
+      "color": "black",
+      "san": "Kf6",
+      "uci": "e7f6",
+      "fen": "2r1n3/2P2pp1/5k1p/5P2/1P1R1B2/8/7P/1K2R3 w - - 3 41",
+      "comment": "Kf6 avoids Kf8 back-rank tactics and eyes the f5 pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1059,
+        "output_tokens": 1041,
+        "seconds": 12.0,
+        "cost_usd": 0.02506,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/080.png",
+        "black": "frames/black/080.png"
+      }
+    },
+    {
+      "ply": 81,
+      "move_number": 41,
+      "color": "white",
+      "san": "Rxe8",
+      "uci": "e1e8",
+      "fen": "2r1R3/2P2pp1/5k1p/5P2/1P1R1B2/8/7P/1K6 b - - 0 41",
+      "comment": "Eliminating the knight clears the way for Rd8, forcing the c7-pawn to promote.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 966,
+        "output_tokens": 6691,
+        "seconds": 68.6,
+        "cost_usd": 0.13768,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/081.png",
+        "black": "frames/black/081.png"
+      }
+    },
+    {
+      "ply": 82,
+      "move_number": 41,
+      "color": "black",
+      "san": "Rxe8",
+      "uci": "c8e8",
+      "fen": "4r3/2P2pp1/5k1p/5P2/1P1R1B2/8/7P/1K6 w - - 0 42",
+      "comment": "Grab the rook; my rook on e8 can still cover c8 against promotion.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1103,
+        "output_tokens": 455,
+        "seconds": 5.5,
+        "cost_usd": 0.01351,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/082.png",
+        "black": "frames/black/082.png"
+      }
+    },
+    {
+      "ply": 83,
+      "move_number": 42,
+      "color": "white",
+      "san": "Rd8",
+      "uci": "d4d8",
+      "fen": "3Rr3/2P2pp1/5k1p/5P2/1P3B2/8/7P/1K6 b - - 1 42",
+      "comment": "Challenging Black's rook on the back rank forces immediate promotion of the c7-pawn.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 953,
+        "output_tokens": 2494,
+        "seconds": 32.1,
+        "cost_usd": 0.05369,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/083.png",
+        "black": "frames/black/083.png"
+      }
+    },
+    {
+      "ply": 84,
+      "move_number": 42,
+      "color": "black",
+      "san": "Re1+",
+      "uci": "e8e1",
+      "fen": "3R4/2P2pp1/5k1p/5P2/1P3B2/8/7P/1K2r3 w - - 2 43",
+      "comment": "Checking to harass the king and seek counterplay against White's c-pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1142,
+        "output_tokens": 732,
+        "seconds": 8.3,
+        "cost_usd": 0.01921,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/084.png",
+        "black": "frames/black/084.png"
+      }
+    },
+    {
+      "ply": 85,
+      "move_number": 43,
+      "color": "white",
+      "san": "Bc1",
+      "uci": "f4c1",
+      "fen": "3R4/2P2pp1/5k1p/5P2/1P6/8/7P/1KB1r3 b - - 3 43",
+      "comment": "Blocking the check and ensuring the c-pawn promotes next move.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 882,
+        "output_tokens": 1382,
+        "seconds": 17.4,
+        "cost_usd": 0.03117,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/085.png",
+        "black": "frames/black/085.png"
+      }
+    },
+    {
+      "ply": 86,
+      "move_number": 43,
+      "color": "black",
+      "san": "Ke7",
+      "uci": "f6e7",
+      "fen": "3R4/2P1kpp1/7p/5P2/1P6/8/7P/1KB1r3 w - - 4 44",
+      "comment": "Attacking the rook on d8 and racing my king toward the c-pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1164,
+        "output_tokens": 676,
+        "seconds": 7.6,
+        "cost_usd": 0.01818,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/086.png",
+        "black": "frames/black/086.png"
+      }
+    },
+    {
+      "ply": 87,
+      "move_number": 44,
+      "color": "white",
+      "san": "c8=Q",
+      "uci": "c7c8q",
+      "fen": "2QR4/4kpp1/7p/5P2/1P6/8/7P/1KB1r3 b - - 0 44",
+      "comment": "Promoting to a queen defends the c1-bishop and wins decisive material.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 958,
+        "output_tokens": 10432,
+        "seconds": 118.1,
+        "cost_usd": 0.21247,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/087.png",
+        "black": "frames/black/087.png"
+      }
+    },
+    {
+      "ply": 88,
+      "move_number": 44,
+      "color": "black",
+      "san": "Rxc1+",
+      "uci": "e1c1",
+      "fen": "2QR4/4kpp1/7p/5P2/1P6/8/7P/1Kr5 w - - 0 45",
+      "comment": "Grabbing the bishop with check to reduce White's material and attacking force.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1160,
+        "output_tokens": 508,
+        "seconds": 6.4,
+        "cost_usd": 0.0148,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/088.png",
+        "black": "frames/black/088.png"
+      }
+    },
+    {
+      "ply": 89,
+      "move_number": 45,
+      "color": "white",
+      "san": "Kxc1",
+      "uci": "b1c1",
+      "fen": "2QR4/4kpp1/7p/5P2/1P6/8/7P/2K5 b - - 0 45",
+      "comment": "Capture Black's last rook while keeping the d8-rook defended for a quick mate.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 891,
+        "output_tokens": 1518,
+        "seconds": 18.2,
+        "cost_usd": 0.03392,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/089.png",
+        "black": "frames/black/089.png"
+      }
+    },
+    {
+      "ply": 90,
+      "move_number": 45,
+      "color": "black",
+      "san": "Kf6",
+      "uci": "e7f6",
+      "fen": "2QR4/5pp1/5k1p/5P2/1P6/8/7P/2K5 w - - 1 46",
+      "comment": "Activating the king and dodging immediate mating threats on the back rank.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1125,
+        "output_tokens": 205,
+        "seconds": 2.8,
+        "cost_usd": 0.0086,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/090.png",
+        "black": "frames/black/090.png"
+      }
+    },
+    {
+      "ply": 91,
+      "move_number": 46,
+      "color": "white",
+      "san": "Qc5",
+      "uci": "c8c5",
+      "fen": "3R4/5pp1/5k1p/2Q2P2/1P6/8/7P/2K5 b - - 2 46",
+      "comment": "Qc5 traps the Black king completely and sets up an unstoppable mating net.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 981,
+        "output_tokens": 15024,
+        "seconds": 133.2,
+        "cost_usd": 0.3044,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/091.png",
+        "black": "frames/black/091.png"
+      }
+    },
+    {
+      "ply": 92,
+      "move_number": 46,
+      "color": "black",
+      "san": "g6",
+      "uci": "g7g6",
+      "fen": "3R4/5p2/5kpp/2Q2P2/1P6/8/7P/2K5 w - - 0 47",
+      "comment": "Trading off White's advanced f-pawn to give my king more breathing room.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1137,
+        "output_tokens": 742,
+        "seconds": 9.4,
+        "cost_usd": 0.01939,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/092.png",
+        "black": "frames/black/092.png"
+      }
+    },
+    {
+      "ply": 93,
+      "move_number": 47,
+      "color": "white",
+      "san": "Rd6+",
+      "uci": "d8d6",
+      "fen": "8/5p2/3R1kpp/2Q2P2/1P6/8/7P/2K5 b - - 1 47",
+      "comment": "Rd6+ drives the black king back to set up a decisive mating net.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 1023,
+        "output_tokens": 25832,
+        "seconds": 229.3,
+        "cost_usd": 0.52073,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/093.png",
+        "black": "frames/black/093.png"
+      }
+    },
+    {
+      "ply": 94,
+      "move_number": 47,
+      "color": "black",
+      "san": "Kg5",
+      "uci": "f6g5",
+      "fen": "8/5p2/3R2pp/2Q2Pk1/1P6/8/7P/2K5 w - - 2 48",
+      "comment": "Activating the king toward White's pawns while avoiding the quick mating nets.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1148,
+        "output_tokens": 743,
+        "seconds": 8.7,
+        "cost_usd": 0.01945,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/094.png",
+        "black": "frames/black/094.png"
+      }
+    },
+    {
+      "ply": 95,
+      "move_number": 48,
+      "color": "white",
+      "san": "fxg6+",
+      "uci": "f5g6",
+      "fen": "8/5p2/3R2Pp/2Q3k1/1P6/8/7P/2K5 b - - 0 48",
+      "comment": "This discovered check clears g6 and drives Black's king directly into a mating net.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 1023,
+        "output_tokens": 19438,
+        "seconds": 168.1,
+        "cost_usd": 0.39285,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/095.png",
+        "black": "frames/black/095.png"
+      }
+    },
+    {
+      "ply": 96,
+      "move_number": 48,
+      "color": "black",
+      "san": "Kg4",
+      "uci": "g5g4",
+      "fen": "8/5p2/3R2Pp/2Q5/1P4k1/8/7P/2K5 w - - 1 49",
+      "comment": "The king steps away from the checks, staying active and avoiding mating nets.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1164,
+        "output_tokens": 738,
+        "seconds": 9.0,
+        "cost_usd": 0.01942,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/096.png",
+        "black": "frames/black/096.png"
+      }
+    },
+    {
+      "ply": 97,
+      "move_number": 49,
+      "color": "white",
+      "san": "Rd4+",
+      "uci": "d6d4",
+      "fen": "8/5p2/6Pp/2Q5/1P1R2k1/8/7P/2K5 b - - 2 49",
+      "comment": "Rd4+ forces Black's king backward into a decisive ladder checkmate.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 34842,
+        "output_tokens": 43688,
+        "seconds": 789.1,
+        "cost_usd": 1.01313,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/097.png",
+        "black": "frames/black/097.png"
+      }
+    },
+    {
+      "ply": 98,
+      "move_number": 49,
+      "color": "black",
+      "san": "Kf3",
+      "uci": "g4f3",
+      "fen": "8/5p2/6Pp/2Q5/1P1R4/5k2/7P/2K5 w - - 3 50",
+      "comment": "Centralizing the king to avoid quick mating nets along the edge.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1169,
+        "output_tokens": 328,
+        "seconds": 4.6,
+        "cost_usd": 0.01124,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/098.png",
+        "black": "frames/black/098.png"
+      }
+    },
+    {
+      "ply": 99,
+      "move_number": 50,
+      "color": "white",
+      "san": "Qc3+",
+      "uci": "c5c3",
+      "fen": "8/5p2/6Pp/8/1P1R4/2Q2k2/7P/2K5 b - - 4 50",
+      "comment": "Driving Black's king toward the back rank for a forced ladder mate.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 1043,
+        "output_tokens": 26167,
+        "seconds": 247.0,
+        "cost_usd": 0.52751,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/099.png",
+        "black": "frames/black/099.png"
+      }
+    },
+    {
+      "ply": 100,
+      "move_number": 50,
+      "color": "black",
+      "san": "Kf2",
+      "uci": "f3f2",
+      "fen": "8/5p2/6Pp/8/1P1R4/2Q5/5k1P/2K5 w - - 5 51",
+      "comment": "Keeping the king active near White's h-pawn while dodging the heavy pieces.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1187,
+        "output_tokens": 666,
+        "seconds": 8.3,
+        "cost_usd": 0.01807,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/100.png",
+        "black": "frames/black/100.png"
+      }
+    },
+    {
+      "ply": 101,
+      "move_number": 51,
+      "color": "white",
+      "san": "Rf4+",
+      "uci": "d4f4",
+      "fen": "8/5p2/6Pp/8/1P3R2/2Q5/5k1P/2K5 b - - 6 51",
+      "comment": "Cutting off the f-file forces checkmate in at most three moves.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 1049,
+        "output_tokens": 6932,
+        "seconds": 82.0,
+        "cost_usd": 0.14284,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/101.png",
+        "black": "frames/black/101.png"
+      }
+    },
+    {
+      "ply": 102,
+      "move_number": 51,
+      "color": "black",
+      "san": "Ke2",
+      "uci": "f2e2",
+      "fen": "8/5p2/6Pp/8/1P3R2/2Q5/4k2P/2K5 w - - 7 52",
+      "comment": "Heading toward the center, away from the mating net on the kingside.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1200,
+        "output_tokens": 734,
+        "seconds": 9.4,
+        "cost_usd": 0.01948,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/102.png",
+        "black": "frames/black/102.png"
+      }
+    },
+    {
+      "ply": 103,
+      "move_number": 52,
+      "color": "white",
+      "san": "Qd2#",
+      "uci": "c3d2",
+      "fen": "8/5p2/6Pp/8/1P3R2/8/3Qk2P/2K5 b - - 8 52",
+      "comment": "The queen and king coordinate to deliver checkmate.",
+      "meta": {
+        "agent": "Gemini 4 Carbon",
+        "model": "gemini-4-carbon",
+        "input_tokens": 1064,
+        "output_tokens": 397,
+        "seconds": 7.6,
+        "cost_usd": 0.0122,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-carbon"
+      },
+      "frames": {
+        "white": "frames/white/103.png",
+        "black": "frames/black/103.png"
+      }
+    }
+  ],
+  "pgn": "game.pgn",
+  "viewer": "index.html",
+  "gif": {
+    "white": "game_white.gif",
+    "black": "game_black.gif"
+  },
+  "mp4": {
+    "white": "game_white.mp4",
+    "black": "game_black.mp4"
+  }
+}

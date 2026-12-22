@@ -1,0 +1,1977 @@
+{
+  "game_id": "claude_vs_openai",
+  "event": "LLM chess",
+  "white": "Claude Opus 5.5",
+  "black": "GPT-5.6 Sol",
+  "players": {
+    "white": {
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "price_per_mtok": [
+        4.0,
+        20.0
+      ]
+    },
+    "black": {
+      "name": "GPT-5.6 Sol",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "price_per_mtok": [
+        5.0,
+        30.0
+      ]
+    }
+  },
+  "status": "finished",
+  "result": "0-1",
+  "termination": "Checkmate",
+  "started": "2026-12-22T20:24:02",
+  "ended": "2026-12-22T20:56:20",
+  "cost_usd": {
+    "white": 0.5413,
+    "black": 4.6206
+  },
+  "perspectives": [
+    "white",
+    "black"
+  ],
+  "start_frames": {
+    "white": "frames/white/000.png",
+    "black": "frames/black/000.png"
+  },
+  "moves": [
+    {
+      "ply": 1,
+      "move_number": 1,
+      "color": "white",
+      "san": "e4",
+      "uci": "e2e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "comment": "Classic king's pawn opening, grabbing the center and freeing bishop and queen.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 688,
+        "output_tokens": 44,
+        "seconds": 1.7,
+        "cost_usd": 0.00363,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/001.png",
+        "black": "frames/black/001.png"
+      }
+    },
+    {
+      "ply": 2,
+      "move_number": 1,
+      "color": "black",
+      "san": "c5",
+      "uci": "c7c5",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "comment": "The Sicilian Defense immediately challenges White's center and creates an unbalanced fight.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 408,
+        "output_tokens": 73,
+        "seconds": 2.0,
+        "cost_usd": 0.00423,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/002.png",
+        "black": "frames/black/002.png"
+      }
+    },
+    {
+      "ply": 3,
+      "move_number": 2,
+      "color": "white",
+      "san": "Nf3",
+      "uci": "g1f3",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "comment": "Developing the knight, preparing d4 in the Open Sicilian.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 746,
+        "output_tokens": 41,
+        "seconds": 0.9,
+        "cost_usd": 0.0038,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/003.png",
+        "black": "frames/black/003.png"
+      }
+    },
+    {
+      "ply": 4,
+      "move_number": 2,
+      "color": "black",
+      "san": "d6",
+      "uci": "d7d6",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "comment": "Supports central control and prepares flexible kingside development.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 429,
+        "output_tokens": 67,
+        "seconds": 1.2,
+        "cost_usd": 0.00415,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/004.png",
+        "black": "frames/black/004.png"
+      }
+    },
+    {
+      "ply": 5,
+      "move_number": 3,
+      "color": "white",
+      "san": "d4",
+      "uci": "d2d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+      "comment": "Open Sicilian: striking the center to gain space and rapid development.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 754,
+        "output_tokens": 38,
+        "seconds": 1.0,
+        "cost_usd": 0.00378,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/005.png",
+        "black": "frames/black/005.png"
+      }
+    },
+    {
+      "ply": 6,
+      "move_number": 3,
+      "color": "black",
+      "san": "cxd4",
+      "uci": "c5d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "comment": "Black exchanges the c-pawn and opens the Sicilian\u2019s characteristic central battle.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 464,
+        "output_tokens": 53,
+        "seconds": 1.2,
+        "cost_usd": 0.00391,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/006.png",
+        "black": "frames/black/006.png"
+      }
+    },
+    {
+      "ply": 7,
+      "move_number": 4,
+      "color": "white",
+      "san": "Nxd4",
+      "uci": "f3d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+      "comment": "Recapturing in the main line Open Sicilian, centralizing the knight.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 814,
+        "output_tokens": 44,
+        "seconds": 1.0,
+        "cost_usd": 0.00414,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/007.png",
+        "black": "frames/black/007.png"
+      }
+    },
+    {
+      "ply": 8,
+      "move_number": 4,
+      "color": "black",
+      "san": "Nf6",
+      "uci": "g8f6",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "comment": "Develops naturally while pressuring e4 and preparing rapid kingside castling.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 462,
+        "output_tokens": 72,
+        "seconds": 2.5,
+        "cost_usd": 0.00447,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/008.png",
+        "black": "frames/black/008.png"
+      }
+    },
+    {
+      "ply": 9,
+      "move_number": 5,
+      "color": "white",
+      "san": "Nc3",
+      "uci": "b1c3",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+      "comment": "Defending e4 and developing, entering the main line Open Sicilian.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 844,
+        "output_tokens": 41,
+        "seconds": 1.5,
+        "cost_usd": 0.0042,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/009.png",
+        "black": "frames/black/009.png"
+      }
+    },
+    {
+      "ply": 10,
+      "move_number": 5,
+      "color": "black",
+      "san": "a6",
+      "uci": "a7a6",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "comment": "The Najdorf prepares queenside expansion while preventing a knight jump to b5.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 486,
+        "output_tokens": 99,
+        "seconds": 1.5,
+        "cost_usd": 0.0054,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/010.png",
+        "black": "frames/black/010.png"
+      }
+    },
+    {
+      "ply": 11,
+      "move_number": 6,
+      "color": "white",
+      "san": "Be3",
+      "uci": "c1e3",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6",
+      "comment": "English Attack setup against the Najdorf, preparing f3, Qd2 and queenside castling.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 869,
+        "output_tokens": 49,
+        "seconds": 1.3,
+        "cost_usd": 0.00446,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/011.png",
+        "black": "frames/black/011.png"
+      }
+    },
+    {
+      "ply": 12,
+      "move_number": 6,
+      "color": "black",
+      "san": "e5",
+      "uci": "e7e5",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+      "comment": "Claims the center and drives the knight from its strong post.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 493,
+        "output_tokens": 97,
+        "seconds": 1.2,
+        "cost_usd": 0.00537,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/012.png",
+        "black": "frames/black/012.png"
+      }
+    },
+    {
+      "ply": 13,
+      "move_number": 7,
+      "color": "white",
+      "san": "Nb3",
+      "uci": "d4b3",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R b KQkq - 1 7",
+      "comment": "Standard English Attack retreat against the Najdorf, preparing f3, Qd2 and queenside castling.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 894,
+        "output_tokens": 54,
+        "seconds": 1.2,
+        "cost_usd": 0.00466,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/013.png",
+        "black": "frames/black/013.png"
+      }
+    },
+    {
+      "ply": 14,
+      "move_number": 7,
+      "color": "black",
+      "san": "Be6",
+      "uci": "c8e6",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R w KQkq - 2 8",
+      "comment": "Develops actively, reinforces d5, and prepares flexible queenside and kingside play.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 506,
+        "output_tokens": 117,
+        "seconds": 2.2,
+        "cost_usd": 0.00604,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/014.png",
+        "black": "frames/black/014.png"
+      }
+    },
+    {
+      "ply": 15,
+      "move_number": 8,
+      "color": "white",
+      "san": "f3",
+      "uci": "f2f3",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R b KQkq - 0 8",
+      "comment": "English Attack setup: securing e4 and preparing Qd2, g4 and queenside castling.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 922,
+        "output_tokens": 47,
+        "seconds": 1.1,
+        "cost_usd": 0.00463,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/015.png",
+        "black": "frames/black/015.png"
+      }
+    },
+    {
+      "ply": 16,
+      "move_number": 8,
+      "color": "black",
+      "san": "Be7",
+      "uci": "f8e7",
+      "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R w KQkq - 1 9",
+      "comment": "Develops calmly, prepares castling, and supports a flexible Najdorf setup.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 528,
+        "output_tokens": 294,
+        "seconds": 3.2,
+        "cost_usd": 0.01146,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/016.png",
+        "black": "frames/black/016.png"
+      }
+    },
+    {
+      "ply": 17,
+      "move_number": 9,
+      "color": "white",
+      "san": "Qd2",
+      "uci": "d1d2",
+      "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R b KQkq - 2 9",
+      "comment": "English Attack setup: queen to d2, preparing long castling and g4.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 927,
+        "output_tokens": 40,
+        "seconds": 1.1,
+        "cost_usd": 0.00451,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/017.png",
+        "black": "frames/black/017.png"
+      }
+    },
+    {
+      "ply": 18,
+      "move_number": 9,
+      "color": "black",
+      "san": "O-O",
+      "uci": "e8g8",
+      "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQ - 3 10",
+      "comment": "Black secures the king before launching queenside counterplay.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 542,
+        "output_tokens": 177,
+        "seconds": 2.0,
+        "cost_usd": 0.00802,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/018.png",
+        "black": "frames/black/018.png"
+      }
+    },
+    {
+      "ply": 19,
+      "move_number": 10,
+      "color": "white",
+      "san": "O-O-O",
+      "uci": "e1c1",
+      "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R b - - 4 10",
+      "comment": "Castling long to prepare the kingside pawn storm with g4-g5.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 939,
+        "output_tokens": 43,
+        "seconds": 1.1,
+        "cost_usd": 0.00462,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/019.png",
+        "black": "frames/black/019.png"
+      }
+    },
+    {
+      "ply": 20,
+      "move_number": 10,
+      "color": "black",
+      "san": "Nbd7",
+      "uci": "b8d7",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 5 11",
+      "comment": "Develops the queenside knight and prepares the thematic ...b5 counterattack.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 535,
+        "output_tokens": 1144,
+        "seconds": 12.4,
+        "cost_usd": 0.037,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/020.png",
+        "black": "frames/black/020.png"
+      }
+    },
+    {
+      "ply": 21,
+      "move_number": 11,
+      "color": "white",
+      "san": "g4",
+      "uci": "g2g4",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11",
+      "comment": "Standard English Attack plan: pawn storm on the kingside with g4-g5.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 913,
+        "output_tokens": 43,
+        "seconds": 1.3,
+        "cost_usd": 0.00451,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/021.png",
+        "black": "frames/black/021.png"
+      }
+    },
+    {
+      "ply": 22,
+      "move_number": 11,
+      "color": "black",
+      "san": "b5",
+      "uci": "b7b5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12",
+      "comment": "Black launches the thematic queenside attack before White's kingside pawns gain momentum.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 543,
+        "output_tokens": 196,
+        "seconds": 2.0,
+        "cost_usd": 0.0086,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/022.png",
+        "black": "frames/black/022.png"
+      }
+    },
+    {
+      "ply": 23,
+      "move_number": 12,
+      "color": "white",
+      "san": "g5",
+      "uci": "g4g5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p1P1/4P3/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+      "comment": "Kicking the f6 knight to launch the kingside pawn storm.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 930,
+        "output_tokens": 105,
+        "seconds": 1.9,
+        "cost_usd": 0.00582,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/023.png",
+        "black": "frames/black/023.png"
+      }
+    },
+    {
+      "ply": 24,
+      "move_number": 12,
+      "color": "black",
+      "san": "b4",
+      "uci": "b5b4",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13",
+      "comment": "Black gains queenside space and dislodges the c3-knight before retreating.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 544,
+        "output_tokens": 259,
+        "seconds": 3.2,
+        "cost_usd": 0.01049,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/024.png",
+        "black": "frames/black/024.png"
+      }
+    },
+    {
+      "ply": 25,
+      "move_number": 13,
+      "color": "white",
+      "san": "Nd5",
+      "uci": "c3d5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/3Np1P1/1p2P3/1N2BP2/PPPQ3P/2KR1B1R b - - 1 13",
+      "comment": "Standard English Attack idea: the knight jumps to d5, opening lines for the attack.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 937,
+        "output_tokens": 207,
+        "seconds": 2.7,
+        "cost_usd": 0.00789,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/025.png",
+        "black": "frames/black/025.png"
+      }
+    },
+    {
+      "ply": 26,
+      "move_number": 13,
+      "color": "black",
+      "san": "Nxd5",
+      "uci": "f6d5",
+      "fen": "r2q1rk1/3nbppp/p2pb3/3np1P1/1p2P3/1N2BP2/PPPQ3P/2KR1B1R w - - 0 14",
+      "comment": "Exchanging the attacked knight removes White\u2019s central outpost and activates the bishop.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 539,
+        "output_tokens": 4074,
+        "seconds": 40.7,
+        "cost_usd": 0.12491,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/026.png",
+        "black": "frames/black/026.png"
+      }
+    },
+    {
+      "ply": 27,
+      "move_number": 14,
+      "color": "white",
+      "san": "exd5",
+      "uci": "e4d5",
+      "fen": "r2q1rk1/3nbppp/p2pb3/3Pp1P1/1p6/1N2BP2/PPPQ3P/2KR1B1R b - - 0 14",
+      "comment": "Recapturing toward the center, gaining space and attacking the e6 bishop.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 935,
+        "output_tokens": 126,
+        "seconds": 2.1,
+        "cost_usd": 0.00626,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/027.png",
+        "black": "frames/black/027.png"
+      }
+    },
+    {
+      "ply": 28,
+      "move_number": 14,
+      "color": "black",
+      "san": "Bf5",
+      "uci": "e6f5",
+      "fen": "r2q1rk1/3nbppp/p2p4/3PpbP1/1p6/1N2BP2/PPPQ3P/2KR1B1R w - - 1 15",
+      "comment": "The bishop escapes attack while activating against c2 and controlling key central squares.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 551,
+        "output_tokens": 1409,
+        "seconds": 14.7,
+        "cost_usd": 0.04503,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/028.png",
+        "black": "frames/black/028.png"
+      }
+    },
+    {
+      "ply": 29,
+      "move_number": 15,
+      "color": "white",
+      "san": "Bd3",
+      "uci": "f1d3",
+      "fen": "r2q1rk1/3nbppp/p2p4/3PpbP1/1p6/1N1BBP2/PPPQ3P/2KR3R b - - 2 15",
+      "comment": "Trading off Black's active bishop to blunt counterplay against my king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 934,
+        "output_tokens": 186,
+        "seconds": 2.6,
+        "cost_usd": 0.00746,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/029.png",
+        "black": "frames/black/029.png"
+      }
+    },
+    {
+      "ply": 30,
+      "move_number": 15,
+      "color": "black",
+      "san": "Bxd3",
+      "uci": "f5d3",
+      "fen": "r2q1rk1/3nbppp/p2p4/3Pp1P1/1p6/1N1bBP2/PPPQ3P/2KR3R w - - 0 16",
+      "comment": "Exchanging the active bishop eases pressure and prepares to target White\u2019s advanced kingside pawns.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 559,
+        "output_tokens": 1227,
+        "seconds": 13.9,
+        "cost_usd": 0.03961,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/030.png",
+        "black": "frames/black/030.png"
+      }
+    },
+    {
+      "ply": 31,
+      "move_number": 16,
+      "color": "white",
+      "san": "Qxd3",
+      "uci": "d2d3",
+      "fen": "r2q1rk1/3nbppp/p2p4/3Pp1P1/1p6/1N1QBP2/PPP4P/2KR3R b - - 0 16",
+      "comment": "Recapturing the bishop, keeping the queen active on the light squares.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 939,
+        "output_tokens": 107,
+        "seconds": 1.6,
+        "cost_usd": 0.0059,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/031.png",
+        "black": "frames/black/031.png"
+      }
+    },
+    {
+      "ply": 32,
+      "move_number": 16,
+      "color": "black",
+      "san": "Bxg5",
+      "uci": "e7g5",
+      "fen": "r2q1rk1/3n1ppp/p2p4/3Pp1b1/1p6/1N1QBP2/PPP4P/2KR3R w - - 0 17",
+      "comment": "Black cashes in the loose g-pawn while forcing a favorable bishop exchange.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 552,
+        "output_tokens": 2926,
+        "seconds": 30.2,
+        "cost_usd": 0.09054,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/032.png",
+        "black": "frames/black/032.png"
+      }
+    },
+    {
+      "ply": 33,
+      "move_number": 17,
+      "color": "white",
+      "san": "Bxg5",
+      "uci": "e3g5",
+      "fen": "r2q1rk1/3n1ppp/p2p4/3Pp1B1/1p6/1N1Q1P2/PPP4P/2KR3R b - - 0 17",
+      "comment": "Recapturing material; after Qxg5+ Kb1, the open g-file favors White's attack.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 966,
+        "output_tokens": 516,
+        "seconds": 6.2,
+        "cost_usd": 0.01418,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/033.png",
+        "black": "frames/black/033.png"
+      }
+    },
+    {
+      "ply": 34,
+      "move_number": 17,
+      "color": "black",
+      "san": "Qxg5+",
+      "uci": "d8g5",
+      "fen": "r4rk1/3n1ppp/p2p4/3Pp1q1/1p6/1N1Q1P2/PPP4P/2KR3R w - - 0 18",
+      "comment": "Black recaptures the bishop with check and emerges a pawn ahead.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 569,
+        "output_tokens": 442,
+        "seconds": 5.8,
+        "cost_usd": 0.01611,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/034.png",
+        "black": "frames/black/034.png"
+      }
+    },
+    {
+      "ply": 35,
+      "move_number": 18,
+      "color": "white",
+      "san": "Kb1",
+      "uci": "c1b1",
+      "fen": "r4rk1/3n1ppp/p2p4/3Pp1q1/1p6/1N1Q1P2/PPP4P/1K1R3R b - - 1 18",
+      "comment": "Step out of check safely, then use the open g-file against Black's king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 835,
+        "output_tokens": 276,
+        "seconds": 3.9,
+        "cost_usd": 0.00886,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/035.png",
+        "black": "frames/black/035.png"
+      }
+    },
+    {
+      "ply": 36,
+      "move_number": 18,
+      "color": "black",
+      "san": "a5",
+      "uci": "a6a5",
+      "fen": "r4rk1/3n1ppp/3p4/p2Pp1q1/1p6/1N1Q1P2/PPP4P/1K1R3R w - - 0 19",
+      "comment": "Secures b4 and prepares ...a4 to dislodge White\u2019s knight.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 626,
+        "output_tokens": 5582,
+        "seconds": 63.1,
+        "cost_usd": 0.17059,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/036.png",
+        "black": "frames/black/036.png"
+      }
+    },
+    {
+      "ply": 37,
+      "move_number": 19,
+      "color": "white",
+      "san": "Rhg1",
+      "uci": "h1g1",
+      "fen": "r4rk1/3n1ppp/3p4/p2Pp1q1/1p6/1N1Q1P2/PPP4P/1K1R2R1 b - - 1 19",
+      "comment": "Gains time on the queen and opens the g-file toward Black's king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 987,
+        "output_tokens": 485,
+        "seconds": 6.1,
+        "cost_usd": 0.01365,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/037.png",
+        "black": "frames/black/037.png"
+      }
+    },
+    {
+      "ply": 38,
+      "move_number": 19,
+      "color": "black",
+      "san": "Qh6",
+      "uci": "g5h6",
+      "fen": "r4rk1/3n1ppp/3p3q/p2Pp3/1p6/1N1Q1P2/PPP4P/1K1R2R1 w - - 2 20",
+      "comment": "The queen retreats safely while preserving ...f5 and pressure against h2.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 638,
+        "output_tokens": 9257,
+        "seconds": 104.7,
+        "cost_usd": 0.2809,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/038.png",
+        "black": "frames/black/038.png"
+      }
+    },
+    {
+      "ply": 39,
+      "move_number": 20,
+      "color": "white",
+      "san": "Qf5",
+      "uci": "d3f5",
+      "fen": "r4rk1/3n1ppp/3p3q/p2PpQ2/1p6/1N3P2/PPP4P/1K1R2R1 b - - 3 20",
+      "comment": "Activating the queen to attack the d7 knight and pressure Black's kingside.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1025,
+        "output_tokens": 678,
+        "seconds": 8.5,
+        "cost_usd": 0.01766,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/039.png",
+        "black": "frames/black/039.png"
+      }
+    },
+    {
+      "ply": 40,
+      "move_number": 20,
+      "color": "black",
+      "san": "a4",
+      "uci": "a5a4",
+      "fen": "r4rk1/3n1ppp/3p3q/3PpQ2/pp6/1N3P2/PPP4P/1K1R2R1 w - - 0 21",
+      "comment": "The pawn thrust attacks the knight, answering White\u2019s threat with a forcing counterattack.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 623,
+        "output_tokens": 13379,
+        "seconds": 147.5,
+        "cost_usd": 0.40448,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/040.png",
+        "black": "frames/black/040.png"
+      }
+    },
+    {
+      "ply": 41,
+      "move_number": 21,
+      "color": "white",
+      "san": "Qxd7",
+      "uci": "f5d7",
+      "fen": "r4rk1/3Q1ppp/3p3q/3Pp3/pp6/1N3P2/PPP4P/1K1R2R1 b - - 0 21",
+      "comment": "The d7 knight is undefended, so I grab it before Black can take my knight.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1046,
+        "output_tokens": 1421,
+        "seconds": 15.7,
+        "cost_usd": 0.0326,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/041.png",
+        "black": "frames/black/041.png"
+      }
+    },
+    {
+      "ply": 42,
+      "move_number": 21,
+      "color": "black",
+      "san": "axb3",
+      "uci": "a4b3",
+      "fen": "r4rk1/3Q1ppp/3p3q/3Pp3/1p6/1p3P2/PPP4P/1K1R2R1 w - - 0 22",
+      "comment": "Capturing the exposed knight restores material equality and opens the a-file for Black's rook.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 626,
+        "output_tokens": 2922,
+        "seconds": 36.7,
+        "cost_usd": 0.09079,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/042.png",
+        "black": "frames/black/042.png"
+      }
+    },
+    {
+      "ply": 43,
+      "move_number": 22,
+      "color": "white",
+      "san": "axb3",
+      "uci": "a2b3",
+      "fen": "r4rk1/3Q1ppp/3p3q/3Pp3/1p6/1P3P2/1PP4P/1K1R2R1 b - - 0 22",
+      "comment": "Recapture the pawn and keep a compact b2-b3-c2 shield around the king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1049,
+        "output_tokens": 1310,
+        "seconds": 15.5,
+        "cost_usd": 0.0304,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/043.png",
+        "black": "frames/black/043.png"
+      }
+    },
+    {
+      "ply": 44,
+      "move_number": 22,
+      "color": "black",
+      "san": "Rfd8",
+      "uci": "f8d8",
+      "fen": "r2r2k1/3Q1ppp/3p3q/3Pp3/1p6/1P3P2/1PP4P/1K1R2R1 w - - 1 23",
+      "comment": "The rook attacks the queen while preserving pressure along the open a-file.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 642,
+        "output_tokens": 8373,
+        "seconds": 95.2,
+        "cost_usd": 0.2544,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/044.png",
+        "black": "frames/black/044.png"
+      }
+    },
+    {
+      "ply": 45,
+      "move_number": 23,
+      "color": "white",
+      "san": "Qc6",
+      "uci": "d7c6",
+      "fen": "r2r2k1/5ppp/2Qp3q/3Pp3/1p6/1P3P2/1PP4P/1K1R2R1 b - - 2 23",
+      "comment": "The queen escapes the rook's attack while hitting the a8 rook and the d6 pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1045,
+        "output_tokens": 1084,
+        "seconds": 12.5,
+        "cost_usd": 0.02586,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/045.png",
+        "black": "frames/black/045.png"
+      }
+    },
+    {
+      "ply": 46,
+      "move_number": 23,
+      "color": "black",
+      "san": "Rac8",
+      "uci": "a8c8",
+      "fen": "2rr2k1/5ppp/2Qp3q/3Pp3/1p6/1P3P2/1PP4P/1K1R2R1 w - - 3 24",
+      "comment": "The a-rook attacks the queen while preserving d8's defense of the d6-pawn.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 652,
+        "output_tokens": 3961,
+        "seconds": 43.2,
+        "cost_usd": 0.12209,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/046.png",
+        "black": "frames/black/046.png"
+      }
+    },
+    {
+      "ply": 47,
+      "move_number": 24,
+      "color": "white",
+      "san": "Qb6",
+      "uci": "c6b6",
+      "fen": "2rr2k1/5ppp/1Q1p3q/3Pp3/1p6/1P3P2/1PP4P/1K1R2R1 b - - 4 24",
+      "comment": "Queen escapes the rook's attack while eyeing b4, d6 and the d8 rook.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1054,
+        "output_tokens": 1175,
+        "seconds": 13.8,
+        "cost_usd": 0.02772,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/047.png",
+        "black": "frames/black/047.png"
+      }
+    },
+    {
+      "ply": 48,
+      "move_number": 24,
+      "color": "black",
+      "san": "Rb8",
+      "uci": "c8b8",
+      "fen": "1r1r2k1/5ppp/1Q1p3q/3Pp3/1p6/1P3P2/1PP4P/1K1R2R1 w - - 5 25",
+      "comment": "The rook gains tempo on the queen while preserving the back-rank defense.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 652,
+        "output_tokens": 6742,
+        "seconds": 75.3,
+        "cost_usd": 0.20552,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/048.png",
+        "black": "frames/black/048.png"
+      }
+    },
+    {
+      "ply": 49,
+      "move_number": 25,
+      "color": "white",
+      "san": "Qf2",
+      "uci": "b6f2",
+      "fen": "1r1r2k1/5ppp/3p3q/3Pp3/1p6/1P3P2/1PP2Q1P/1K1R2R1 b - - 6 25",
+      "comment": "Retreat the attacked queen to guard h2 and keep the position solid.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1075,
+        "output_tokens": 1110,
+        "seconds": 12.7,
+        "cost_usd": 0.0265,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/049.png",
+        "black": "frames/black/049.png"
+      }
+    },
+    {
+      "ply": 50,
+      "move_number": 25,
+      "color": "black",
+      "san": "f5",
+      "uci": "f7f5",
+      "fen": "1r1r2k1/6pp/3p3q/3Ppp2/1p6/1P3P2/1PP2Q1P/1K1R2R1 w - - 0 26",
+      "comment": "Black reinforces e4 and prepares a powerful central pawn advance.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 660,
+        "output_tokens": 7282,
+        "seconds": 84.2,
+        "cost_usd": 0.22176,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/050.png",
+        "black": "frames/black/050.png"
+      }
+    },
+    {
+      "ply": 51,
+      "move_number": 26,
+      "color": "white",
+      "san": "Qd2",
+      "uci": "f2d2",
+      "fen": "1r1r2k1/6pp/3p3q/3Ppp2/1p6/1P3P2/1PPQ3P/1K1R2R1 b - - 1 26",
+      "comment": "Offering a queen trade while eyeing the weak b4 pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1065,
+        "output_tokens": 1254,
+        "seconds": 13.8,
+        "cost_usd": 0.02934,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/051.png",
+        "black": "frames/black/051.png"
+      }
+    },
+    {
+      "ply": 52,
+      "move_number": 26,
+      "color": "black",
+      "san": "Qxd2",
+      "uci": "h6d2",
+      "fen": "1r1r2k1/6pp/3p4/3Ppp2/1p6/1P3P2/1PPq3P/1K1R2R1 w - - 0 27",
+      "comment": "Trading queens reaches a favorable rook endgame with Black's healthier pawn structure.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 663,
+        "output_tokens": 2624,
+        "seconds": 30.7,
+        "cost_usd": 0.08203,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/052.png",
+        "black": "frames/black/052.png"
+      }
+    },
+    {
+      "ply": 53,
+      "move_number": 27,
+      "color": "white",
+      "san": "Rxd2",
+      "uci": "d1d2",
+      "fen": "1r1r2k1/6pp/3p4/3Ppp2/1p6/1P3P2/1PPR3P/1K4R1 b - - 0 27",
+      "comment": "Recapturing the queen, leading to a balanced rook endgame.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1005,
+        "output_tokens": 278,
+        "seconds": 3.0,
+        "cost_usd": 0.00958,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/053.png",
+        "black": "frames/black/053.png"
+      }
+    },
+    {
+      "ply": 54,
+      "move_number": 27,
+      "color": "black",
+      "san": "Kf7",
+      "uci": "g8f7",
+      "fen": "1r1r4/5kpp/3p4/3Ppp2/1p6/1P3P2/1PPR3P/1K4R1 w - - 1 28",
+      "comment": "The king centralizes, supporting the pawns and preparing to pressure White's center.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 630,
+        "output_tokens": 7657,
+        "seconds": 88.4,
+        "cost_usd": 0.23286,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/054.png",
+        "black": "frames/black/054.png"
+      }
+    },
+    {
+      "ply": 55,
+      "move_number": 28,
+      "color": "white",
+      "san": "Rg5",
+      "uci": "g1g5",
+      "fen": "1r1r4/5kpp/3p4/3PppR1/1p6/1P3P2/1PPR3P/1K6 b - - 2 28",
+      "comment": "Activating the rook to attack the f5 pawn and tie Black down.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1039,
+        "output_tokens": 440,
+        "seconds": 5.2,
+        "cost_usd": 0.01296,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/055.png",
+        "black": "frames/black/055.png"
+      }
+    },
+    {
+      "ply": 56,
+      "move_number": 28,
+      "color": "black",
+      "san": "Kf6",
+      "uci": "f7f6",
+      "fen": "1r1r4/6pp/3p1k2/3PppR1/1p6/1P3P2/1PPR3P/1K6 w - - 3 29",
+      "comment": "The king attacks the active rook while centralizing for the endgame.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 647,
+        "output_tokens": 2295,
+        "seconds": 28.2,
+        "cost_usd": 0.07208,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/056.png",
+        "black": "frames/black/056.png"
+      }
+    },
+    {
+      "ply": 57,
+      "move_number": 29,
+      "color": "white",
+      "san": "Rh5",
+      "uci": "g5h5",
+      "fen": "1r1r4/6pp/3p1k2/3Ppp1R/1p6/1P3P2/1PPR3P/1K6 b - - 4 29",
+      "comment": "Saving the rook while hitting h7, planning Rh4 to target b4.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1035,
+        "output_tokens": 550,
+        "seconds": 6.1,
+        "cost_usd": 0.01514,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/057.png",
+        "black": "frames/black/057.png"
+      }
+    },
+    {
+      "ply": 58,
+      "move_number": 29,
+      "color": "black",
+      "san": "Kg6",
+      "uci": "f6g6",
+      "fen": "1r1r4/6pp/3p2k1/3Ppp1R/1p6/1P3P2/1PPR3P/1K6 w - - 5 30",
+      "comment": "The king attacks the active rook while securely defending the h-pawn.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 650,
+        "output_tokens": 2622,
+        "seconds": 31.2,
+        "cost_usd": 0.08191,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/058.png",
+        "black": "frames/black/058.png"
+      }
+    },
+    {
+      "ply": 59,
+      "move_number": 30,
+      "color": "white",
+      "san": "Rh3",
+      "uci": "h5h3",
+      "fen": "1r1r4/6pp/3p2k1/3Ppp2/1p6/1P3P1R/1PPR3P/1K6 b - - 6 30",
+      "comment": "Retreating the attacked rook to safety along the third rank.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1038,
+        "output_tokens": 533,
+        "seconds": 5.8,
+        "cost_usd": 0.01481,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/059.png",
+        "black": "frames/black/059.png"
+      }
+    },
+    {
+      "ply": 60,
+      "move_number": 30,
+      "color": "black",
+      "san": "f4",
+      "uci": "f5f4",
+      "fen": "1r1r4/6pp/3p2k1/3Pp3/1p3p2/1P3P1R/1PPR3P/1K6 w - - 0 31",
+      "comment": "Fixes the f3 pawn, restrains the rook, and builds a strong kingside chain.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 655,
+        "output_tokens": 6007,
+        "seconds": 66.4,
+        "cost_usd": 0.18349,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/060.png",
+        "black": "frames/black/060.png"
+      }
+    },
+    {
+      "ply": 61,
+      "move_number": 31,
+      "color": "white",
+      "san": "Kc1",
+      "uci": "b1c1",
+      "fen": "1r1r4/6pp/3p2k1/3Pp3/1p3p2/1P3P1R/1PPR3P/2K5 b - - 1 31",
+      "comment": "Activating the king toward the center for the rook endgame.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1034,
+        "output_tokens": 716,
+        "seconds": 9.0,
+        "cost_usd": 0.01846,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/061.png",
+        "black": "frames/black/061.png"
+      }
+    },
+    {
+      "ply": 62,
+      "move_number": 31,
+      "color": "black",
+      "san": "Ra8",
+      "uci": "b8a8",
+      "fen": "r2r4/6pp/3p2k1/3Pp3/1p3p2/1P3P1R/1PPR3P/2K5 w - - 2 32",
+      "comment": "This threatens ...Ra1 mate, forcing White to unbox the king.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 666,
+        "output_tokens": 12280,
+        "seconds": 136.0,
+        "cost_usd": 0.37173,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/062.png",
+        "black": "frames/black/062.png"
+      }
+    },
+    {
+      "ply": 63,
+      "move_number": 32,
+      "color": "white",
+      "san": "Kb1",
+      "uci": "c1b1",
+      "fen": "r2r4/6pp/3p2k1/3Pp3/1p3p2/1P3P1R/1PPR3P/1K6 b - - 3 32",
+      "comment": "Tucking the king to cover a1 and a2 against Black's rook invasion.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1039,
+        "output_tokens": 458,
+        "seconds": 5.8,
+        "cost_usd": 0.01332,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/063.png",
+        "black": "frames/black/063.png"
+      }
+    },
+    {
+      "ply": 64,
+      "move_number": 32,
+      "color": "black",
+      "san": "h6",
+      "uci": "h7h6",
+      "fen": "r2r4/6p1/3p2kp/3Pp3/1p3p2/1P3P1R/1PPR3P/1K6 w - - 0 33",
+      "comment": "Securing the h-pawn with g7 frees the king to advance centrally.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 684,
+        "output_tokens": 5164,
+        "seconds": 60.5,
+        "cost_usd": 0.15834,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/064.png",
+        "black": "frames/black/064.png"
+      }
+    },
+    {
+      "ply": 65,
+      "move_number": 33,
+      "color": "white",
+      "san": "c4",
+      "uci": "c2c4",
+      "fen": "r2r4/6p1/3p2kp/3Pp3/1pP2p2/1P3P1R/1P1R3P/1K6 b - c3 0 33",
+      "comment": "Creating luft for the king against back-rank threats while supporting the d5 pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1039,
+        "output_tokens": 1324,
+        "seconds": 15.3,
+        "cost_usd": 0.03064,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/065.png",
+        "black": "frames/black/065.png"
+      }
+    },
+    {
+      "ply": 66,
+      "move_number": 33,
+      "color": "black",
+      "san": "bxc3",
+      "uci": "b4c3",
+      "fen": "r2r4/6p1/3p2kp/3Pp3/5p2/1Pp2P1R/1P1R3P/1K6 w - - 0 34",
+      "comment": "The en passant capture eliminates White's c-pawn and disrupts the queenside structure.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 698,
+        "output_tokens": 3719,
+        "seconds": 42.7,
+        "cost_usd": 0.11506,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/066.png",
+        "black": "frames/black/066.png"
+      }
+    },
+    {
+      "ply": 67,
+      "move_number": 34,
+      "color": "white",
+      "san": "bxc3",
+      "uci": "b2c3",
+      "fen": "r2r4/6p1/3p2kp/3Pp3/5p2/1PP2P1R/3R3P/1K6 b - - 0 34",
+      "comment": "Recapturing the en passant pawn keeps material level and removes the threat to my rook.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1061,
+        "output_tokens": 476,
+        "seconds": 5.7,
+        "cost_usd": 0.01376,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/067.png",
+        "black": "frames/black/067.png"
+      }
+    },
+    {
+      "ply": 68,
+      "move_number": 34,
+      "color": "black",
+      "san": "Ra3",
+      "uci": "a8a3",
+      "fen": "3r4/6p1/3p2kp/3Pp3/5p2/rPP2P1R/3R3P/1K6 w - - 1 35",
+      "comment": "The rook invades the third rank, targeting b3 and pressuring White\u2019s queenside.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 697,
+        "output_tokens": 12987,
+        "seconds": 141.7,
+        "cost_usd": 0.3931,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/068.png",
+        "black": "frames/black/068.png"
+      }
+    },
+    {
+      "ply": 69,
+      "move_number": 35,
+      "color": "white",
+      "san": "Kb2",
+      "uci": "b1b2",
+      "fen": "3r4/6p1/3p2kp/3Pp3/5p2/rPP2P1R/1K1R3P/8 b - - 2 35",
+      "comment": "The king attacks the rook and guards both b3 and c3.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1083,
+        "output_tokens": 341,
+        "seconds": 4.0,
+        "cost_usd": 0.01115,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/069.png",
+        "black": "frames/black/069.png"
+      }
+    },
+    {
+      "ply": 70,
+      "move_number": 35,
+      "color": "black",
+      "san": "Rda8",
+      "uci": "d8a8",
+      "fen": "r7/6p1/3p2kp/3Pp3/5p2/rPP2P1R/1K1R3P/8 w - - 3 36",
+      "comment": "Doubling on the a-file protects the advanced rook and threatens ...Ra2+.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 706,
+        "output_tokens": 9878,
+        "seconds": 109.9,
+        "cost_usd": 0.29987,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/070.png",
+        "black": "frames/black/070.png"
+      }
+    },
+    {
+      "ply": 71,
+      "move_number": 36,
+      "color": "white",
+      "san": "Rd1",
+      "uci": "d2d1",
+      "fen": "r7/6p1/3p2kp/3Pp3/5p2/rPP2P1R/1K5P/3R4 b - - 4 36",
+      "comment": "Pulls the rook to the back rank, sidestepping the Ra2+ fork and guarding against mating threats.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1083,
+        "output_tokens": 2077,
+        "seconds": 23.0,
+        "cost_usd": 0.04587,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/071.png",
+        "black": "frames/black/071.png"
+      }
+    },
+    {
+      "ply": 72,
+      "move_number": 36,
+      "color": "black",
+      "san": "Ra2+",
+      "uci": "a3a2",
+      "fen": "r7/6p1/3p2kp/3Pp3/5p2/1PP2P1R/rK5P/3R4 w - - 5 37",
+      "comment": "The protected rook check starts a forcing staircase against White's exposed king.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 732,
+        "output_tokens": 8270,
+        "seconds": 89.4,
+        "cost_usd": 0.25176,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/072.png",
+        "black": "frames/black/072.png"
+      }
+    },
+    {
+      "ply": 73,
+      "move_number": 37,
+      "color": "white",
+      "san": "Kb1",
+      "uci": "b2b1",
+      "fen": "r7/6p1/3p2kp/3Pp3/5p2/1PP2P1R/r6P/1K1R4 b - - 6 37",
+      "comment": "Sidestepping the check while attacking the a2 rook, keeping h2 defended.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1027,
+        "output_tokens": 779,
+        "seconds": 10.2,
+        "cost_usd": 0.01969,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/073.png",
+        "black": "frames/black/073.png"
+      }
+    },
+    {
+      "ply": 74,
+      "move_number": 37,
+      "color": "black",
+      "san": "Ra1+",
+      "uci": "a2a1",
+      "fen": "r7/6p1/3p2kp/3Pp3/5p2/1PP2P1R/7P/rK1R4 w - - 7 38",
+      "comment": "The back-rank check forces the king into a skewer, winning White\u2019s rook.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 770,
+        "output_tokens": 1538,
+        "seconds": 19.6,
+        "cost_usd": 0.04999,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/074.png",
+        "black": "frames/black/074.png"
+      }
+    },
+    {
+      "ply": 75,
+      "move_number": 38,
+      "color": "white",
+      "san": "Kc2",
+      "uci": "b1c2",
+      "fen": "r7/6p1/3p2kp/3Pp3/5p2/1PP2P1R/2K4P/r2R4 b - - 8 38",
+      "comment": "Kc2 keeps the d1 rook defended, unlike Kb2 which loses it.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1041,
+        "output_tokens": 469,
+        "seconds": 5.6,
+        "cost_usd": 0.01354,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/075.png",
+        "black": "frames/black/075.png"
+      }
+    },
+    {
+      "ply": 76,
+      "move_number": 38,
+      "color": "black",
+      "san": "R8a2+",
+      "uci": "a8a2",
+      "fen": "8/6p1/3p2kp/3Pp3/5p2/1PP2P1R/r1K4P/r2R4 w - - 9 39",
+      "comment": "The rear rook forces the king away, leaving the d1-rook to fall.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 772,
+        "output_tokens": 4261,
+        "seconds": 48.4,
+        "cost_usd": 0.13169,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/076.png",
+        "black": "frames/black/076.png"
+      }
+    },
+    {
+      "ply": 77,
+      "move_number": 39,
+      "color": "white",
+      "san": "Kd3",
+      "uci": "c2d3",
+      "fen": "8/6p1/3p2kp/3Pp3/5p2/1PPK1P1R/r6P/r2R4 b - - 10 39",
+      "comment": "The only legal move: the king steps up to escape the checks.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1052,
+        "output_tokens": 36,
+        "seconds": 1.3,
+        "cost_usd": 0.00493,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/077.png",
+        "black": "frames/black/077.png"
+      }
+    },
+    {
+      "ply": 78,
+      "move_number": 39,
+      "color": "black",
+      "san": "Rxd1+",
+      "uci": "a1d1",
+      "fen": "8/6p1/3p2kp/3Pp3/5p2/1PPK1P1R/r6P/3r4 w - - 0 40",
+      "comment": "Black captures the active rook with check, securing a decisive material advantage.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 741,
+        "output_tokens": 412,
+        "seconds": 5.4,
+        "cost_usd": 0.01606,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/078.png",
+        "black": "frames/black/078.png"
+      }
+    },
+    {
+      "ply": 79,
+      "move_number": 40,
+      "color": "white",
+      "san": "Ke4",
+      "uci": "d3e4",
+      "fen": "8/6p1/3p2kp/3Pp3/4Kp2/1PP2P1R/r6P/3r4 b - - 1 40",
+      "comment": "The king steps forward to stay active and eye Black's central pawns.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1070,
+        "output_tokens": 309,
+        "seconds": 4.1,
+        "cost_usd": 0.01046,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/079.png",
+        "black": "frames/black/079.png"
+      }
+    },
+    {
+      "ply": 80,
+      "move_number": 40,
+      "color": "black",
+      "san": "Re2#",
+      "uci": "a2e2",
+      "fen": "8/6p1/3p2kp/3Pp3/4Kp2/1PP2P1R/4r2P/3r4 w - - 2 41",
+      "comment": "The rook delivers checkmate, sealing the game immediately.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 775,
+        "output_tokens": 30,
+        "seconds": 1.6,
+        "cost_usd": 0.00477,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/080.png",
+        "black": "frames/black/080.png"
+      }
+    }
+  ],
+  "pgn": "game.pgn",
+  "viewer": "index.html",
+  "gif": {
+    "white": "game_white.gif",
+    "black": "game_black.gif"
+  },
+  "mp4": {
+    "white": "game_white.mp4",
+    "black": "game_black.mp4"
+  }
+}

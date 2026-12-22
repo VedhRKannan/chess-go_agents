@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { --bg:#18181b; --panel:#232327; --line:#3a3a40; --fg:#f0f0f0; --muted:#a0a0aa; --accent:#baca2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  .viewer { display:flex; gap:20px; padding:20px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+  .stage { width:min(640px, 100%); }
+  .stage img { width:100%; display:block; border-radius:6px; aspect-ratio:640/824; background:var(--panel); }
+  .controls { display:flex; gap:6px; align-items:center; margin-top:10px; }
+  button { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px;
+           padding:6px 10px; font:inherit; cursor:pointer; min-width:40px; }
+  button:hover { border-color:var(--muted); }
+  input[type=range] { flex:1; accent-color:var(--accent); min-width:60px; }
+  .counter { color:var(--muted); font-variant-numeric:tabular-nums; min-width:4.5em; text-align:right; }
+  .side { width:280px; max-width:100%; display:flex; flex-direction:column; gap:10px; }
+  .meta p { margin:0; color:var(--muted); }
+  .score { background:var(--panel); border-radius:6px; overflow:hidden; margin:0 0 8px; font-size:15px; }
+  .row { display:grid; grid-template-columns:30px 1fr auto auto 1.6em; align-items:center; gap:6px; padding:7px 10px; }
+  .row + .row { border-top:1px solid var(--line); }
+  .row .name { font-weight:600; }
+  .chip { width:30px; height:30px; border-radius:5px; display:flex; align-items:center; justify-content:center; }
+  .chip.white { background:#3a3a40; } .chip.black { background:#d4d4d8; }
+  .chip svg { width:28px; height:28px; }
+  .tag { font-size:11px; font-weight:700; letter-spacing:.04em; padding:2px 6px; border-radius:4px; }
+  .tag.white { background:#f0f0f0; color:#18181b; } .tag.black { background:#0a0a0c; color:#f0f0f0; border:1px solid #5a5a62; }
+  .row .col { display:block; color:var(--muted); font-size:12px; font-weight:400; }
+  .row .cost { color:var(--muted); font-size:12px; font-weight:400; }
+  .row .pts { font-weight:700; font-size:18px; text-align:right; font-variant-numeric:tabular-nums; }
+  .row.win { background:#3a3520; }
+  .row.win .name, .row.win .pts { color:#f6d365; }
+  .row.lose .name, .row.lose .pts { color:var(--muted); }
+  .verdict { font-weight:600; margin:0 0 2px; }
+  .verdict.win { color:#f6d365; }
+  .moves { position:relative; max-height:420px; overflow:auto; background:var(--panel); border-radius:6px; padding:6px 0;
+           display:grid; grid-template-columns:3em 1fr 1fr; align-content:start; }
+  .moves .n { color:var(--muted); text-align:right; padding:3px 8px; }
+  .moves .m { padding:3px 8px; margin:0 4px; cursor:pointer; border-radius:4px; }
+  .moves .m:hover { background:#2f2f35; }
+  .moves .m.cur { background:var(--accent); color:#111; font-weight:600; }
+  .comment { background:var(--panel); border-radius:6px; padding:10px; min-height:3em; color:var(--fg); }
+  .comment .who { color:var(--muted); font-size:13px; display:block; margin-bottom:2px; }
+  .links a { color:var(--muted); margin-right:12px; font-size:13px; }
+  .back { color:var(--muted); font-size:13px; text-decoration:none; display:inline-block; margin-bottom:6px; }
+  .back:hover { color:var(--fg); }
+  .comment .stats { color:var(--muted); font-size:12px; display:block; margin-top:6px; }
+  .hint { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="viewer">
+  <div class="stage">
+    <img id="board" alt="Board position">
+    <div class="controls">
+      <button id="first" title="Start (Home)">⏮</button>
+      <button id="prev" title="Previous move (←)">◀</button>
+      <button id="play" title="Play / pause (Space)">▶</button>
+      <button id="next" title="Next move (→)">▶︎|</button>
+      <button id="last" title="End (End)">⏭</button>
+      <input id="slider" type="range" min="0" value="0" aria-label="Move">
+      <span class="counter" id="counter"></span>
+      <button id="flip" title="Flip board (F)">⇅ Flip</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="meta">
+      <a id="back" class="back" href="../index.html" hidden>← All games</a>
+      <h1 class="score" id="score"></h1>
+      <p class="verdict" id="verdict"></p>
+      <p id="sub"></p>
+    </div>
+    <div class="moves" id="moves"></div>
+    <div class="comment" id="comment"></div>
+    <div class="links" id="links"></div>
+    <div class="hint">← → step · Space play · F flip · click any move</div>
+  </div>
+</div>
+
+<script type="application/json" id="game">__GAME_JSON__</script>
+<script>
+(() => {
+  const G = JSON.parse(document.getElementById("game").textContent);
+  const KINGS = { white: `__KING_WHITE__`, black: `__KING_BLACK__` };
+  const N = G.moves.length;
+  const $ = (id) => document.getElementById(id);
+  let ply = 0, side = "white", timer = null;
+
+  // Restore position from the URL hash, e.g. #ply=5&side=black
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has("ply")) ply = Math.max(0, Math.min(N, parseInt(h.get("ply"), 10) || 0));
+  if (G.perspectives.includes(h.get("side"))) side = h.get("side");
+
+  const src = (p, s) => (p === 0 ? G.start_frames[s] : G.moves[p - 1].frames[s]);
+
+  // Preload every frame so stepping is instant
+  for (const s of G.perspectives) for (let p = 0; p <= N; p++) new Image().src = src(p, s);
+
+  // Scoreboard: one row per player, ordered like the board (the side at the bottom first,
+  // matching the names on the frame). Each score sits on its player's row, so order can't mislead.
+  const status = G.status || "finished";
+  const pts = { "1-0": { white: "1", black: "0" }, "0-1": { white: "0", black: "1" },
+                "1/2-1/2": { white: "½", black: "½" } }[G.result];
+  const winner = G.result === "1-0" ? "white" : G.result === "0-1" ? "black" : null;
+  const cost = G.cost_usd || {};
+  function renderScore() {
+    const box = $("score");
+    box.replaceChildren();
+    const order = side === "white" ? ["white", "black"] : ["black", "white"];
+    for (const col of order) {
+      const row = document.createElement("div");
+      row.className = "row" + (winner ? (winner === col ? " win" : " lose") : "");
+      const dot = document.createElement("span");
+      dot.className = `chip ${col}`; dot.innerHTML = KINGS[col];     // trusted: generated king SVG
+      const name = document.createElement("span");
+      name.className = "name"; name.textContent = (winner === col ? "🏆 " : "") + G[col];
+      const sub = document.createElement("span");
+      sub.className = "col";
+      const model = (G.players && G.players[col] && G.players[col].model) || "";
+      sub.textContent = model;
+      name.append(sub);
+      const c = document.createElement("span");
+      c.className = "cost"; c.textContent = cost[col] ? `$${cost[col].toFixed(2)}` : "";
+      const p = document.createElement("span");
+      p.className = "pts"; p.textContent = pts ? pts[col] : "";
+      const tag = document.createElement("span");
+      tag.className = `tag ${col}`; tag.textContent = col.toUpperCase();
+      row.append(dot, name, c, tag, p);
+      box.append(row);
+    }
+  }
+  const verdict = $("verdict");
+  function renderVerdict() {
+    if (status !== "finished") return;
+    const [a, b] = side === "white" ? ["white", "black"] : ["black", "white"];
+    const score = pts ? `${pts[a]}–${pts[b]} · ` : "";
+    verdict.textContent = score + (winner ? `${G[winner]} wins` : "Draw");
+  }
+  if (status === "finished") {
+    if (winner) verdict.classList.add("win");
+    $("sub").textContent = G.termination;
+  } else {
+    verdict.textContent = status === "in_progress" ? "● In progress" : "Aborted";
+    $("sub").textContent = status === "in_progress" ? "Refresh for new moves" : G.termination;
+  }
+  if (G.links) $("back").hidden = false;
+  $("slider").max = N;
+
+  // Move list: one row per full move
+  const cells = [];
+  const list = $("moves");
+  for (let i = 0; i < N; i += 2) {
+    const n = document.createElement("div");
+    n.className = "n"; n.textContent = G.moves[i].move_number + ".";
+    list.appendChild(n);
+    for (const j of [i, i + 1]) {
+      const c = document.createElement("div");
+      if (j < N) {
+        c.className = "m"; c.textContent = G.moves[j].san;
+        c.onclick = () => { stop(); go(j + 1); };
+        cells[j + 1] = c;
+      }
+      list.appendChild(c);
+    }
+  }
+
+  function renderLinks() {
+    const L = $("links");
+    L.replaceChildren();
+    if (!G.links) return;
+    const items = [["PGN", G.pgn]];
+    if (G.mp4) items.unshift(["MP4", G.mp4[side]], ["GIF", G.gif[side]]);
+    for (const [label, href] of items) {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = label; a.download = "";
+      L.appendChild(a);
+    }
+  }
+
+  function go(p) {
+    ply = Math.max(0, Math.min(N, p));
+    $("board").src = src(ply, side);
+    $("slider").value = ply;
+    $("counter").textContent = `${ply} / ${N}`;
+    cells.forEach((c) => c && c.classList.remove("cur"));
+    const cur = cells[ply];
+    if (cur) {                                   // keep the current move visible without scrolling the page
+      cur.classList.add("cur");
+      if (cur.offsetTop < list.scrollTop) list.scrollTop = cur.offsetTop - 6;
+      else if (cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = cur.offsetTop + cur.offsetHeight - list.clientHeight + 6;
+    }
+    const m = G.moves[ply - 1];
+    const box = $("comment");
+    box.replaceChildren();
+    if (m) {
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = `${m.color === "white" ? G.white : G.black} · ${m.move_number}${m.color === "white" ? "." : "..."} ${m.san}`;
+      box.append(who, document.createTextNode(m.comment || "No comment."));
+      const x = m.meta || {};
+      const bits = [];
+      if (x.seconds != null) bits.push(`${x.seconds}s`);
+      if (x.output_tokens) bits.push(`${x.output_tokens.toLocaleString()} output tokens`);
+      if (x.cost_usd) bits.push(`$${x.cost_usd.toFixed(3)}`);
+      if (x.attempts > 1) bits.push(`${x.attempts} tries`);
+      if (bits.length) {
+        const st = document.createElement("span");
+        st.className = "stats"; st.textContent = bits.join(" · ");
+        box.append(st);
+      }
+    } else {
+      box.textContent = "Starting position.";
+    }
+    try { history.replaceState(null, "", `#ply=${ply}&side=${side}`); } catch (e) {}
+  }
+
+  function stop() { clearInterval(timer); timer = null; $("play").textContent = "▶"; }
+  function play() {
+    if (ply >= N) go(0);
+    $("play").textContent = "⏸";
+    timer = setInterval(() => { if (ply >= N) stop(); else go(ply + 1); }, 1000);
+  }
+  function flip() { side = side === "white" ? "black" : "white"; renderScore(); renderVerdict(); renderLinks(); go(ply); }
+
+  $("first").onclick = () => { stop(); go(0); };
+  $("prev").onclick  = () => { stop(); go(ply - 1); };
+  $("next").onclick  = () => { stop(); go(ply + 1); };
+  $("last").onclick  = () => { stop(); go(N); };
+  $("play").onclick  = () => (timer ? stop() : play());
+  $("flip").onclick  = flip;
+  $("slider").oninput = (e) => { stop(); go(+e.target.value); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" && e.key !== " ") return;
+    const k = e.key;
+    if (k === "ArrowLeft") { stop(); go(ply - 1); }
+    else if (k === "ArrowRight") { stop(); go(ply + 1); }
+    else if (k === "Home") { stop(); go(0); }
+    else if (k === "End") { stop(); go(N); }
+    else if (k === " ") { timer ? stop() : play(); }
+    else if (k === "f" || k === "F") flip();
+    else return;
+    e.preventDefault();
+  });
+
+  renderScore();
+  renderVerdict();
+  renderLinks();
+  go(ply);
+})();
+</script>
+</body>
+</html>

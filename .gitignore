@@ -1,0 +1,28 @@
+# Secrets
+keys.env
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Generated game artifacts (large: frames, gifs, mp4s)
+games/*/frames/
+*.mp4
+*.gif
+*.log
+
+# Scratch notebook with ~3 MB of embedded outputs
+test.ipynb

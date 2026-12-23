@@ -1,0 +1,874 @@
+{
+  "game_id": "neon_vs_claude",
+  "event": "LLM chess",
+  "white": "Gemini 4 Neon",
+  "black": "Claude Opus 5.5",
+  "players": {
+    "white": {
+      "name": "Gemini 4 Neon",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "effort": "high",
+      "price_per_mtok": [
+        3.0,
+        15.0
+      ]
+    },
+    "black": {
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "price_per_mtok": [
+        4.0,
+        20.0
+      ]
+    }
+  },
+  "status": "in_progress",
+  "result": "*",
+  "termination": "In progress",
+  "started": "2026-12-22T23:49:05",
+  "ended": null,
+  "cost_usd": {
+    "white": 0.2724,
+    "black": 0.1218
+  },
+  "resumes": [
+    {
+      "at": "2026-12-23T00:05:35",
+      "ply": 27,
+      "after": "Aborted: AgentAPIError: Claude Opus 5.5: BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiHfWDxSWxQnocJwoC3KK, path: /v1/messages, type: invalid_request_error)"
+    }
+  ],
+  "perspectives": [
+    "white",
+    "black"
+  ],
+  "start_frames": {
+    "white": "frames/white/000.png",
+    "black": "frames/black/000.png"
+  },
+  "moves": [
+    {
+      "ply": 1,
+      "move_number": 1,
+      "color": "white",
+      "san": "e4",
+      "uci": "e2e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "comment": "Claiming the center and opening lines for the queen and bishop.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 586,
+        "output_tokens": 141,
+        "seconds": 6.1,
+        "cost_usd": 0.00387,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/001.png",
+        "black": "frames/black/001.png"
+      }
+    },
+    {
+      "ply": 2,
+      "move_number": 1,
+      "color": "black",
+      "san": "c5",
+      "uci": "c7c5",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "comment": "The Sicilian Defense, fighting for d4 and creating an imbalanced game.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 690,
+        "output_tokens": 44,
+        "seconds": 1.1,
+        "cost_usd": 0.00364,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/002.png",
+        "black": "frames/black/002.png"
+      }
+    },
+    {
+      "ply": 3,
+      "move_number": 2,
+      "color": "white",
+      "san": "Nf3",
+      "uci": "g1f3",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "comment": "Developing the knight toward the center and preparing to challenge with d4.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 625,
+        "output_tokens": 136,
+        "seconds": 4.1,
+        "cost_usd": 0.00392,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/003.png",
+        "black": "frames/black/003.png"
+      }
+    },
+    {
+      "ply": 4,
+      "move_number": 2,
+      "color": "black",
+      "san": "d6",
+      "uci": "d7d6",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "comment": "Classical Sicilian setup, preparing Nf6 and controlling e5.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 718,
+        "output_tokens": 42,
+        "seconds": 0.9,
+        "cost_usd": 0.00371,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/004.png",
+        "black": "frames/black/004.png"
+      }
+    },
+    {
+      "ply": 5,
+      "move_number": 3,
+      "color": "white",
+      "san": "d4",
+      "uci": "d2d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+      "comment": "Opening the center immediately to enter the Open Sicilian and fight for space.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 629,
+        "output_tokens": 246,
+        "seconds": 3.8,
+        "cost_usd": 0.00558,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/005.png",
+        "black": "frames/black/005.png"
+      }
+    },
+    {
+      "ply": 6,
+      "move_number": 3,
+      "color": "black",
+      "san": "cxd4",
+      "uci": "c5d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "comment": "Standard Open Sicilian: trading the c-pawn for White's central d-pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 769,
+        "output_tokens": 47,
+        "seconds": 1.0,
+        "cost_usd": 0.00402,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/006.png",
+        "black": "frames/black/006.png"
+      }
+    },
+    {
+      "ply": 7,
+      "move_number": 4,
+      "color": "white",
+      "san": "Nxd4",
+      "uci": "f3d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+      "comment": "Recapturing the central pawn with the knight to enter the Open Sicilian.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 662,
+        "output_tokens": 199,
+        "seconds": 3.3,
+        "cost_usd": 0.00497,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/007.png",
+        "black": "frames/black/007.png"
+      }
+    },
+    {
+      "ply": 8,
+      "move_number": 4,
+      "color": "black",
+      "san": "Nf6",
+      "uci": "g8f6",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "comment": "Standard Open Sicilian development, attacking e4 and inviting Nc3.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 770,
+        "output_tokens": 45,
+        "seconds": 1.0,
+        "cost_usd": 0.00398,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/008.png",
+        "black": "frames/black/008.png"
+      }
+    },
+    {
+      "ply": 9,
+      "move_number": 5,
+      "color": "white",
+      "san": "Nc3",
+      "uci": "b1c3",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+      "comment": "Developing the knight to defend the e4 pawn and control the center.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 684,
+        "output_tokens": 179,
+        "seconds": 3.4,
+        "cost_usd": 0.00474,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/009.png",
+        "black": "frames/black/009.png"
+      }
+    },
+    {
+      "ply": 10,
+      "move_number": 5,
+      "color": "black",
+      "san": "a6",
+      "uci": "a7a6",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "comment": "The Najdorf: a flexible move controlling b5 and preparing ...e5 or ...b5.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 807,
+        "output_tokens": 49,
+        "seconds": 1.0,
+        "cost_usd": 0.00421,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/010.png",
+        "black": "frames/black/010.png"
+      }
+    },
+    {
+      "ply": 11,
+      "move_number": 6,
+      "color": "white",
+      "san": "Be3",
+      "uci": "c1e3",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6",
+      "comment": "Launching the English Attack by developing the bishop and preparing f3 and Qd2.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 701,
+        "output_tokens": 266,
+        "seconds": 4.2,
+        "cost_usd": 0.00609,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/011.png",
+        "black": "frames/black/011.png"
+      }
+    },
+    {
+      "ply": 12,
+      "move_number": 6,
+      "color": "black",
+      "san": "e5",
+      "uci": "e7e5",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+      "comment": "Classical Najdorf: kicking the knight and claiming central space.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 816,
+        "output_tokens": 38,
+        "seconds": 1.2,
+        "cost_usd": 0.00402,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/012.png",
+        "black": "frames/black/012.png"
+      }
+    },
+    {
+      "ply": 13,
+      "move_number": 7,
+      "color": "white",
+      "san": "Nb3",
+      "uci": "d4b3",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R b KQkq - 1 7",
+      "comment": "Retreating the knight to b3, keeping the f-pawn free for the English Attack.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 718,
+        "output_tokens": 399,
+        "seconds": 6.6,
+        "cost_usd": 0.00814,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/013.png",
+        "black": "frames/black/013.png"
+      }
+    },
+    {
+      "ply": 14,
+      "move_number": 7,
+      "color": "black",
+      "san": "Be6",
+      "uci": "c8e6",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R w KQkq - 2 8",
+      "comment": "Standard English Attack Najdorf development, controlling d5 and preparing ...Be7 and castling.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 836,
+        "output_tokens": 51,
+        "seconds": 1.2,
+        "cost_usd": 0.00436,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/014.png",
+        "black": "frames/black/014.png"
+      }
+    },
+    {
+      "ply": 15,
+      "move_number": 8,
+      "color": "white",
+      "san": "f3",
+      "uci": "f2f3",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R b KQkq - 0 8",
+      "comment": "Secures the e4 pawn, prevents Ng4, and prepares the English Attack.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 731,
+        "output_tokens": 369,
+        "seconds": 4.8,
+        "cost_usd": 0.00773,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/015.png",
+        "black": "frames/black/015.png"
+      }
+    },
+    {
+      "ply": 16,
+      "move_number": 8,
+      "color": "black",
+      "san": "Be7",
+      "uci": "f8e7",
+      "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R w KQkq - 1 9",
+      "comment": "Solid Najdorf English Attack setup: develop the bishop and prepare to castle.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 867,
+        "output_tokens": 45,
+        "seconds": 1.0,
+        "cost_usd": 0.00437,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/016.png",
+        "black": "frames/black/016.png"
+      }
+    },
+    {
+      "ply": 17,
+      "move_number": 9,
+      "color": "white",
+      "san": "Qd2",
+      "uci": "d1d2",
+      "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R b KQkq - 2 9",
+      "comment": "Developing the queen to prepare queenside castling and launch a kingside pawn storm.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 735,
+        "output_tokens": 476,
+        "seconds": 7.1,
+        "cost_usd": 0.00934,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/017.png",
+        "black": "frames/black/017.png"
+      }
+    },
+    {
+      "ply": 18,
+      "move_number": 9,
+      "color": "black",
+      "san": "O-O",
+      "uci": "e8g8",
+      "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQ - 3 10",
+      "comment": "Castling to safety before the race of opposite-side attacks begins.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 883,
+        "output_tokens": 38,
+        "seconds": 1.4,
+        "cost_usd": 0.00429,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/018.png",
+        "black": "frames/black/018.png"
+      }
+    },
+    {
+      "ply": 19,
+      "move_number": 10,
+      "color": "white",
+      "san": "O-O-O",
+      "uci": "e1c1",
+      "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R b - - 4 10",
+      "comment": "Tucking the king away and bringing the rook to the d-file for an attack.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 748,
+        "output_tokens": 546,
+        "seconds": 6.5,
+        "cost_usd": 0.01043,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/019.png",
+        "black": "frames/black/019.png"
+      }
+    },
+    {
+      "ply": 20,
+      "move_number": 10,
+      "color": "black",
+      "san": "Nbd7",
+      "uci": "b8d7",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 5 11",
+      "comment": "Developing the knight, preparing the ...b5 queenside pawn storm in this English Attack.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 879,
+        "output_tokens": 122,
+        "seconds": 2.0,
+        "cost_usd": 0.00596,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/020.png",
+        "black": "frames/black/020.png"
+      }
+    },
+    {
+      "ply": 21,
+      "move_number": 11,
+      "color": "white",
+      "san": "g4",
+      "uci": "g2g4",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11",
+      "comment": "Launching the standard English Attack kingside pawn storm against Black's castled king.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 735,
+        "output_tokens": 564,
+        "seconds": 5.3,
+        "cost_usd": 0.01066,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/021.png",
+        "black": "frames/black/021.png"
+      }
+    },
+    {
+      "ply": 22,
+      "move_number": 11,
+      "color": "black",
+      "san": "b5",
+      "uci": "b7b5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12",
+      "comment": "Opposite-side castling means a race: launching the queenside pawn storm immediately.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 885,
+        "output_tokens": 109,
+        "seconds": 1.6,
+        "cost_usd": 0.00572,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/022.png",
+        "black": "frames/black/022.png"
+      }
+    },
+    {
+      "ply": 23,
+      "move_number": 12,
+      "color": "white",
+      "san": "g5",
+      "uci": "g4g5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p1P1/4P3/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+      "comment": "Pushing g5 immediately kicks the knight and launches White's kingside pawn storm.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 748,
+        "output_tokens": 428,
+        "seconds": 4.5,
+        "cost_usd": 0.00866,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/023.png",
+        "black": "frames/black/023.png"
+      }
+    },
+    {
+      "ply": 24,
+      "move_number": 12,
+      "color": "black",
+      "san": "b4",
+      "uci": "b5b4",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13",
+      "comment": "Counterattack: hit the c3 knight before saving mine, the main theory line.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 890,
+        "output_tokens": 252,
+        "seconds": 2.9,
+        "cost_usd": 0.0086,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/024.png",
+        "black": "frames/black/024.png"
+      }
+    },
+    {
+      "ply": 25,
+      "move_number": 13,
+      "color": "white",
+      "san": "Ne2",
+      "uci": "c3e2",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1N2BP2/PPPQN2P/2KR1B1R b - - 1 13",
+      "comment": "Sidesteps the pawn while keeping the knight attacked and preparing f4 or Ng3.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 756,
+        "output_tokens": 1681,
+        "seconds": 15.5,
+        "cost_usd": 0.02748,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/025.png",
+        "black": "frames/black/025.png"
+      }
+    },
+    {
+      "ply": 26,
+      "move_number": 13,
+      "color": "black",
+      "san": "Ne8",
+      "uci": "f6e8",
+      "fen": "r2qnrk1/3nbppp/p2pb3/4p1P1/1p2P3/1N2BP2/PPPQN2P/2KR1B1R w - - 2 14",
+      "comment": "Standard retreat; the knight sidesteps g5 while the queenside pawns keep rolling.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 896,
+        "output_tokens": 152,
+        "seconds": 2.5,
+        "cost_usd": 0.00662,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/026.png",
+        "black": "frames/black/026.png"
+      }
+    },
+    {
+      "ply": 27,
+      "move_number": 14,
+      "color": "white",
+      "san": "f4",
+      "uci": "f3f4",
+      "fen": "r2qnrk1/3nbppp/p2pb3/4p1P1/1p2PP2/1N2B3/PPPQN2P/2KR1B1R b - - 0 14",
+      "comment": "White expands aggressively on the kingside, threatening f5 to seize space and attack.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 748,
+        "output_tokens": 1427,
+        "seconds": 59.2,
+        "cost_usd": 0.02365,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/027.png",
+        "black": "frames/black/027.png"
+      }
+    },
+    {
+      "ply": 28,
+      "move_number": 14,
+      "color": "black",
+      "san": "a5",
+      "uci": "a6a5",
+      "fen": "r2qnrk1/3nbppp/3pb3/p3p1P1/1p2PP2/1N2B3/PPPQN2P/2KR1B1R w - - 0 15",
+      "comment": "Racing on the queenside: the a-pawn chases the b3 knight toward White's king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 907,
+        "output_tokens": 449,
+        "seconds": 5.6,
+        "cost_usd": 0.01261,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/028.png",
+        "black": "frames/black/028.png"
+      }
+    },
+    {
+      "ply": 29,
+      "move_number": 15,
+      "color": "white",
+      "san": "f5",
+      "uci": "f4f5",
+      "fen": "r2qnrk1/3nbppp/3pb3/p3pPP1/1p2P3/1N2B3/PPPQN2P/2KR1B1R b - - 0 15",
+      "comment": "Pushing f5 drives back Black's bishop and launches a fierce kingside attack.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 753,
+        "output_tokens": 1011,
+        "seconds": 9.4,
+        "cost_usd": 0.01742,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/029.png",
+        "black": "frames/black/029.png"
+      }
+    },
+    {
+      "ply": 30,
+      "move_number": 15,
+      "color": "black",
+      "san": "a4",
+      "uci": "a5a4",
+      "fen": "r2qnrk1/3nbppp/3pb3/4pPP1/pp2P3/1N2B3/PPPQN2P/2KR1B1R w - - 0 16",
+      "comment": "Counterattacking the b3 knight; if fxe6, axb3 opens lines against White's king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 898,
+        "output_tokens": 265,
+        "seconds": 3.5,
+        "cost_usd": 0.00889,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/030.png",
+        "black": "frames/black/030.png"
+      }
+    },
+    {
+      "ply": 31,
+      "move_number": 16,
+      "color": "white",
+      "san": "Nbd4",
+      "uci": "b3d4",
+      "fen": "r2qnrk1/3nbppp/3pb3/4pPP1/pp1NP3/4B3/PPPQN2P/2KR1B1R b - - 1 16",
+      "comment": "Centralizing the attacked knight with tempo, threatening Nc6 while keeping pressure on e6.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 761,
+        "output_tokens": 4964,
+        "seconds": 39.7,
+        "cost_usd": 0.07674,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/031.png",
+        "black": "frames/black/031.png"
+      }
+    },
+    {
+      "ply": 32,
+      "move_number": 16,
+      "color": "black",
+      "san": "exd4",
+      "uci": "e5d4",
+      "fen": "r2qnrk1/3nbppp/3pb3/5PP1/pp1pP3/4B3/PPPQN2P/2KR1B1R w - - 0 17",
+      "comment": "Grabbing the knight; White's attack must justify the sacrificed material.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 929,
+        "output_tokens": 639,
+        "seconds": 7.3,
+        "cost_usd": 0.0165,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/032.png",
+        "black": "frames/black/032.png"
+      }
+    },
+    {
+      "ply": 33,
+      "move_number": 17,
+      "color": "white",
+      "san": "Nxd4",
+      "uci": "e2d4",
+      "fen": "r2qnrk1/3nbppp/3pb3/5PP1/pp1NP3/4B3/PPPQ3P/2KR1B1R b - - 0 17",
+      "comment": "Recapturing with the knight attacks e6, threatens Nc6, and shields the queen.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 746,
+        "output_tokens": 2713,
+        "seconds": 30.7,
+        "cost_usd": 0.04293,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/033.png",
+        "black": "frames/black/033.png"
+      }
+    },
+    {
+      "ply": 34,
+      "move_number": 17,
+      "color": "black",
+      "san": "Bc4",
+      "uci": "e6c4",
+      "fen": "r2qnrk1/3nbppp/3p4/5PP1/ppbNP3/4B3/PPPQ3P/2KR1B1R w - - 1 18",
+      "comment": "Rescuing the attacked bishop to an active square, eyeing a2 and challenging White's queenside.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 941,
+        "output_tokens": 828,
+        "seconds": 9.8,
+        "cost_usd": 0.02032,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/034.png",
+        "black": "frames/black/034.png"
+      }
+    }
+  ],
+  "pgn": "game.pgn",
+  "viewer": "index.html",
+  "gif": null,
+  "mp4": null
+}

@@ -1,0 +1,682 @@
+{
+  "game_id": "terra_vs_claude",
+  "event": "LLM chess",
+  "white": "GPT-5.6 Terra",
+  "black": "Claude Opus 5.5",
+  "players": {
+    "white": {
+      "name": "GPT-5.6 Terra",
+      "provider": "openai",
+      "model": "gpt-5.6-terra",
+      "effort": "high",
+      "price_per_mtok": [
+        2.0,
+        12.0
+      ]
+    },
+    "black": {
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "price_per_mtok": [
+        4.0,
+        20.0
+      ]
+    }
+  },
+  "status": "in_progress",
+  "result": "*",
+  "termination": "In progress",
+  "started": "2026-12-22T23:53:24",
+  "ended": null,
+  "cost_usd": {
+    "white": 0.0431,
+    "black": 0.0675
+  },
+  "resumes": [
+    {
+      "at": "2026-12-23T00:05:35",
+      "ply": 1,
+      "after": "Aborted: AgentAPIError: Claude Opus 5.5: BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiHfdshWEpd2T6hDwyYbc, path: /v1/messages, type: invalid_request_error)"
+    }
+  ],
+  "perspectives": [
+    "white",
+    "black"
+  ],
+  "start_frames": {
+    "white": "frames/white/000.png",
+    "black": "frames/black/000.png"
+  },
+  "moves": [
+    {
+      "ply": 1,
+      "move_number": 1,
+      "color": "white",
+      "san": "e4",
+      "uci": "e2e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "comment": "White claims central space and opens lines for the queen and bishop.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 405,
+        "output_tokens": 45,
+        "seconds": 1.9,
+        "cost_usd": 0.00135,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/001.png",
+        "black": "frames/black/001.png"
+      }
+    },
+    {
+      "ply": 2,
+      "move_number": 1,
+      "color": "black",
+      "san": "c5",
+      "uci": "c7c5",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "comment": "The Sicilian Defense, fighting for d4 and creating imbalanced play.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 690,
+        "output_tokens": 43,
+        "seconds": 1.1,
+        "cost_usd": 0.00362,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/002.png",
+        "black": "frames/black/002.png"
+      }
+    },
+    {
+      "ply": 3,
+      "move_number": 2,
+      "color": "white",
+      "san": "Nf3",
+      "uci": "g1f3",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "comment": "Developing naturally and preparing to contest the center with d4.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 448,
+        "output_tokens": 69,
+        "seconds": 2.2,
+        "cost_usd": 0.00172,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/003.png",
+        "black": "frames/black/003.png"
+      }
+    },
+    {
+      "ply": 4,
+      "move_number": 2,
+      "color": "black",
+      "san": "d6",
+      "uci": "d7d6",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "comment": "Solid Sicilian setup, preparing Nf6 and controlling e5.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 718,
+        "output_tokens": 42,
+        "seconds": 0.9,
+        "cost_usd": 0.00371,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/004.png",
+        "black": "frames/black/004.png"
+      }
+    },
+    {
+      "ply": 5,
+      "move_number": 3,
+      "color": "white",
+      "san": "d4",
+      "uci": "d2d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+      "comment": "White challenges the center and opens lines for rapid development.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 450,
+        "output_tokens": 55,
+        "seconds": 1.8,
+        "cost_usd": 0.00156,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/005.png",
+        "black": "frames/black/005.png"
+      }
+    },
+    {
+      "ply": 6,
+      "move_number": 3,
+      "color": "black",
+      "san": "cxd4",
+      "uci": "c5d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "comment": "Standard Open Sicilian: trading the c-pawn for White's central d-pawn.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 769,
+        "output_tokens": 47,
+        "seconds": 0.9,
+        "cost_usd": 0.00402,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/006.png",
+        "black": "frames/black/006.png"
+      }
+    },
+    {
+      "ply": 7,
+      "move_number": 4,
+      "color": "white",
+      "san": "Nxd4",
+      "uci": "f3d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+      "comment": "Recapture centrally and develop the knight to an active square.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 491,
+        "output_tokens": 65,
+        "seconds": 1.7,
+        "cost_usd": 0.00176,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/007.png",
+        "black": "frames/black/007.png"
+      }
+    },
+    {
+      "ply": 8,
+      "move_number": 4,
+      "color": "black",
+      "san": "Nf6",
+      "uci": "g8f6",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "comment": "Standard Open Sicilian development, attacking e4 and inviting Nc3.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 770,
+        "output_tokens": 45,
+        "seconds": 0.9,
+        "cost_usd": 0.00398,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/008.png",
+        "black": "frames/black/008.png"
+      }
+    },
+    {
+      "ply": 9,
+      "move_number": 5,
+      "color": "white",
+      "san": "Nc3",
+      "uci": "b1c3",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+      "comment": "Developing naturally, White reinforces d5 control and prepares flexible central play.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 515,
+        "output_tokens": 78,
+        "seconds": 2.7,
+        "cost_usd": 0.00197,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/009.png",
+        "black": "frames/black/009.png"
+      }
+    },
+    {
+      "ply": 10,
+      "move_number": 5,
+      "color": "black",
+      "san": "a6",
+      "uci": "a7a6",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "comment": "The Najdorf: a flexible pawn move preparing ...e5 or ...b5 expansion.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 807,
+        "output_tokens": 49,
+        "seconds": 1.0,
+        "cost_usd": 0.00421,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/010.png",
+        "black": "frames/black/010.png"
+      }
+    },
+    {
+      "ply": 11,
+      "move_number": 6,
+      "color": "white",
+      "san": "Bg5",
+      "uci": "c1g5",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R b KQkq - 1 6",
+      "comment": "The bishop pins Black's knight and enters the sharp Najdorf main line.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 534,
+        "output_tokens": 80,
+        "seconds": 2.6,
+        "cost_usd": 0.00203,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/011.png",
+        "black": "frames/black/011.png"
+      }
+    },
+    {
+      "ply": 12,
+      "move_number": 6,
+      "color": "black",
+      "san": "e6",
+      "uci": "e7e6",
+      "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R w KQkq - 0 7",
+      "comment": "The main line Najdorf: solid e6, preparing Be7 and queenside play.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 814,
+        "output_tokens": 42,
+        "seconds": 1.2,
+        "cost_usd": 0.0041,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/012.png",
+        "black": "frames/black/012.png"
+      }
+    },
+    {
+      "ply": 13,
+      "move_number": 7,
+      "color": "white",
+      "san": "f4",
+      "uci": "f2f4",
+      "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R b KQkq - 0 7",
+      "comment": "White builds a powerful center and prepares aggressive kingside play.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 562,
+        "output_tokens": 64,
+        "seconds": 2.1,
+        "cost_usd": 0.00189,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/013.png",
+        "black": "frames/black/013.png"
+      }
+    },
+    {
+      "ply": 14,
+      "move_number": 7,
+      "color": "black",
+      "san": "Be7",
+      "uci": "f8e7",
+      "fen": "rnbqk2r/1p2bppp/p2ppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R w KQkq - 1 8",
+      "comment": "Classical Najdorf development, preparing to castle and unpin the knight.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 814,
+        "output_tokens": 41,
+        "seconds": 1.3,
+        "cost_usd": 0.00408,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/014.png",
+        "black": "frames/black/014.png"
+      }
+    },
+    {
+      "ply": 15,
+      "move_number": 8,
+      "color": "white",
+      "san": "Qf3",
+      "uci": "d1f3",
+      "fen": "rnbqk2r/1p2bppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/R3KB1R b KQkq - 2 8",
+      "comment": "Develops actively, supports e5, and prepares long castling with attacking chances.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 558,
+        "output_tokens": 188,
+        "seconds": 4.7,
+        "cost_usd": 0.00337,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/015.png",
+        "black": "frames/black/015.png"
+      }
+    },
+    {
+      "ply": 16,
+      "move_number": 8,
+      "color": "black",
+      "san": "Qc7",
+      "uci": "d8c7",
+      "fen": "rnb1k2r/1pq1bppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/R3KB1R w KQkq - 3 9",
+      "comment": "Main-line Najdorf Poisoned-free setup: queen eyes c-file and supports e5 ideas.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 831,
+        "output_tokens": 55,
+        "seconds": 1.4,
+        "cost_usd": 0.00442,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/016.png",
+        "black": "frames/black/016.png"
+      }
+    },
+    {
+      "ply": 17,
+      "move_number": 9,
+      "color": "white",
+      "san": "O-O-O",
+      "uci": "e1c1",
+      "fen": "rnb1k2r/1pq1bppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/2KR1B1R b kq - 4 9",
+      "comment": "White castles long, activating the rook and preparing a sharp kingside attack.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 582,
+        "output_tokens": 88,
+        "seconds": 2.3,
+        "cost_usd": 0.00222,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/017.png",
+        "black": "frames/black/017.png"
+      }
+    },
+    {
+      "ply": 18,
+      "move_number": 9,
+      "color": "black",
+      "san": "Nbd7",
+      "uci": "b8d7",
+      "fen": "r1b1k2r/1pqnbppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/2KR1B1R w kq - 5 10",
+      "comment": "Classical Najdorf development, preparing b5 and supporting the f6 knight.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 875,
+        "output_tokens": 46,
+        "seconds": 1.1,
+        "cost_usd": 0.00442,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/018.png",
+        "black": "frames/black/018.png"
+      }
+    },
+    {
+      "ply": 19,
+      "move_number": 10,
+      "color": "white",
+      "san": "g4",
+      "uci": "g2g4",
+      "fen": "r1b1k2r/1pqnbppp/p2ppn2/6B1/3NPPP1/2N2Q2/PPP4P/2KR1B1R b kq - 0 10",
+      "comment": "White launches the kingside pawn storm before Black can expand on the queenside.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 572,
+        "output_tokens": 131,
+        "seconds": 3.8,
+        "cost_usd": 0.00272,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/019.png",
+        "black": "frames/black/019.png"
+      }
+    },
+    {
+      "ply": 20,
+      "move_number": 10,
+      "color": "black",
+      "san": "b5",
+      "uci": "b7b5",
+      "fen": "r1b1k2r/2qnbppp/p2ppn2/1p4B1/3NPPP1/2N2Q2/PPP4P/2KR1B1R w kq - 0 11",
+      "comment": "Classic Najdorf counterplay: launching the queenside pawns toward White's castled king.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 889,
+        "output_tokens": 120,
+        "seconds": 1.9,
+        "cost_usd": 0.00596,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/020.png",
+        "black": "frames/black/020.png"
+      }
+    },
+    {
+      "ply": 21,
+      "move_number": 11,
+      "color": "white",
+      "san": "Bxf6",
+      "uci": "g5f6",
+      "fen": "r1b1k2r/2qnbppp/p2ppB2/1p6/3NPPP1/2N2Q2/PPP4P/2KR1B1R b kq - 0 11",
+      "comment": "White eliminates Black's key kingside defender before advancing the pawns.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 574,
+        "output_tokens": 659,
+        "seconds": 13.7,
+        "cost_usd": 0.00906,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/021.png",
+        "black": "frames/black/021.png"
+      }
+    },
+    {
+      "ply": 22,
+      "move_number": 11,
+      "color": "black",
+      "san": "Nxf6",
+      "uci": "d7f6",
+      "fen": "r1b1k2r/2q1bppp/p2ppn2/1p6/3NPPP1/2N2Q2/PPP4P/2KR1B1R w kq - 0 12",
+      "comment": "Recapturing with the knight, the main theory move, keeping Black's structure intact.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 904,
+        "output_tokens": 132,
+        "seconds": 2.0,
+        "cost_usd": 0.00626,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/022.png",
+        "black": "frames/black/022.png"
+      }
+    },
+    {
+      "ply": 23,
+      "move_number": 12,
+      "color": "white",
+      "san": "g5",
+      "uci": "g4g5",
+      "fen": "r1b1k2r/2q1bppp/p2ppn2/1p4P1/3NPP2/2N2Q2/PPP4P/2KR1B1R b kq - 0 12",
+      "comment": "White drives the knight away and accelerates the kingside attack.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 575,
+        "output_tokens": 115,
+        "seconds": 3.6,
+        "cost_usd": 0.00253,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/023.png",
+        "black": "frames/black/023.png"
+      }
+    },
+    {
+      "ply": 24,
+      "move_number": 12,
+      "color": "black",
+      "san": "Nd7",
+      "uci": "f6d7",
+      "fen": "r1b1k2r/2qnbppp/p2pp3/1p4P1/3NPP2/2N2Q2/PPP4P/2KR1B1R w kq - 1 13",
+      "comment": "Retreating the knight toward c5, the main theoretical line, keeping queenside counterplay.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 917,
+        "output_tokens": 238,
+        "seconds": 3.2,
+        "cost_usd": 0.00843,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/024.png",
+        "black": "frames/black/024.png"
+      }
+    },
+    {
+      "ply": 25,
+      "move_number": 13,
+      "color": "white",
+      "san": "f5",
+      "uci": "f4f5",
+      "fen": "r1b1k2r/2qnbppp/p2pp3/1p3PP1/3NP3/2N2Q2/PPP4P/2KR1B1R b kq - 0 13",
+      "comment": "White launches the f-pawn to tear open lines against Black\u2019s uncastled king.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 590,
+        "output_tokens": 812,
+        "seconds": 19.3,
+        "cost_usd": 0.01092,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/025.png",
+        "black": "frames/black/025.png"
+      }
+    },
+    {
+      "ply": 26,
+      "move_number": 13,
+      "color": "black",
+      "san": "Nc5",
+      "uci": "d7c5",
+      "fen": "r1b1k2r/2q1bppp/p2pp3/1pn2PP1/3NP3/2N2Q2/PPP4P/2KR1B1R w kq - 1 14",
+      "comment": "Main-line Najdorf counterplay: the knight eyes e4 and supports ...b4 on the queenside.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 929,
+        "output_tokens": 328,
+        "seconds": 3.7,
+        "cost_usd": 0.01028,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/026.png",
+        "black": "frames/black/026.png"
+      }
+    }
+  ],
+  "pgn": "game.pgn",
+  "viewer": "index.html",
+  "gif": null,
+  "mp4": null
+}

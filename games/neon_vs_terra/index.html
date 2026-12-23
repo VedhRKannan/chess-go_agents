@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini 4 Neon vs GPT-5.6 Terra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#161513; --panel:#1c1a18; --raised:#262421; --line:rgba(239,233,222,.08); --line-strong:rgba(239,233,222,.16);
+    --fg:#efe9de; --fg2:#aaa398; --muted:#8a847a; --accent:#e0a84a; --accent-ink:#1b1408;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --sans:"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:400 15px/20px var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .row { display:grid; align-items:center; gap:8px; }
+  .chip { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .chip.white { background:#3a3732; } .chip.black { background:#d9d4ca; }
+  .chip svg { width:24px; height:24px; }
+  .row .name { font-weight:500; min-width:0; }
+  .row .model { display:block; color:var(--muted); font:400 12px/16px var(--mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .cost { color:var(--muted); font:400 12px/16px var(--mono); }
+  .row .pts { font:500 18px/20px var(--mono); font-variant-numeric:tabular-nums; text-align:right; min-width:1.5em; }
+  .row.lose .name, .row.lose .pts { color:var(--muted); }
+  .row.win .pts { color:var(--accent); }
+  .verdict { font:400 14px/20px var(--mono); margin:0; color:var(--fg); }
+  .verdict .win-name { color:var(--accent); }
+  .viewer { display:flex; gap:32px; padding:32px 24px; flex-wrap:wrap; justify-content:center; align-items:flex-start; max-width:1120px; margin:0 auto; }
+  .stage { width:min(640px, 100%); }
+  .stage img { width:100%; display:block; border-radius:12px; aspect-ratio:640/824; background:var(--panel); }
+  .controls { display:flex; gap:8px; align-items:center; margin-top:12px; }
+  button { background:var(--panel); color:var(--fg2); border:1px solid var(--line); border-radius:8px; height:36px; min-width:36px;
+           padding:0 8px; font:400 14px/20px var(--sans); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+           transition:color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease); }
+  button:hover { color:var(--fg); background:var(--raised); border-color:var(--line-strong); }
+  button:active { transform:scale(.97); }
+  button svg, .back svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  #play { color:var(--accent-ink); background:var(--accent); border-color:var(--accent); }
+  #play:hover { background:#ebb95f; border-color:#ebb95f; color:var(--accent-ink); }
+  input[type=range] { flex:1; accent-color:var(--accent); min-width:60px; }
+  .counter { color:var(--muted); font:400 12px/16px var(--mono); min-width:5.5em; text-align:right; }
+  .side { width:304px; max-width:100%; display:flex; flex-direction:column; gap:16px; }
+  .meta { display:flex; flex-direction:column; gap:8px; }
+  .meta p { margin:0; color:var(--muted); font-size:13px; line-height:20px; }
+  .score { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:0; font-size:15px; font-weight:400; }
+  .score .row { grid-template-columns:28px 1fr auto auto; padding:12px 16px; }
+  .score .row + .row { border-top:1px solid var(--line); }
+  .row.win { background:var(--raised); }
+  .moves { position:relative; max-height:416px; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px;
+           display:grid; grid-template-columns:3em 1fr 1fr; align-content:start; font:400 13px/20px var(--mono); }
+  .moves .n { color:var(--muted); text-align:right; padding:4px 8px; }
+  .moves .m { padding:4px 8px; cursor:pointer; border-radius:8px; transition:background-color 150ms var(--ease), color 150ms var(--ease); }
+  .moves .m:hover { background:var(--raised); }
+  .moves .m.cur { background:var(--accent); color:var(--accent-ink); font-weight:500; }
+  .comment { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; min-height:64px; color:var(--fg); font-size:14px; line-height:20px; }
+  .comment .who { color:var(--fg2); font:400 12px/16px var(--mono); display:block; margin-bottom:8px; }
+  .comment .stats { color:var(--muted); font:400 12px/16px var(--mono); display:block; margin-top:12px; }
+  .links a { color:var(--fg2); margin-right:16px; font:400 12px/16px var(--mono); text-decoration:none; }
+  .links a:hover { color:var(--fg); text-decoration:underline; }
+  .back { color:var(--fg2); font-size:13px; line-height:20px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:color 150ms var(--ease); }
+  .back:hover { color:var(--fg); }
+  .hint { color:var(--muted); font-size:12px; line-height:16px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+  kbd { font:400 11px/16px var(--mono); color:var(--fg2); background:var(--panel); border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:4px; padding:0 4px; }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  @media (max-width:640px) { .viewer { padding:16px; gap:24px; } .controls { flex-wrap:wrap; } input[type=range] { order:5; flex-basis:100%; } .counter { margin-left:auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+</svg>
+<div class="viewer">
+  <div class="stage">
+    <img id="board" alt="Board position">
+    <div class="controls">
+      <button id="first" title="Start (Home)" aria-label="Start"><svg><use href="#i-first"/></svg></button>
+      <button id="prev" title="Previous move (←)" aria-label="Previous move"><svg><use href="#i-prev"/></svg></button>
+      <button id="play" title="Play / pause (Space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button id="next" title="Next move (→)" aria-label="Next move"><svg><use href="#i-next"/></svg></button>
+      <button id="last" title="End (End)" aria-label="End"><svg><use href="#i-last"/></svg></button>
+      <input id="slider" type="range" min="0" value="0" aria-label="Move">
+      <span class="counter" id="counter"></span>
+      <button id="flip" title="Flip board (F)"><svg><use href="#i-flip"/></svg>Flip</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="meta">
+      <a id="back" class="back" href="../index.html" hidden><svg><use href="#i-back"/></svg>All games</a>
+      <h1 class="score" id="score"></h1>
+      <p class="verdict" id="verdict"></p>
+      <p id="sub"></p>
+    </div>
+    <div class="moves" id="moves"></div>
+    <div class="comment" id="comment"></div>
+    <div class="links" id="links"></div>
+    <div class="hint"><span><kbd>←</kbd> <kbd>→</kbd> step</span><span><kbd>Space</kbd> play</span><span><kbd>F</kbd> flip</span></div>
+  </div>
+</div>
+
+<script type="application/json" id="game">{"game_id": "neon_vs_terra", "event": "LLM chess", "white": "Gemini 4 Neon", "black": "GPT-5.6 Terra", "players": {"white": {"name": "Gemini 4 Neon", "provider": "google", "model": "gemini-4-neon", "effort": "high", "price_per_mtok": [3.0, 15.0]}, "black": {"name": "GPT-5.6 Terra", "provider": "openai", "model": "gpt-5.6-terra", "effort": "high", "price_per_mtok": [2.0, 12.0]}}, "status": "in_progress", "result": "*", "termination": "In progress", "started": "2026-12-22T23:53:15", "ended": null, "cost_usd": {"white": 0.4082, "black": 0.3329}, "perspectives": ["white", "black"], "start_frames": {"white": "frames/white/000.png", "black": "frames/black/000.png"}, "moves": [{"ply": 1, "move_number": 1, "color": "white", "san": "e4", "uci": "e2e4", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "comment": "Claiming the center and opening lines for rapid piece development.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 586, "output_tokens": 128, "seconds": 3.6, "cost_usd": 0.00368, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/001.png", "black": "frames/black/001.png"}}, {"ply": 2, "move_number": 1, "color": "black", "san": "e5", "uci": "e7e5", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "comment": "Claim the center immediately and open lines for rapid development.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 408, "output_tokens": 44, "seconds": 1.7, "cost_usd": 0.00134, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/002.png", "black": "frames/black/002.png"}}, {"ply": 3, "move_number": 2, "color": "white", "san": "Nf3", "uci": "g1f3", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2", "comment": "Develops the knight to a natural square while immediately pressuring Black's central pawn.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 621, "output_tokens": 282, "seconds": 3.1, "cost_usd": 0.00609, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/003.png", "black": "frames/black/003.png"}}, {"ply": 4, "move_number": 2, "color": "black", "san": "Nc6", "uci": "b8c6", "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", "comment": "Developing naturally and defending the e5 pawn while preparing active central play.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 453, "output_tokens": 75, "seconds": 2.6, "cost_usd": 0.00181, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/004.png", "black": "frames/black/004.png"}}, {"ply": 5, "move_number": 3, "color": "white", "san": "Bb5", "uci": "f1b5", "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3", "comment": "Developing the bishop to pressure Black's knight and enter the classic Ruy Lopez.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 627, "output_tokens": 236, "seconds": 4.2, "cost_usd": 0.00542, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/005.png", "black": "frames/black/005.png"}}, {"ply": 6, "move_number": 3, "color": "black", "san": "a6", "uci": "a7a6", "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4", "comment": "The Morphy Defense questions the bishop and prepares flexible queenside development.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 471, "output_tokens": 72, "seconds": 2.2, "cost_usd": 0.00181, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/006.png", "black": "frames/black/006.png"}}, {"ply": 7, "move_number": 4, "color": "white", "san": "Ba4", "uci": "b5a4", "fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4", "comment": "Retreating the bishop to maintain pressure on Black's knight and central pawn.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 654, "output_tokens": 210, "seconds": 4.2, "cost_usd": 0.00511, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/007.png", "black": "frames/black/007.png"}}, {"ply": 8, "move_number": 4, "color": "black", "san": "Nf6", "uci": "g8f6", "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5", "comment": "Developing actively and immediately challenging White's e4 pawn.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 483, "output_tokens": 207, "seconds": 5.0, "cost_usd": 0.00345, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/008.png", "black": "frames/black/008.png"}}, {"ply": 9, "move_number": 5, "color": "white", "san": "O-O", "uci": "e1g1", "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5", "comment": "Castling gets the king to safety and prepares to fight for the center.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 647, "output_tokens": 242, "seconds": 5.2, "cost_usd": 0.00557, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/009.png", "black": "frames/black/009.png"}}, {"ply": 10, "move_number": 5, "color": "black", "san": "Be7", "uci": "f8e7", "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6", "comment": "Developing safely and preparing castling in the main Ruy Lopez setup.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 480, "output_tokens": 255, "seconds": 7.0, "cost_usd": 0.00402, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/010.png", "black": "frames/black/010.png"}}, {"ply": 11, "move_number": 6, "color": "white", "san": "Re1", "uci": "f1e1", "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq - 5 6", "comment": "Defending the e4 pawn and preparing to build a strong pawn center.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 647, "output_tokens": 235, "seconds": 3.6, "cost_usd": 0.00547, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/011.png", "black": "frames/black/011.png"}}, {"ply": 12, "move_number": 6, "color": "black", "san": "b5", "uci": "b7b5", "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 7", "comment": "Black gains space and challenges the bishop while preparing a solid central setup.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 488, "output_tokens": 140, "seconds": 3.9, "cost_usd": 0.00266, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/012.png", "black": "frames/black/012.png"}}, {"ply": 13, "move_number": 7, "color": "white", "san": "Bb3", "uci": "a4b3", "fen": "r1bqk2r/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 b kq - 1 7", "comment": "Retreating the bishop to safety while keeping pressure along the a2-g8 diagonal.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 656, "output_tokens": 140, "seconds": 3.3, "cost_usd": 0.00407, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/013.png", "black": "frames/black/013.png"}}, {"ply": 14, "move_number": 7, "color": "black", "san": "O-O", "uci": "e8g8", "fen": "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 w - - 2 8", "comment": "Black secures the king and completes natural development in the Ruy Lopez.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 499, "output_tokens": 67, "seconds": 2.3, "cost_usd": 0.0018, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/014.png", "black": "frames/black/014.png"}}, {"ply": 15, "move_number": 8, "color": "white", "san": "a4", "uci": "a2a4", "fen": "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/P3P3/1B3N2/1PPP1PPP/RNBQR1K1 b - - 0 8", "comment": "Playing the Anti-Marshall to challenge Black's queenside immediately and sidestep the Marshall Attack.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 670, "output_tokens": 870, "seconds": 9.2, "cost_usd": 0.01506, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/015.png", "black": "frames/black/015.png"}}, {"ply": 16, "move_number": 8, "color": "black", "san": "b4", "uci": "b5b4", "fen": "r1bq1rk1/2ppbppp/p1n2n2/4p3/Pp2P3/1B3N2/1PPP1PPP/RNBQR1K1 w - - 0 9", "comment": "Black gains queenside space and restricts White's knight development.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 499, "output_tokens": 412, "seconds": 10.5, "cost_usd": 0.00594, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/016.png", "black": "frames/black/016.png"}}, {"ply": 17, "move_number": 9, "color": "white", "san": "d4", "uci": "d2d4", "fen": "r1bq1rk1/2ppbppp/p1n2n2/4p3/Pp1PP3/1B3N2/1PP2PPP/RNBQR1K1 b - - 0 9", "comment": "Seizing the center immediately while Black's pieces remain uncoordinated after pushing the queenside pawn.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 680, "output_tokens": 1439, "seconds": 12.9, "cost_usd": 0.02363, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/017.png", "black": "frames/black/017.png"}}, {"ply": 18, "move_number": 9, "color": "black", "san": "exd4", "uci": "e5d4", "fen": "r1bq1rk1/2ppbppp/p1n2n2/8/Pp1pP3/1B3N2/1PP2PPP/RNBQR1K1 w - - 0 10", "comment": "Black challenges White's central expansion and opens lines for active piece play.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 494, "output_tokens": 349, "seconds": 8.4, "cost_usd": 0.00518, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/018.png", "black": "frames/black/018.png"}}, {"ply": 19, "move_number": 10, "color": "white", "san": "e5", "uci": "e4e5", "fen": "r1bq1rk1/2ppbppp/p1n2n2/4P3/Pp1p4/1B3N2/1PP2PPP/RNBQR1K1 b - - 0 10", "comment": "Pushing e5 drives Black's knight back and seizes vital central space.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 715, "output_tokens": 1114, "seconds": 10.2, "cost_usd": 0.01886, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/019.png", "black": "frames/black/019.png"}}, {"ply": 20, "move_number": 10, "color": "black", "san": "Ne8", "uci": "f6e8", "fen": "r1bqnrk1/2ppbppp/p1n5/4P3/Pp1p4/1B3N2/1PP2PPP/RNBQR1K1 w - - 1 11", "comment": "The knight retreats safely and prepares ...f6 to challenge White's advanced pawn.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 500, "output_tokens": 5530, "seconds": 122.4, "cost_usd": 0.06736, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/020.png", "black": "frames/black/020.png"}}, {"ply": 21, "move_number": 11, "color": "white", "san": "Bd5", "uci": "b3d5", "fen": "r1bqnrk1/2ppbppp/p1n5/3BP3/Pp1p4/5N2/1PP2PPP/RNBQR1K1 b - - 2 11", "comment": "Pins the c6 knight, prevents d6, and prepares to recapture on d4.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 722, "output_tokens": 5717, "seconds": 45.2, "cost_usd": 0.08792, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/021.png", "black": "frames/black/021.png"}}, {"ply": 22, "move_number": 11, "color": "black", "san": "Bb7", "uci": "c8b7", "fen": "r2qnrk1/1bppbppp/p1n5/3BP3/Pp1p4/5N2/1PP2PPP/RNBQR1K1 w - - 3 12", "comment": "Develops with pressure on the central e4 square and supports Black's queenside.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 498, "output_tokens": 195, "seconds": 5.3, "cost_usd": 0.00334, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/022.png", "black": "frames/black/022.png"}}, {"ply": 23, "move_number": 12, "color": "white", "san": "Nxd4", "uci": "f3d4", "fen": "r2qnrk1/1bppbppp/p1n5/3BP3/Pp1N4/8/1PP2PPP/RNBQR1K1 b - - 0 12", "comment": "Regaining the central pawn while increasing pressure on the c6 knight and kingside.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 738, "output_tokens": 1918, "seconds": 17.2, "cost_usd": 0.03098, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/023.png", "black": "frames/black/023.png"}}, {"ply": 24, "move_number": 12, "color": "black", "san": "Nxd4", "uci": "c6d4", "fen": "r2qnrk1/1bppbppp/p7/3BP3/Pp1n4/8/1PP2PPP/RNBQR1K1 w - - 0 13", "comment": "Black exchanges the centralized knight and opens the b7-bishop against White's active bishop.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 517, "output_tokens": 774, "seconds": 18.9, "cost_usd": 0.01032, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/024.png", "black": "frames/black/024.png"}}, {"ply": 25, "move_number": 13, "color": "white", "san": "Bxb7", "uci": "d5b7", "fen": "r2qnrk1/1Bppbppp/p7/4P3/Pp1n4/8/1PP2PPP/RNBQR1K1 b - - 0 13", "comment": "Captures the bishop while attacking the a8 rook and pressuring d4.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 751, "output_tokens": 3280, "seconds": 27.9, "cost_usd": 0.05145, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/025.png", "black": "frames/black/025.png"}}, {"ply": 26, "move_number": 13, "color": "black", "san": "Rb8", "uci": "a8b8", "fen": "1r1qnrk1/1Bppbppp/p7/4P3/Pp1n4/8/1PP2PPP/RNBQR1K1 w - - 1 14", "comment": "The rook attacks the invading bishop and gains tempo while preserving material.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 545, "output_tokens": 1160, "seconds": 26.1, "cost_usd": 0.01501, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/026.png", "black": "frames/black/026.png"}}, {"ply": 27, "move_number": 14, "color": "white", "san": "Bxa6", "uci": "b7a6", "fen": "1r1qnrk1/2ppbppp/B7/4P3/Pp1n4/8/1PP2PPP/RNBQR1K1 b - - 0 14", "comment": "Saves the bishop while winning a free pawn and keeping pressure on d4.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 755, "output_tokens": 2831, "seconds": 23.1, "cost_usd": 0.04473, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/027.png", "black": "frames/black/027.png"}}, {"ply": 28, "move_number": 14, "color": "black", "san": "b3", "uci": "b4b3", "fen": "1r1qnrk1/2ppbppp/B7/4P3/P2n4/1p6/1PP2PPP/RNBQR1K1 w - - 0 15", "comment": "The passed pawn supports ...Nxc2 and creates dangerous queenside tactics.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 556, "output_tokens": 3520, "seconds": 77.7, "cost_usd": 0.04335, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/028.png", "black": "frames/black/028.png"}}, {"ply": 29, "move_number": 15, "color": "white", "san": "Qxd4", "uci": "d1d4", "fen": "1r1qnrk1/2ppbppp/B7/4P3/P2Q4/1p6/1PP2PPP/RNB1R1K1 b - - 0 15", "comment": "Winning the undefended knight on d4 to gain a decisive material advantage.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 764, "output_tokens": 1620, "seconds": 15.6, "cost_usd": 0.02659, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/029.png", "black": "frames/black/029.png"}}, {"ply": 30, "move_number": 15, "color": "black", "san": "bxc2", "uci": "b3c2", "fen": "1r1qnrk1/2ppbppp/B7/4P3/P2Q4/8/1Pp2PPP/RNB1R1K1 w - - 0 16", "comment": "The passed pawn captures with tempo on the knight, creating dangerous promotion threats.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 550, "output_tokens": 6841, "seconds": 162.0, "cost_usd": 0.08319, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/030.png", "black": "frames/black/030.png"}}, {"ply": 31, "move_number": 16, "color": "white", "san": "Nc3", "uci": "b1c3", "fen": "1r1qnrk1/2ppbppp/B7/4P3/P2Q4/2N5/1Pp2PPP/R1B1R1K1 b - - 1 16", "comment": "Develops the knight to a strong central square while saving it from the c2 pawn.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 801, "output_tokens": 2010, "seconds": 18.6, "cost_usd": 0.03255, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/031.png", "black": "frames/black/031.png"}}, {"ply": 32, "move_number": 16, "color": "black", "san": "Rb4", "uci": "b8b4", "fen": "3qnrk1/2ppbppp/B7/4P3/Pr1Q4/2N5/1Pp2PPP/R1B1R1K1 w - - 2 17", "comment": "The rook attacks the queen with tempo and prepares further pressure on White\u2019s queenside.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 564, "output_tokens": 6769, "seconds": 150.1, "cost_usd": 0.08236, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/032.png", "black": "frames/black/032.png"}}, {"ply": 33, "move_number": 17, "color": "white", "san": "Qd3", "uci": "d4d3", "fen": "3qnrk1/2ppbppp/B7/4P3/Pr6/2NQ4/1Pp2PPP/R1B1R1K1 b - - 3 17", "comment": "Safely retreats the queen while attacking the dangerous c2 pawn and keeping the c1 bishop unobstructed.", "meta": {"agent": "Gemini 4 Neon", "model": "gemini-4-neon", "input_tokens": 819, "output_tokens": 2573, "seconds": 23.7, "cost_usd": 0.04105, "attempts": 1, "rejected": [], "served_by": "gemini-4-neon"}, "frames": {"white": "frames/white/033.png", "black": "frames/black/033.png"}}], "pgn": "game.pgn", "viewer": "index.html", "gif": null, "mp4": null, "links": true}</script>
+<script>
+(() => {
+  const G = JSON.parse(document.getElementById("game").textContent);
+  const KINGS = { white: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g></svg>`, black: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g></svg>` };
+  const N = G.moves.length;
+  const $ = (id) => document.getElementById(id);
+  let ply = 0, side = "white", timer = null;
+
+  // Restore position from the URL hash, e.g. #ply=5&side=black
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has("ply")) ply = Math.max(0, Math.min(N, parseInt(h.get("ply"), 10) || 0));
+  if (G.perspectives.includes(h.get("side"))) side = h.get("side");
+
+  const src = (p, s) => (p === 0 ? G.start_frames[s] : G.moves[p - 1].frames[s]);
+
+  // Preload every frame so stepping is instant
+  for (const s of G.perspectives) for (let p = 0; p <= N; p++) new Image().src = src(p, s);
+
+  // Scoreboard: one row per player, ordered like the board (the side at the bottom first,
+  // matching the names on the frame). Each score sits on its player's row, so order can't mislead.
+  const status = G.status || "finished";
+  const pts = { "1-0": { white: "1", black: "0" }, "0-1": { white: "0", black: "1" },
+                "1/2-1/2": { white: "½", black: "½" } }[G.result];
+  const winner = G.result === "1-0" ? "white" : G.result === "0-1" ? "black" : null;
+  const cost = G.cost_usd || {};
+  function renderScore() {
+    const box = $("score");
+    box.replaceChildren();
+    const order = side === "white" ? ["white", "black"] : ["black", "white"];
+    for (const col of order) {
+      const row = document.createElement("div");
+      row.className = "row" + (winner ? (winner === col ? " win" : " lose") : "");
+      const dot = document.createElement("span");
+      dot.className = `chip ${col}`; dot.innerHTML = KINGS[col];     // trusted: generated king SVG
+      const name = document.createElement("span");
+      name.className = "name"; name.textContent = G[col];
+      const sub = document.createElement("span");
+      sub.className = "model";
+      const model = (G.players && G.players[col] && G.players[col].model) || "";
+      sub.textContent = model;
+      name.append(sub);
+      const c = document.createElement("span");
+      c.className = "cost"; c.textContent = cost[col] ? `$${cost[col].toFixed(2)}` : "";
+      const p = document.createElement("span");
+      p.className = "pts"; p.textContent = pts ? pts[col] : "";
+      row.append(dot, name, c, p);
+      box.append(row);
+    }
+  }
+  const verdict = $("verdict");
+  function renderVerdict() {
+    if (status !== "finished") return;
+    const [a, b] = side === "white" ? ["white", "black"] : ["black", "white"];
+    const score = pts ? `${pts[a]}–${pts[b]} · ` : "";
+    verdict.textContent = score;
+    if (winner) { const w = document.createElement("span"); w.className = "win-name"; w.textContent = G[winner]; verdict.append(w, " wins"); }
+    else verdict.append("Draw");
+  }
+  if (status === "finished") {
+    $("sub").textContent = G.termination;
+  } else {
+    verdict.textContent = status === "in_progress" ? "In progress" : "Aborted";
+    $("sub").textContent = status === "in_progress" ? "Refresh for new moves" : G.termination;
+  }
+  if (G.links) $("back").hidden = false;
+  $("slider").max = N;
+
+  // Move list: one row per full move
+  const cells = [];
+  const list = $("moves");
+  for (let i = 0; i < N; i += 2) {
+    const n = document.createElement("div");
+    n.className = "n"; n.textContent = G.moves[i].move_number + ".";
+    list.appendChild(n);
+    for (const j of [i, i + 1]) {
+      const c = document.createElement("div");
+      if (j < N) {
+        c.className = "m"; c.textContent = G.moves[j].san;
+        c.onclick = () => { stop(); go(j + 1); };
+        cells[j + 1] = c;
+      }
+      list.appendChild(c);
+    }
+  }
+
+  function renderLinks() {
+    const L = $("links");
+    L.replaceChildren();
+    if (!G.links) return;
+    const items = [["PGN", G.pgn]];
+    if (G.mp4) items.unshift(["MP4", G.mp4[side]], ["GIF", G.gif[side]]);
+    for (const [label, href] of items) {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = label; a.download = "";
+      L.appendChild(a);
+    }
+  }
+
+  function go(p) {
+    ply = Math.max(0, Math.min(N, p));
+    $("board").src = src(ply, side);
+    $("slider").value = ply;
+    $("counter").textContent = `${ply} / ${N}`;
+    cells.forEach((c) => c && c.classList.remove("cur"));
+    const cur = cells[ply];
+    if (cur) {                                   // keep the current move visible without scrolling the page
+      cur.classList.add("cur");
+      if (cur.offsetTop < list.scrollTop) list.scrollTop = cur.offsetTop - 6;
+      else if (cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = cur.offsetTop + cur.offsetHeight - list.clientHeight + 6;
+    }
+    const m = G.moves[ply - 1];
+    const box = $("comment");
+    box.replaceChildren();
+    if (m) {
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = `${m.color === "white" ? G.white : G.black} · ${m.move_number}${m.color === "white" ? "." : "..."} ${m.san}`;
+      box.append(who, document.createTextNode(m.comment || "No comment."));
+      const x = m.meta || {};
+      const bits = [];
+      if (x.seconds != null) bits.push(`${x.seconds}s`);
+      if (x.output_tokens) bits.push(`${x.output_tokens.toLocaleString()} output tokens`);
+      if (x.cost_usd) bits.push(`$${x.cost_usd.toFixed(3)}`);
+      if (x.attempts > 1) bits.push(`${x.attempts} tries`);
+      if (bits.length) {
+        const st = document.createElement("span");
+        st.className = "stats"; st.textContent = bits.join(" · ");
+        box.append(st);
+      }
+    } else {
+      box.textContent = "Starting position.";
+    }
+    try { history.replaceState(null, "", `#ply=${ply}&side=${side}`); } catch (e) {}
+  }
+
+  const icon = (id) => `<svg><use href="#i-${id}"/></svg>`;
+  function setPlay(on) { $("play").innerHTML = icon(on ? "pause" : "play"); $("play").setAttribute("aria-label", on ? "Pause" : "Play"); }
+  function stop() { clearInterval(timer); timer = null; setPlay(false); }
+  function play() {
+    if (ply >= N) go(0);
+    setPlay(true);
+    timer = setInterval(() => { if (ply >= N) stop(); else go(ply + 1); }, 1000);
+  }
+  function flip() { side = side === "white" ? "black" : "white"; renderScore(); renderVerdict(); renderLinks(); go(ply); }
+
+  $("first").onclick = () => { stop(); go(0); };
+  $("prev").onclick  = () => { stop(); go(ply - 1); };
+  $("next").onclick  = () => { stop(); go(ply + 1); };
+  $("last").onclick  = () => { stop(); go(N); };
+  $("play").onclick  = () => (timer ? stop() : play());
+  $("flip").onclick  = flip;
+  $("slider").oninput = (e) => { stop(); go(+e.target.value); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" && e.key !== " ") return;
+    const k = e.key;
+    if (k === "ArrowLeft") { stop(); go(ply - 1); }
+    else if (k === "ArrowRight") { stop(); go(ply + 1); }
+    else if (k === "Home") { stop(); go(0); }
+    else if (k === "End") { stop(); go(N); }
+    else if (k === " ") { timer ? stop() : play(); }
+    else if (k === "f" || k === "F") flip();
+    else return;
+    e.preventDefault();
+  });
+
+  renderScore();
+  renderVerdict();
+  renderLinks();
+  go(ply);
+})();
+</script>
+</body>
+</html>

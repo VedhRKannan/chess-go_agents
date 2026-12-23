@@ -61,6 +61,7 @@ class GameRecorder:
         self.moves = []
         self.status, self.result, self.termination = "in_progress", "*", "In progress"
         self.started, self.ended = _now(), None
+        self.resumes = []
         self._save_frame("Start", "", None)
         self.save()
 
@@ -101,7 +102,7 @@ class GameRecorder:
         return dict(
             game_id=self.game_id, event=self.event, white=self.white, black=self.black,
             players=self.players, status=self.status, result=self.result, termination=self.termination,
-            started=self.started, ended=self.ended, cost_usd=self.cost_by_side(),
+            started=self.started, ended=self.ended, cost_usd=self.cost_by_side(), resumes=self.resumes,
             perspectives=list(PERSPECTIVES),
             start_frames={s: f"frames/{s}/000.png" for s in PERSPECTIVES},
             moves=self.moves, pgn="game.pgn", viewer="index.html",
@@ -141,7 +142,16 @@ class GameRecorder:
         rec.moves = m["moves"]
         rec.status, rec.result, rec.termination = m["status"], m["result"], m["termination"]
         rec.started, rec.ended = m["started"], m["ended"]
+        rec.resumes = m.get("resumes", [])
         return rec
+
+    def resume(self):
+        """Continue an aborted game from its last recorded move."""
+        if self.status != "aborted":
+            raise ValueError(f"{self.dir} is {self.status}, not aborted")
+        self.resumes.append(dict(at=_now(), ply=len(self.moves), after=self.termination))
+        self.status, self.result, self.termination, self.ended = "in_progress", "*", "In progress", None
+        return self.save()
 
     def refresh(self):
         """Re-render every frame (e.g. after a layout change), then the GIF/MP4 and pages."""

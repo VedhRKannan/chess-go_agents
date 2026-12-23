@@ -4,6 +4,7 @@ Every LLM gets the same stateless prompt each turn: move history, FEN, an ASCII 
 list of legal moves. It answers with JSON {"move": <SAN>, "comment": <one sentence>}. An answer that
 is not a legal move is sent back with an error, up to MAX_ATTEMPTS tries; after that the agent forfeits.
 """
+import functools
 import json
 import os
 import time
@@ -37,6 +38,9 @@ Choose the best move you can find.
 
 Reply with JSON only, in this form:
 {"move": "<one move copied exactly from the legal move list, in SAN>", "comment": "<one short sentence, at most 15 words, explaining the idea of your move for spectators>"}"""
+
+
+OUT_OF_CREDIT = ("credit balance is too low", "credits are depleted", "insufficient_quota")
 
 
 class Forfeit(Exception):
@@ -114,7 +118,7 @@ class LLMAgent:
             try:
                 return self._call(system, prompt)
             except Exception as e:  # network/API failure after the SDK's own retries
-                if i == API_RETRIES:
+                if i == API_RETRIES or any(x in str(e).lower() for x in OUT_OF_CREDIT):
                     raise AgentAPIError(f"{self.name}: {type(e).__name__}: {e}") from e
                 print(f"  [{self.name}] API error ({type(e).__name__}: {str(e)[:150]}); retrying in {API_RETRY_WAIT}s")
                 time.sleep(API_RETRY_WAIT)
@@ -267,4 +271,7 @@ AGENTS = {
     "openai": OpenAIAgent,
     "gemini": GeminiAgent,
     "stockfish": StockfishAgent,
+    # one tier down from the flagships above
+    "terra": functools.partial(OpenAIAgent, model="gpt-5.6-terra", name="GPT-5.6 Terra", price_in=2.0, price_out=12.0),
+    "neon": functools.partial(GeminiAgent, model="gemini-4-neon", name="Gemini 4 Neon", price_in=3.0, price_out=15.0),
 }

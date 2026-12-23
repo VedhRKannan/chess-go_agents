@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-5.6 Terra vs Claude Opus 5.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#161513; --panel:#1c1a18; --raised:#262421; --line:rgba(239,233,222,.08); --line-strong:rgba(239,233,222,.16);
+    --fg:#efe9de; --fg2:#aaa398; --muted:#8a847a; --accent:#e0a84a; --accent-ink:#1b1408;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --sans:"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:400 15px/20px var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .row { display:grid; align-items:center; gap:8px; }
+  .chip { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .chip.white { background:#3a3732; } .chip.black { background:#d9d4ca; }
+  .chip svg { width:24px; height:24px; }
+  .row .name { font-weight:500; min-width:0; }
+  .row .model { display:block; color:var(--muted); font:400 12px/16px var(--mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .cost { color:var(--muted); font:400 12px/16px var(--mono); }
+  .row .pts { font:500 18px/20px var(--mono); font-variant-numeric:tabular-nums; text-align:right; min-width:1.5em; }
+  .row.lose .name, .row.lose .pts { color:var(--muted); }
+  .row.win .pts { color:var(--accent); }
+  .verdict { font:400 14px/20px var(--mono); margin:0; color:var(--fg); }
+  .verdict .win-name { color:var(--accent); }
+  .viewer { display:flex; gap:32px; padding:32px 24px; flex-wrap:wrap; justify-content:center; align-items:flex-start; max-width:1120px; margin:0 auto; }
+  .stage { width:min(640px, 100%); }
+  .stage img { width:100%; display:block; border-radius:12px; aspect-ratio:640/824; background:var(--panel); }
+  .controls { display:flex; gap:8px; align-items:center; margin-top:12px; }
+  button { background:var(--panel); color:var(--fg2); border:1px solid var(--line); border-radius:8px; height:36px; min-width:36px;
+           padding:0 8px; font:400 14px/20px var(--sans); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+           transition:color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease); }
+  button:hover { color:var(--fg); background:var(--raised); border-color:var(--line-strong); }
+  button:active { transform:scale(.97); }
+  button svg, .back svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  #play { color:var(--accent-ink); background:var(--accent); border-color:var(--accent); }
+  #play:hover { background:#ebb95f; border-color:#ebb95f; color:var(--accent-ink); }
+  input[type=range] { flex:1; accent-color:var(--accent); min-width:60px; }
+  .counter { color:var(--muted); font:400 12px/16px var(--mono); min-width:5.5em; text-align:right; }
+  .side { width:304px; max-width:100%; display:flex; flex-direction:column; gap:16px; }
+  .meta { display:flex; flex-direction:column; gap:8px; }
+  .meta p { margin:0; color:var(--muted); font-size:13px; line-height:20px; }
+  .score { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:0; font-size:15px; font-weight:400; }
+  .score .row { grid-template-columns:28px 1fr auto auto; padding:12px 16px; }
+  .score .row + .row { border-top:1px solid var(--line); }
+  .row.win { background:var(--raised); }
+  .moves { position:relative; max-height:416px; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px;
+           display:grid; grid-template-columns:3em 1fr 1fr; align-content:start; font:400 13px/20px var(--mono); }
+  .moves .n { color:var(--muted); text-align:right; padding:4px 8px; }
+  .moves .m { padding:4px 8px; cursor:pointer; border-radius:8px; transition:background-color 150ms var(--ease), color 150ms var(--ease); }
+  .moves .m:hover { background:var(--raised); }
+  .moves .m.cur { background:var(--accent); color:var(--accent-ink); font-weight:500; }
+  .comment { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; min-height:64px; color:var(--fg); font-size:14px; line-height:20px; }
+  .comment .who { color:var(--fg2); font:400 12px/16px var(--mono); display:block; margin-bottom:8px; }
+  .comment .stats { color:var(--muted); font:400 12px/16px var(--mono); display:block; margin-top:12px; }
+  .links a { color:var(--fg2); margin-right:16px; font:400 12px/16px var(--mono); text-decoration:none; }
+  .links a:hover { color:var(--fg); text-decoration:underline; }
+  .back { color:var(--fg2); font-size:13px; line-height:20px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:color 150ms var(--ease); }
+  .back:hover { color:var(--fg); }
+  .hint { color:var(--muted); font-size:12px; line-height:16px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+  kbd { font:400 11px/16px var(--mono); color:var(--fg2); background:var(--panel); border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:4px; padding:0 4px; }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  @media (max-width:640px) { .viewer { padding:16px; gap:24px; } .controls { flex-wrap:wrap; } input[type=range] { order:5; flex-basis:100%; } .counter { margin-left:auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+</svg>
+<div class="viewer">
+  <div class="stage">
+    <img id="board" alt="Board position">
+    <div class="controls">
+      <button id="first" title="Start (Home)" aria-label="Start"><svg><use href="#i-first"/></svg></button>
+      <button id="prev" title="Previous move (←)" aria-label="Previous move"><svg><use href="#i-prev"/></svg></button>
+      <button id="play" title="Play / pause (Space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button id="next" title="Next move (→)" aria-label="Next move"><svg><use href="#i-next"/></svg></button>
+      <button id="last" title="End (End)" aria-label="End"><svg><use href="#i-last"/></svg></button>
+      <input id="slider" type="range" min="0" value="0" aria-label="Move">
+      <span class="counter" id="counter"></span>
+      <button id="flip" title="Flip board (F)"><svg><use href="#i-flip"/></svg>Flip</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="meta">
+      <a id="back" class="back" href="../index.html" hidden><svg><use href="#i-back"/></svg>All games</a>
+      <h1 class="score" id="score"></h1>
+      <p class="verdict" id="verdict"></p>
+      <p id="sub"></p>
+    </div>
+    <div class="moves" id="moves"></div>
+    <div class="comment" id="comment"></div>
+    <div class="links" id="links"></div>
+    <div class="hint"><span><kbd>←</kbd> <kbd>→</kbd> step</span><span><kbd>Space</kbd> play</span><span><kbd>F</kbd> flip</span></div>
+  </div>
+</div>
+
+<script type="application/json" id="game">{"game_id": "terra_vs_claude", "event": "LLM chess", "white": "GPT-5.6 Terra", "black": "Claude Opus 5.5", "players": {"white": {"name": "GPT-5.6 Terra", "provider": "openai", "model": "gpt-5.6-terra", "effort": "high", "price_per_mtok": [2.0, 12.0]}, "black": {"name": "Claude Opus 5.5", "provider": "anthropic", "model": "claude-opus-5-5", "effort": "high", "price_per_mtok": [4.0, 20.0]}}, "status": "in_progress", "result": "*", "termination": "In progress", "started": "2026-12-22T23:53:24", "ended": null, "cost_usd": {"white": 0.0431, "black": 0.0675}, "resumes": [{"at": "2026-12-23T00:05:35", "ply": 1, "after": "Aborted: AgentAPIError: Claude Opus 5.5: BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiHfdshWEpd2T6hDwyYbc, path: /v1/messages, type: invalid_request_error)"}], "perspectives": ["white", "black"], "start_frames": {"white": "frames/white/000.png", "black": "frames/black/000.png"}, "moves": [{"ply": 1, "move_number": 1, "color": "white", "san": "e4", "uci": "e2e4", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "comment": "White claims central space and opens lines for the queen and bishop.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 405, "output_tokens": 45, "seconds": 1.9, "cost_usd": 0.00135, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/001.png", "black": "frames/black/001.png"}}, {"ply": 2, "move_number": 1, "color": "black", "san": "c5", "uci": "c7c5", "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "comment": "The Sicilian Defense, fighting for d4 and creating imbalanced play.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 690, "output_tokens": 43, "seconds": 1.1, "cost_usd": 0.00362, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/002.png", "black": "frames/black/002.png"}}, {"ply": 3, "move_number": 2, "color": "white", "san": "Nf3", "uci": "g1f3", "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2", "comment": "Developing naturally and preparing to contest the center with d4.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 448, "output_tokens": 69, "seconds": 2.2, "cost_usd": 0.00172, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/003.png", "black": "frames/black/003.png"}}, {"ply": 4, "move_number": 2, "color": "black", "san": "d6", "uci": "d7d6", "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3", "comment": "Solid Sicilian setup, preparing Nf6 and controlling e5.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 718, "output_tokens": 42, "seconds": 0.9, "cost_usd": 0.00371, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/004.png", "black": "frames/black/004.png"}}, {"ply": 5, "move_number": 3, "color": "white", "san": "d4", "uci": "d2d4", "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3", "comment": "White challenges the center and opens lines for rapid development.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 450, "output_tokens": 55, "seconds": 1.8, "cost_usd": 0.00156, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/005.png", "black": "frames/black/005.png"}}, {"ply": 6, "move_number": 3, "color": "black", "san": "cxd4", "uci": "c5d4", "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4", "comment": "Standard Open Sicilian: trading the c-pawn for White's central d-pawn.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 769, "output_tokens": 47, "seconds": 0.9, "cost_usd": 0.00402, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/006.png", "black": "frames/black/006.png"}}, {"ply": 7, "move_number": 4, "color": "white", "san": "Nxd4", "uci": "f3d4", "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4", "comment": "Recapture centrally and develop the knight to an active square.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 491, "output_tokens": 65, "seconds": 1.7, "cost_usd": 0.00176, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/007.png", "black": "frames/black/007.png"}}, {"ply": 8, "move_number": 4, "color": "black", "san": "Nf6", "uci": "g8f6", "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5", "comment": "Standard Open Sicilian development, attacking e4 and inviting Nc3.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 770, "output_tokens": 45, "seconds": 0.9, "cost_usd": 0.00398, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/008.png", "black": "frames/black/008.png"}}, {"ply": 9, "move_number": 5, "color": "white", "san": "Nc3", "uci": "b1c3", "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5", "comment": "Developing naturally, White reinforces d5 control and prepares flexible central play.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 515, "output_tokens": 78, "seconds": 2.7, "cost_usd": 0.00197, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/009.png", "black": "frames/black/009.png"}}, {"ply": 10, "move_number": 5, "color": "black", "san": "a6", "uci": "a7a6", "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6", "comment": "The Najdorf: a flexible pawn move preparing ...e5 or ...b5 expansion.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 807, "output_tokens": 49, "seconds": 1.0, "cost_usd": 0.00421, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/010.png", "black": "frames/black/010.png"}}, {"ply": 11, "move_number": 6, "color": "white", "san": "Bg5", "uci": "c1g5", "fen": "rnbqkb1r/1p2pppp/p2p1n2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R b KQkq - 1 6", "comment": "The bishop pins Black's knight and enters the sharp Najdorf main line.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 534, "output_tokens": 80, "seconds": 2.6, "cost_usd": 0.00203, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/011.png", "black": "frames/black/011.png"}}, {"ply": 12, "move_number": 6, "color": "black", "san": "e6", "uci": "e7e6", "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R w KQkq - 0 7", "comment": "The main line Najdorf: solid e6, preparing Be7 and queenside play.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 814, "output_tokens": 42, "seconds": 1.2, "cost_usd": 0.0041, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/012.png", "black": "frames/black/012.png"}}, {"ply": 13, "move_number": 7, "color": "white", "san": "f4", "uci": "f2f4", "fen": "rnbqkb1r/1p3ppp/p2ppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R b KQkq - 0 7", "comment": "White builds a powerful center and prepares aggressive kingside play.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 562, "output_tokens": 64, "seconds": 2.1, "cost_usd": 0.00189, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/013.png", "black": "frames/black/013.png"}}, {"ply": 14, "move_number": 7, "color": "black", "san": "Be7", "uci": "f8e7", "fen": "rnbqk2r/1p2bppp/p2ppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R w KQkq - 1 8", "comment": "Classical Najdorf development, preparing to castle and unpin the knight.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 814, "output_tokens": 41, "seconds": 1.3, "cost_usd": 0.00408, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/014.png", "black": "frames/black/014.png"}}, {"ply": 15, "move_number": 8, "color": "white", "san": "Qf3", "uci": "d1f3", "fen": "rnbqk2r/1p2bppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/R3KB1R b KQkq - 2 8", "comment": "Develops actively, supports e5, and prepares long castling with attacking chances.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 558, "output_tokens": 188, "seconds": 4.7, "cost_usd": 0.00337, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/015.png", "black": "frames/black/015.png"}}, {"ply": 16, "move_number": 8, "color": "black", "san": "Qc7", "uci": "d8c7", "fen": "rnb1k2r/1pq1bppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/R3KB1R w KQkq - 3 9", "comment": "Main-line Najdorf Poisoned-free setup: queen eyes c-file and supports e5 ideas.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 831, "output_tokens": 55, "seconds": 1.4, "cost_usd": 0.00442, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/016.png", "black": "frames/black/016.png"}}, {"ply": 17, "move_number": 9, "color": "white", "san": "O-O-O", "uci": "e1c1", "fen": "rnb1k2r/1pq1bppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/2KR1B1R b kq - 4 9", "comment": "White castles long, activating the rook and preparing a sharp kingside attack.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 582, "output_tokens": 88, "seconds": 2.3, "cost_usd": 0.00222, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/017.png", "black": "frames/black/017.png"}}, {"ply": 18, "move_number": 9, "color": "black", "san": "Nbd7", "uci": "b8d7", "fen": "r1b1k2r/1pqnbppp/p2ppn2/6B1/3NPP2/2N2Q2/PPP3PP/2KR1B1R w kq - 5 10", "comment": "Classical Najdorf development, preparing b5 and supporting the f6 knight.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 875, "output_tokens": 46, "seconds": 1.1, "cost_usd": 0.00442, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/018.png", "black": "frames/black/018.png"}}, {"ply": 19, "move_number": 10, "color": "white", "san": "g4", "uci": "g2g4", "fen": "r1b1k2r/1pqnbppp/p2ppn2/6B1/3NPPP1/2N2Q2/PPP4P/2KR1B1R b kq - 0 10", "comment": "White launches the kingside pawn storm before Black can expand on the queenside.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 572, "output_tokens": 131, "seconds": 3.8, "cost_usd": 0.00272, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/019.png", "black": "frames/black/019.png"}}, {"ply": 20, "move_number": 10, "color": "black", "san": "b5", "uci": "b7b5", "fen": "r1b1k2r/2qnbppp/p2ppn2/1p4B1/3NPPP1/2N2Q2/PPP4P/2KR1B1R w kq - 0 11", "comment": "Classic Najdorf counterplay: launching the queenside pawns toward White's castled king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 889, "output_tokens": 120, "seconds": 1.9, "cost_usd": 0.00596, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/020.png", "black": "frames/black/020.png"}}, {"ply": 21, "move_number": 11, "color": "white", "san": "Bxf6", "uci": "g5f6", "fen": "r1b1k2r/2qnbppp/p2ppB2/1p6/3NPPP1/2N2Q2/PPP4P/2KR1B1R b kq - 0 11", "comment": "White eliminates Black's key kingside defender before advancing the pawns.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 574, "output_tokens": 659, "seconds": 13.7, "cost_usd": 0.00906, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/021.png", "black": "frames/black/021.png"}}, {"ply": 22, "move_number": 11, "color": "black", "san": "Nxf6", "uci": "d7f6", "fen": "r1b1k2r/2q1bppp/p2ppn2/1p6/3NPPP1/2N2Q2/PPP4P/2KR1B1R w kq - 0 12", "comment": "Recapturing with the knight, the main theory move, keeping Black's structure intact.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 904, "output_tokens": 132, "seconds": 2.0, "cost_usd": 0.00626, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/022.png", "black": "frames/black/022.png"}}, {"ply": 23, "move_number": 12, "color": "white", "san": "g5", "uci": "g4g5", "fen": "r1b1k2r/2q1bppp/p2ppn2/1p4P1/3NPP2/2N2Q2/PPP4P/2KR1B1R b kq - 0 12", "comment": "White drives the knight away and accelerates the kingside attack.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 575, "output_tokens": 115, "seconds": 3.6, "cost_usd": 0.00253, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/023.png", "black": "frames/black/023.png"}}, {"ply": 24, "move_number": 12, "color": "black", "san": "Nd7", "uci": "f6d7", "fen": "r1b1k2r/2qnbppp/p2pp3/1p4P1/3NPP2/2N2Q2/PPP4P/2KR1B1R w kq - 1 13", "comment": "Retreating the knight toward c5, the main theoretical line, keeping queenside counterplay.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 917, "output_tokens": 238, "seconds": 3.2, "cost_usd": 0.00843, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/024.png", "black": "frames/black/024.png"}}, {"ply": 25, "move_number": 13, "color": "white", "san": "f5", "uci": "f4f5", "fen": "r1b1k2r/2qnbppp/p2pp3/1p3PP1/3NP3/2N2Q2/PPP4P/2KR1B1R b kq - 0 13", "comment": "White launches the f-pawn to tear open lines against Black\u2019s uncastled king.", "meta": {"agent": "GPT-5.6 Terra", "model": "gpt-5.6-terra", "input_tokens": 590, "output_tokens": 812, "seconds": 19.3, "cost_usd": 0.01092, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-terra"}, "frames": {"white": "frames/white/025.png", "black": "frames/black/025.png"}}, {"ply": 26, "move_number": 13, "color": "black", "san": "Nc5", "uci": "d7c5", "fen": "r1b1k2r/2q1bppp/p2pp3/1pn2PP1/3NP3/2N2Q2/PPP4P/2KR1B1R w kq - 1 14", "comment": "Main-line Najdorf counterplay: the knight eyes e4 and supports ...b4 on the queenside.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 929, "output_tokens": 328, "seconds": 3.7, "cost_usd": 0.01028, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/026.png", "black": "frames/black/026.png"}}], "pgn": "game.pgn", "viewer": "index.html", "gif": null, "mp4": null, "links": true}</script>
+<script>
+(() => {
+  const G = JSON.parse(document.getElementById("game").textContent);
+  const KINGS = { white: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g></svg>`, black: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g></svg>` };
+  const N = G.moves.length;
+  const $ = (id) => document.getElementById(id);
+  let ply = 0, side = "white", timer = null;
+
+  // Restore position from the URL hash, e.g. #ply=5&side=black
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has("ply")) ply = Math.max(0, Math.min(N, parseInt(h.get("ply"), 10) || 0));
+  if (G.perspectives.includes(h.get("side"))) side = h.get("side");
+
+  const src = (p, s) => (p === 0 ? G.start_frames[s] : G.moves[p - 1].frames[s]);
+
+  // Preload every frame so stepping is instant
+  for (const s of G.perspectives) for (let p = 0; p <= N; p++) new Image().src = src(p, s);
+
+  // Scoreboard: one row per player, ordered like the board (the side at the bottom first,
+  // matching the names on the frame). Each score sits on its player's row, so order can't mislead.
+  const status = G.status || "finished";
+  const pts = { "1-0": { white: "1", black: "0" }, "0-1": { white: "0", black: "1" },
+                "1/2-1/2": { white: "½", black: "½" } }[G.result];
+  const winner = G.result === "1-0" ? "white" : G.result === "0-1" ? "black" : null;
+  const cost = G.cost_usd || {};
+  function renderScore() {
+    const box = $("score");
+    box.replaceChildren();
+    const order = side === "white" ? ["white", "black"] : ["black", "white"];
+    for (const col of order) {
+      const row = document.createElement("div");
+      row.className = "row" + (winner ? (winner === col ? " win" : " lose") : "");
+      const dot = document.createElement("span");
+      dot.className = `chip ${col}`; dot.innerHTML = KINGS[col];     // trusted: generated king SVG
+      const name = document.createElement("span");
+      name.className = "name"; name.textContent = G[col];
+      const sub = document.createElement("span");
+      sub.className = "model";
+      const model = (G.players && G.players[col] && G.players[col].model) || "";
+      sub.textContent = model;
+      name.append(sub);
+      const c = document.createElement("span");
+      c.className = "cost"; c.textContent = cost[col] ? `$${cost[col].toFixed(2)}` : "";
+      const p = document.createElement("span");
+      p.className = "pts"; p.textContent = pts ? pts[col] : "";
+      row.append(dot, name, c, p);
+      box.append(row);
+    }
+  }
+  const verdict = $("verdict");
+  function renderVerdict() {
+    if (status !== "finished") return;
+    const [a, b] = side === "white" ? ["white", "black"] : ["black", "white"];
+    const score = pts ? `${pts[a]}–${pts[b]} · ` : "";
+    verdict.textContent = score;
+    if (winner) { const w = document.createElement("span"); w.className = "win-name"; w.textContent = G[winner]; verdict.append(w, " wins"); }
+    else verdict.append("Draw");
+  }
+  if (status === "finished") {
+    $("sub").textContent = G.termination;
+  } else {
+    verdict.textContent = status === "in_progress" ? "In progress" : "Aborted";
+    $("sub").textContent = status === "in_progress" ? "Refresh for new moves" : G.termination;
+  }
+  if (G.links) $("back").hidden = false;
+  $("slider").max = N;
+
+  // Move list: one row per full move
+  const cells = [];
+  const list = $("moves");
+  for (let i = 0; i < N; i += 2) {
+    const n = document.createElement("div");
+    n.className = "n"; n.textContent = G.moves[i].move_number + ".";
+    list.appendChild(n);
+    for (const j of [i, i + 1]) {
+      const c = document.createElement("div");
+      if (j < N) {
+        c.className = "m"; c.textContent = G.moves[j].san;
+        c.onclick = () => { stop(); go(j + 1); };
+        cells[j + 1] = c;
+      }
+      list.appendChild(c);
+    }
+  }
+
+  function renderLinks() {
+    const L = $("links");
+    L.replaceChildren();
+    if (!G.links) return;
+    const items = [["PGN", G.pgn]];
+    if (G.mp4) items.unshift(["MP4", G.mp4[side]], ["GIF", G.gif[side]]);
+    for (const [label, href] of items) {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = label; a.download = "";
+      L.appendChild(a);
+    }
+  }
+
+  function go(p) {
+    ply = Math.max(0, Math.min(N, p));
+    $("board").src = src(ply, side);
+    $("slider").value = ply;
+    $("counter").textContent = `${ply} / ${N}`;
+    cells.forEach((c) => c && c.classList.remove("cur"));
+    const cur = cells[ply];
+    if (cur) {                                   // keep the current move visible without scrolling the page
+      cur.classList.add("cur");
+      if (cur.offsetTop < list.scrollTop) list.scrollTop = cur.offsetTop - 6;
+      else if (cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = cur.offsetTop + cur.offsetHeight - list.clientHeight + 6;
+    }
+    const m = G.moves[ply - 1];
+    const box = $("comment");
+    box.replaceChildren();
+    if (m) {
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = `${m.color === "white" ? G.white : G.black} · ${m.move_number}${m.color === "white" ? "." : "..."} ${m.san}`;
+      box.append(who, document.createTextNode(m.comment || "No comment."));
+      const x = m.meta || {};
+      const bits = [];
+      if (x.seconds != null) bits.push(`${x.seconds}s`);
+      if (x.output_tokens) bits.push(`${x.output_tokens.toLocaleString()} output tokens`);
+      if (x.cost_usd) bits.push(`$${x.cost_usd.toFixed(3)}`);
+      if (x.attempts > 1) bits.push(`${x.attempts} tries`);
+      if (bits.length) {
+        const st = document.createElement("span");
+        st.className = "stats"; st.textContent = bits.join(" · ");
+        box.append(st);
+      }
+    } else {
+      box.textContent = "Starting position.";
+    }
+    try { history.replaceState(null, "", `#ply=${ply}&side=${side}`); } catch (e) {}
+  }
+
+  const icon = (id) => `<svg><use href="#i-${id}"/></svg>`;
+  function setPlay(on) { $("play").innerHTML = icon(on ? "pause" : "play"); $("play").setAttribute("aria-label", on ? "Pause" : "Play"); }
+  function stop() { clearInterval(timer); timer = null; setPlay(false); }
+  function play() {
+    if (ply >= N) go(0);
+    setPlay(true);
+    timer = setInterval(() => { if (ply >= N) stop(); else go(ply + 1); }, 1000);
+  }
+  function flip() { side = side === "white" ? "black" : "white"; renderScore(); renderVerdict(); renderLinks(); go(ply); }
+
+  $("first").onclick = () => { stop(); go(0); };
+  $("prev").onclick  = () => { stop(); go(ply - 1); };
+  $("next").onclick  = () => { stop(); go(ply + 1); };
+  $("last").onclick  = () => { stop(); go(N); };
+  $("play").onclick  = () => (timer ? stop() : play());
+  $("flip").onclick  = flip;
+  $("slider").oninput = (e) => { stop(); go(+e.target.value); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" && e.key !== " ") return;
+    const k = e.key;
+    if (k === "ArrowLeft") { stop(); go(ply - 1); }
+    else if (k === "ArrowRight") { stop(); go(ply + 1); }
+    else if (k === "Home") { stop(); go(0); }
+    else if (k === "End") { stop(); go(N); }
+    else if (k === " ") { timer ? stop() : play(); }
+    else if (k === "f" || k === "F") flip();
+    else return;
+    e.preventDefault();
+  });
+
+  renderScore();
+  renderVerdict();
+  renderLinks();
+  go(ply);
+})();
+</script>
+</body>
+</html>

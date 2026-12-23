@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-5.6 Sol vs Claude Opus 5.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#161513; --panel:#1c1a18; --raised:#262421; --line:rgba(239,233,222,.08); --line-strong:rgba(239,233,222,.16);
+    --fg:#efe9de; --fg2:#aaa398; --muted:#8a847a; --accent:#e0a84a; --accent-ink:#1b1408;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --sans:"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:400 15px/20px var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .row { display:grid; align-items:center; gap:8px; }
+  .chip { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .chip.white { background:#3a3732; } .chip.black { background:#d9d4ca; }
+  .chip svg { width:24px; height:24px; }
+  .row .name { font-weight:500; min-width:0; }
+  .row .model { display:block; color:var(--muted); font:400 12px/16px var(--mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .cost { color:var(--muted); font:400 12px/16px var(--mono); }
+  .row .pts { font:500 18px/20px var(--mono); font-variant-numeric:tabular-nums; text-align:right; min-width:1.5em; }
+  .row.lose .name, .row.lose .pts { color:var(--muted); }
+  .row.win .pts { color:var(--accent); }
+  .verdict { font:400 14px/20px var(--mono); margin:0; color:var(--fg); }
+  .verdict .win-name { color:var(--accent); }
+  .viewer { display:flex; gap:32px; padding:32px 24px; flex-wrap:wrap; justify-content:center; align-items:flex-start; max-width:1120px; margin:0 auto; }
+  .stage { width:min(640px, 100%); }
+  .stage img { width:100%; display:block; border-radius:12px; aspect-ratio:640/824; background:var(--panel); }
+  .controls { display:flex; gap:8px; align-items:center; margin-top:12px; }
+  button { background:var(--panel); color:var(--fg2); border:1px solid var(--line); border-radius:8px; height:36px; min-width:36px;
+           padding:0 8px; font:400 14px/20px var(--sans); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+           transition:color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease); }
+  button:hover { color:var(--fg); background:var(--raised); border-color:var(--line-strong); }
+  button:active { transform:scale(.97); }
+  button svg, .back svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  #play { color:var(--accent-ink); background:var(--accent); border-color:var(--accent); }
+  #play:hover { background:#ebb95f; border-color:#ebb95f; color:var(--accent-ink); }
+  input[type=range] { flex:1; accent-color:var(--accent); min-width:60px; }
+  .counter { color:var(--muted); font:400 12px/16px var(--mono); min-width:5.5em; text-align:right; }
+  .side { width:304px; max-width:100%; display:flex; flex-direction:column; gap:16px; }
+  .meta { display:flex; flex-direction:column; gap:8px; }
+  .meta p { margin:0; color:var(--muted); font-size:13px; line-height:20px; }
+  .score { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:0; font-size:15px; font-weight:400; }
+  .score .row { grid-template-columns:28px 1fr auto auto; padding:12px 16px; }
+  .score .row + .row { border-top:1px solid var(--line); }
+  .row.win { background:var(--raised); }
+  .moves { position:relative; max-height:416px; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px;
+           display:grid; grid-template-columns:3em 1fr 1fr; align-content:start; font:400 13px/20px var(--mono); }
+  .moves .n { color:var(--muted); text-align:right; padding:4px 8px; }
+  .moves .m { padding:4px 8px; cursor:pointer; border-radius:8px; transition:background-color 150ms var(--ease), color 150ms var(--ease); }
+  .moves .m:hover { background:var(--raised); }
+  .moves .m.cur { background:var(--accent); color:var(--accent-ink); font-weight:500; }
+  .comment { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; min-height:64px; color:var(--fg); font-size:14px; line-height:20px; }
+  .comment .who { color:var(--fg2); font:400 12px/16px var(--mono); display:block; margin-bottom:8px; }
+  .comment .stats { color:var(--muted); font:400 12px/16px var(--mono); display:block; margin-top:12px; }
+  .links a { color:var(--fg2); margin-right:16px; font:400 12px/16px var(--mono); text-decoration:none; }
+  .links a:hover { color:var(--fg); text-decoration:underline; }
+  .back { color:var(--fg2); font-size:13px; line-height:20px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:color 150ms var(--ease); }
+  .back:hover { color:var(--fg); }
+  .hint { color:var(--muted); font-size:12px; line-height:16px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+  kbd { font:400 11px/16px var(--mono); color:var(--fg2); background:var(--panel); border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:4px; padding:0 4px; }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  @media (max-width:640px) { .viewer { padding:16px; gap:24px; } .controls { flex-wrap:wrap; } input[type=range] { order:5; flex-basis:100%; } .counter { margin-left:auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+</svg>
+<div class="viewer">
+  <div class="stage">
+    <img id="board" alt="Board position">
+    <div class="controls">
+      <button id="first" title="Start (Home)" aria-label="Start"><svg><use href="#i-first"/></svg></button>
+      <button id="prev" title="Previous move (←)" aria-label="Previous move"><svg><use href="#i-prev"/></svg></button>
+      <button id="play" title="Play / pause (Space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button id="next" title="Next move (→)" aria-label="Next move"><svg><use href="#i-next"/></svg></button>
+      <button id="last" title="End (End)" aria-label="End"><svg><use href="#i-last"/></svg></button>
+      <input id="slider" type="range" min="0" value="0" aria-label="Move">
+      <span class="counter" id="counter"></span>
+      <button id="flip" title="Flip board (F)"><svg><use href="#i-flip"/></svg>Flip</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="meta">
+      <a id="back" class="back" href="../index.html" hidden><svg><use href="#i-back"/></svg>All games</a>
+      <h1 class="score" id="score"></h1>
+      <p class="verdict" id="verdict"></p>
+      <p id="sub"></p>
+    </div>
+    <div class="moves" id="moves"></div>
+    <div class="comment" id="comment"></div>
+    <div class="links" id="links"></div>
+    <div class="hint"><span><kbd>←</kbd> <kbd>→</kbd> step</span><span><kbd>Space</kbd> play</span><span><kbd>F</kbd> flip</span></div>
+  </div>
+</div>
+
+<script type="application/json" id="game">{"game_id": "openai_vs_claude", "event": "LLM chess", "white": "GPT-5.6 Sol", "black": "Claude Opus 5.5", "players": {"white": {"name": "GPT-5.6 Sol", "provider": "openai", "model": "gpt-5.6-sol", "effort": "high", "price_per_mtok": [5.0, 30.0]}, "black": {"name": "Claude Opus 5.5", "provider": "anthropic", "model": "claude-opus-5-5", "effort": "high", "price_per_mtok": [4.0, 20.0]}}, "status": "in_progress", "result": "*", "termination": "In progress", "started": "2026-12-22T23:28:37", "ended": null, "cost_usd": {"white": 3.6322, "black": 0.3914}, "resumes": [{"at": "2026-12-23T00:05:35", "ply": 55, "after": "Aborted: AgentAPIError: Claude Opus 5.5: BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiHfYQaDMoFpfM5Ubfkjr, path: /v1/messages, type: invalid_request_error)"}], "perspectives": ["white", "black"], "start_frames": {"white": "frames/white/000.png", "black": "frames/black/000.png"}, "moves": [{"ply": 1, "move_number": 1, "color": "white", "san": "e4", "uci": "e2e4", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "comment": "Claims central space and opens lines for the queen and bishop.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 405, "output_tokens": 50, "seconds": 1.9, "cost_usd": 0.00352, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/001.png", "black": "frames/black/001.png"}}, {"ply": 2, "move_number": 1, "color": "black", "san": "c5", "uci": "c7c5", "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "comment": "The Sicilian Defense, fighting for d4 and creating an unbalanced game.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 690, "output_tokens": 44, "seconds": 0.9, "cost_usd": 0.00364, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/002.png", "black": "frames/black/002.png"}}, {"ply": 3, "move_number": 2, "color": "white", "san": "Nf3", "uci": "g1f3", "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2", "comment": "Develops naturally, controls the center, and prepares d4 against the Sicilian.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 448, "output_tokens": 67, "seconds": 1.3, "cost_usd": 0.00425, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/003.png", "black": "frames/black/003.png"}}, {"ply": 4, "move_number": 2, "color": "black", "san": "d6", "uci": "d7d6", "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3", "comment": "Classical Sicilian setup, preparing Nf6 and controlling e5.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 718, "output_tokens": 42, "seconds": 1.0, "cost_usd": 0.00371, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/004.png", "black": "frames/black/004.png"}}, {"ply": 5, "move_number": 3, "color": "white", "san": "d4", "uci": "d2d4", "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3", "comment": "White opens the center and invites the main-line Open Sicilian.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 450, "output_tokens": 64, "seconds": 1.9, "cost_usd": 0.00417, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/005.png", "black": "frames/black/005.png"}}, {"ply": 6, "move_number": 3, "color": "black", "san": "cxd4", "uci": "c5d4", "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4", "comment": "Standard Open Sicilian: trading the c-pawn for White's central d-pawn.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 769, "output_tokens": 47, "seconds": 1.0, "cost_usd": 0.00402, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/006.png", "black": "frames/black/006.png"}}, {"ply": 7, "move_number": 4, "color": "white", "san": "Nxd4", "uci": "f3d4", "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4", "comment": "The knight recaptures the pawn and establishes central control.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 491, "output_tokens": 52, "seconds": 1.0, "cost_usd": 0.00402, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/007.png", "black": "frames/black/007.png"}}, {"ply": 8, "move_number": 4, "color": "black", "san": "Nf6", "uci": "g8f6", "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5", "comment": "Standard Open Sicilian development, attacking e4 and inviting Nc3.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 770, "output_tokens": 45, "seconds": 1.0, "cost_usd": 0.00398, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/008.png", "black": "frames/black/008.png"}}, {"ply": 9, "move_number": 5, "color": "white", "san": "Nc3", "uci": "b1c3", "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5", "comment": "Develops naturally, supports e4, and prepares flexible Sicilian setups.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 515, "output_tokens": 71, "seconds": 1.9, "cost_usd": 0.0047, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/009.png", "black": "frames/black/009.png"}}, {"ply": 10, "move_number": 5, "color": "black", "san": "a6", "uci": "a7a6", "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6", "comment": "The Najdorf: flexible, controlling b5 and preparing ...e5 or ...b5 expansion.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 807, "output_tokens": 52, "seconds": 1.2, "cost_usd": 0.00427, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/010.png", "black": "frames/black/010.png"}}, {"ply": 11, "move_number": 6, "color": "white", "san": "Be3", "uci": "c1e3", "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6", "comment": "Develops naturally while preparing Qd2, f3, and a kingside attack.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 534, "output_tokens": 83, "seconds": 1.3, "cost_usd": 0.00516, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/011.png", "black": "frames/black/011.png"}}, {"ply": 12, "move_number": 6, "color": "black", "san": "e5", "uci": "e7e5", "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7", "comment": "Classical Najdorf: grabbing central space and kicking the knight from d4.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 816, "output_tokens": 42, "seconds": 1.2, "cost_usd": 0.0041, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/012.png", "black": "frames/black/012.png"}}, {"ply": 13, "move_number": 7, "color": "white", "san": "Nb3", "uci": "d4b3", "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R b KQkq - 1 7", "comment": "The knight retreats safely while preserving central control and supporting queenside development.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 554, "output_tokens": 137, "seconds": 2.4, "cost_usd": 0.00688, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/013.png", "black": "frames/black/013.png"}}, {"ply": 14, "move_number": 7, "color": "black", "san": "Be6", "uci": "c8e6", "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R w KQkq - 2 8", "comment": "Najdorf English Attack main line: develop the bishop, eyeing d5 and b3.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 836, "output_tokens": 47, "seconds": 1.0, "cost_usd": 0.00428, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/014.png", "black": "frames/black/014.png"}}, {"ply": 15, "move_number": 8, "color": "white", "san": "f3", "uci": "f2f3", "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R b KQkq - 0 8", "comment": "Reinforces e4 and prepares queenside castling with a kingside pawn storm.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 567, "output_tokens": 220, "seconds": 2.9, "cost_usd": 0.00944, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/015.png", "black": "frames/black/015.png"}}, {"ply": 16, "move_number": 8, "color": "black", "san": "Nbd7", "uci": "b8d7", "fen": "r2qkb1r/1p1n1ppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R w KQkq - 1 9", "comment": "Standard English Attack Najdorf development, supporting the knight and preparing ...b5 or ...h5.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 867, "output_tokens": 54, "seconds": 1.4, "cost_usd": 0.00455, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/016.png", "black": "frames/black/016.png"}}, {"ply": 17, "move_number": 9, "color": "white", "san": "Qd2", "uci": "d1d2", "fen": "r2qkb1r/1p1n1ppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R b KQkq - 2 9", "comment": "Coordinates development, supports the bishop, and prepares queenside castling.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 573, "output_tokens": 420, "seconds": 4.7, "cost_usd": 0.01546, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/017.png", "black": "frames/black/017.png"}}, {"ply": 18, "move_number": 9, "color": "black", "san": "b5", "uci": "b7b5", "fen": "r2qkb1r/3n1ppp/p2pbn2/1p2p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQkq - 0 10", "comment": "Standard English Attack plan: queenside expansion with ...b5, gaining space.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 875, "output_tokens": 43, "seconds": 1.3, "cost_usd": 0.00436, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/018.png", "black": "frames/black/018.png"}}, {"ply": 19, "move_number": 10, "color": "white", "san": "O-O-O", "uci": "e1c1", "fen": "r2qkb1r/3n1ppp/p2pbn2/1p2p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R b kq - 1 10", "comment": "White completes development and prepares a kingside pawn storm.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 579, "output_tokens": 299, "seconds": 3.3, "cost_usd": 0.01187, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/019.png", "black": "frames/black/019.png"}}, {"ply": 20, "move_number": 10, "color": "black", "san": "Be7", "uci": "f8e7", "fen": "r2qk2r/3nbppp/p2pbn2/1p2p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w kq - 2 11", "comment": "Developing the bishop and preparing to castle, a standard Najdorf English Attack setup.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 882, "output_tokens": 189, "seconds": 2.6, "cost_usd": 0.00731, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/020.png", "black": "frames/black/020.png"}}, {"ply": 21, "move_number": 11, "color": "white", "san": "g4", "uci": "g2g4", "fen": "r2qk2r/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b kq - 0 11", "comment": "White launches the kingside pawn storm before Black can secure the king.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 561, "output_tokens": 299, "seconds": 3.7, "cost_usd": 0.01178, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/021.png", "black": "frames/black/021.png"}}, {"ply": 22, "move_number": 11, "color": "black", "san": "b4", "uci": "b5b4", "fen": "r2qk2r/3nbppp/p2pbn2/4p3/1p2P1P1/1NN1BP2/PPPQ3P/2KR1B1R w kq - 0 12", "comment": "Standard English Attack counterplay: kick the c3 knight and open lines toward White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 896, "output_tokens": 140, "seconds": 2.1, "cost_usd": 0.00638, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/022.png", "black": "frames/black/022.png"}}, {"ply": 23, "move_number": 12, "color": "white", "san": "Nd5", "uci": "c3d5", "fen": "r2qk2r/3nbppp/p2pbn2/3Np3/1p2P1P1/1N2BP2/PPPQ3P/2KR1B1R b kq - 1 12", "comment": "The knight occupies a powerful outpost while escaping the queenside pawn advance.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 579, "output_tokens": 256, "seconds": 3.7, "cost_usd": 0.01057, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/023.png", "black": "frames/black/023.png"}}, {"ply": 24, "move_number": 12, "color": "black", "san": "Bxd5", "uci": "e6d5", "fen": "r2qk2r/3nbppp/p2p1n2/3bp3/1p2P1P1/1N2BP2/PPPQ3P/2KR1B1R w kq - 0 13", "comment": "Removing the strong d5 knight, the standard English Attack response.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 891, "output_tokens": 157, "seconds": 2.4, "cost_usd": 0.0067, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/024.png", "black": "frames/black/024.png"}}, {"ply": 25, "move_number": 13, "color": "white", "san": "exd5", "uci": "e4d5", "fen": "r2qk2r/3nbppp/p2p1n2/3Pp3/1p4P1/1N2BP2/PPPQ3P/2KR1B1R b kq - 0 13", "comment": "The pawn recaptures the bishop while securing space and opening the e-file.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 587, "output_tokens": 844, "seconds": 10.3, "cost_usd": 0.02825, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/025.png", "black": "frames/black/025.png"}}, {"ply": 26, "move_number": 13, "color": "black", "san": "a5", "uci": "a6a5", "fen": "r2qk2r/3nbppp/3p1n2/p2Pp3/1p4P1/1N2BP2/PPPQ3P/2KR1B1R w kq - 0 14", "comment": "Pushing the a-pawn toward a4 to pry open White's queenside king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 887, "output_tokens": 233, "seconds": 3.3, "cost_usd": 0.00821, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/026.png", "black": "frames/black/026.png"}}, {"ply": 27, "move_number": 14, "color": "white", "san": "g5", "uci": "g4g5", "fen": "r2qk2r/3nbppp/3p1n2/p2Pp1P1/1p6/1N2BP2/PPPQ3P/2KR1B1R b kq - 0 14", "comment": "Chasing the f6-knight gains space and accelerates White\u2019s kingside attack.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 586, "output_tokens": 3650, "seconds": 37.7, "cost_usd": 0.11243, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/027.png", "black": "frames/black/027.png"}}, {"ply": 28, "move_number": 14, "color": "black", "san": "Nh5", "uci": "f6h5", "fen": "r2qk2r/3nbppp/3p4/p2Pp1Pn/1p6/1N2BP2/PPPQ3P/2KR1B1R w kq - 1 15", "comment": "The knight sidesteps g5 to a safe h5 square, eyeing f4 for activity.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 891, "output_tokens": 210, "seconds": 2.8, "cost_usd": 0.00776, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/028.png", "black": "frames/black/028.png"}}, {"ply": 29, "move_number": 15, "color": "white", "san": "Kb1", "uci": "c1b1", "fen": "r2qk2r/3nbppp/3p4/p2Pp1Pn/1p6/1N2BP2/PPPQ3P/1K1R1B1R b kq - 2 15", "comment": "Frees c1 as a safe retreat for the b3-knight after ...a4.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 585, "output_tokens": 3287, "seconds": 34.4, "cost_usd": 0.10154, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/029.png", "black": "frames/black/029.png"}}, {"ply": 30, "move_number": 15, "color": "black", "san": "O-O", "uci": "e8g8", "fen": "r2q1rk1/3nbppp/3p4/p2Pp1Pn/1p6/1N2BP2/PPPQ3P/1K1R1B1R w - - 3 16", "comment": "Castle to safety before opening lines on the queenside with ...a4.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 913, "output_tokens": 584, "seconds": 7.4, "cost_usd": 0.01533, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/030.png", "black": "frames/black/030.png"}}, {"ply": 31, "move_number": 16, "color": "white", "san": "f4", "uci": "f3f4", "fen": "r2q1rk1/3nbppp/3p4/p2Pp1Pn/1p3P2/1N2B3/PPPQ3P/1K1R1B1R b - - 0 16", "comment": "White challenges e5 and prepares to open lines against the castled king.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 606, "output_tokens": 6249, "seconds": 66.5, "cost_usd": 0.1905, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/031.png", "black": "frames/black/031.png"}}, {"ply": 32, "move_number": 16, "color": "black", "san": "a4", "uci": "a5a4", "fen": "r2q1rk1/3nbppp/3p4/3Pp1Pn/pp3P2/1N2B3/PPPQ3P/1K1R1B1R w - - 0 17", "comment": "Kicking the b3 knight and launching the queenside pawn storm toward White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 913, "output_tokens": 661, "seconds": 8.1, "cost_usd": 0.01687, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/032.png", "black": "frames/black/032.png"}}, {"ply": 33, "move_number": 17, "color": "white", "san": "Nc1", "uci": "b3c1", "fen": "r2q1rk1/3nbppp/3p4/3Pp1Pn/pp3P2/4B3/PPPQ3P/1KNR1B1R b - - 1 17", "comment": "The knight retreats safely while preserving White\u2019s central and kingside attacking prospects.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 610, "output_tokens": 3832, "seconds": 43.2, "cost_usd": 0.11801, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/033.png", "black": "frames/black/033.png"}}, {"ply": 34, "move_number": 17, "color": "black", "san": "Nxf4", "uci": "h5f4", "fen": "r2q1rk1/3nbppp/3p4/3Pp1P1/pp3n2/4B3/PPPQ3P/1KNR1B1R w - - 0 18", "comment": "Grabbing the f4 pawn; after exchanges, Bxg5 nets another pawn.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 933, "output_tokens": 638, "seconds": 7.0, "cost_usd": 0.01649, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/034.png", "black": "frames/black/034.png"}}, {"ply": 35, "move_number": 18, "color": "white", "san": "Bxf4", "uci": "e3f4", "fen": "r2q1rk1/3nbppp/3p4/3Pp1P1/pp3B2/8/PPPQ3P/1KNR1B1R b - - 0 18", "comment": "White eliminates the advanced knight and prepares to recover the recapturing pawn.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 598, "output_tokens": 2106, "seconds": 23.8, "cost_usd": 0.06617, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/035.png", "black": "frames/black/035.png"}}, {"ply": 36, "move_number": 18, "color": "black", "san": "exf4", "uci": "e5f4", "fen": "r2q1rk1/3nbppp/3p4/3P2P1/pp3p2/8/PPPQ3P/1KNR1B1R w - - 0 19", "comment": "Recapturing the bishop to restore material balance and open the e-file.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 929, "output_tokens": 93, "seconds": 1.7, "cost_usd": 0.00558, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/036.png", "black": "frames/black/036.png"}}, {"ply": 37, "move_number": 19, "color": "white", "san": "Qxf4", "uci": "d2f4", "fen": "r2q1rk1/3nbppp/3p4/3P2P1/pp3Q2/8/PPP4P/1KNR1B1R b - - 0 19", "comment": "White removes the advanced passer and centralizes the queen while eyeing b4.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 588, "output_tokens": 13430, "seconds": 149.7, "cost_usd": 0.40584, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/037.png", "black": "frames/black/037.png"}}, {"ply": 38, "move_number": 19, "color": "black", "san": "Ne5", "uci": "d7e5", "fen": "r2q1rk1/4bppp/3p4/3Pn1P1/pp3Q2/8/PPP4P/1KNR1B1R w - - 1 20", "comment": "Knight takes the dominant e5 outpost, blocking the e-file and eyeing f3, d3.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 936, "output_tokens": 452, "seconds": 6.1, "cost_usd": 0.01278, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/038.png", "black": "frames/black/038.png"}}, {"ply": 39, "move_number": 20, "color": "white", "san": "h4", "uci": "h2h4", "fen": "r2q1rk1/4bppp/3p4/3Pn1P1/pp3Q1P/8/PPP5/1KNR1B1R b - - 0 20", "comment": "White reinforces g5 and prepares to continue the kingside pawn storm.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 624, "output_tokens": 7284, "seconds": 81.2, "cost_usd": 0.22164, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/039.png", "black": "frames/black/039.png"}}, {"ply": 40, "move_number": 20, "color": "black", "san": "a3", "uci": "a4a3", "fen": "r2q1rk1/4bppp/3p4/3Pn1P1/1p3Q1P/p7/PPP5/1KNR1B1R w - - 0 21", "comment": "Pushing the queenside pawns to pry open lines toward White's king on b1.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 962, "output_tokens": 833, "seconds": 10.5, "cost_usd": 0.02051, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/040.png", "black": "frames/black/040.png"}}, {"ply": 41, "move_number": 21, "color": "white", "san": "Qxb4", "uci": "f4b4", "fen": "r2q1rk1/4bppp/3p4/3Pn1P1/1Q5P/p7/PPP5/1KNR1B1R b - - 0 21", "comment": "The queen removes Black's advanced pawn and begins dismantling the queenside attack.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 636, "output_tokens": 9009, "seconds": 102.2, "cost_usd": 0.27345, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/041.png", "black": "frames/black/041.png"}}, {"ply": 42, "move_number": 21, "color": "black", "san": "Rb8", "uci": "a8b8", "fen": "1r1q1rk1/4bppp/3p4/3Pn1P1/1Q5P/p7/PPP5/1KNR1B1R w - - 1 22", "comment": "Rook hits the queen with tempo, opening the b-file toward White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 975, "output_tokens": 755, "seconds": 8.5, "cost_usd": 0.019, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/042.png", "black": "frames/black/042.png"}}, {"ply": 43, "move_number": 22, "color": "white", "san": "Qxa3", "uci": "b4a3", "fen": "1r1q1rk1/4bppp/3p4/3Pn1P1/7P/Q7/PPP5/1KNR1B1R b - - 0 22", "comment": "The queen captures the advanced pawn while escaping the rook\u2019s attack.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 655, "output_tokens": 3658, "seconds": 42.3, "cost_usd": 0.11302, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/043.png", "black": "frames/black/043.png"}}, {"ply": 44, "move_number": 22, "color": "black", "san": "Qb6", "uci": "d8b6", "fen": "1r3rk1/4bppp/1q1p4/3Pn1P1/7P/Q7/PPP5/1KNR1B1R w - - 1 23", "comment": "Doubling on the b-file against b2, preparing Nc4 to break open White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 991, "output_tokens": 1151, "seconds": 13.0, "cost_usd": 0.02698, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/044.png", "black": "frames/black/044.png"}}, {"ply": 45, "move_number": 23, "color": "white", "san": "Qb3", "uci": "a3b3", "fen": "1r3rk1/4bppp/1q1p4/3Pn1P1/7P/1Q6/PPP5/1KNR1B1R b - - 2 23", "comment": "Challenges the active queen and offers favorable simplification while securing b2.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 646, "output_tokens": 6729, "seconds": 78.4, "cost_usd": 0.2051, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/045.png", "black": "frames/black/045.png"}}, {"ply": 46, "move_number": 23, "color": "black", "san": "Qa5", "uci": "b6a5", "fen": "1r3rk1/4bppp/3p4/q2Pn1P1/7P/1Q6/PPP5/1KNR1B1R w - - 3 24", "comment": "Sidesteps the trade and threatens Rxb3, keeping pressure along the b-file and a2.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1055, "output_tokens": 1641, "seconds": 17.1, "cost_usd": 0.03704, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/046.png", "black": "frames/black/046.png"}}, {"ply": 47, "move_number": 24, "color": "white", "san": "Qg3", "uci": "b3g3", "fen": "1r3rk1/4bppp/3p4/q2Pn1P1/7P/6Q1/PPP5/1KNR1B1R b - - 4 24", "comment": "The queen sidesteps the rook while reinforcing White's kingside attack.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 650, "output_tokens": 8468, "seconds": 95.3, "cost_usd": 0.25729, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/047.png", "black": "frames/black/047.png"}}, {"ply": 48, "move_number": 24, "color": "black", "san": "Qb4", "uci": "a5b4", "fen": "1r3rk1/4bppp/3p4/3Pn1P1/1q5P/6Q1/PPP5/1KNR1B1R w - - 5 25", "comment": "Threatens Qxb2 mate, with the rook on b8 backing up the queen.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1100, "output_tokens": 1928, "seconds": 21.0, "cost_usd": 0.04296, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/048.png", "black": "frames/black/048.png"}}, {"ply": 49, "move_number": 25, "color": "white", "san": "Qb3", "uci": "g3b3", "fen": "1r3rk1/4bppp/3p4/3Pn1P1/1q5P/1Q6/PPP5/1KNR1B1R b - - 6 25", "comment": "Challenges Black's queen and neutralizes the immediate mate threat on b2.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 672, "output_tokens": 10813, "seconds": 121.2, "cost_usd": 0.32775, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/049.png", "black": "frames/black/049.png"}}, {"ply": 50, "move_number": 25, "color": "black", "san": "Qe4", "uci": "b4e4", "fen": "1r3rk1/4bppp/3p4/3Pn1P1/4q2P/1Q6/PPP5/1KNR1B1R w - - 7 26", "comment": "Discovered attack: the b8 rook hits White's queen while my queen eyes the h1 rook.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1100, "output_tokens": 1588, "seconds": 17.5, "cost_usd": 0.03616, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/050.png", "black": "frames/black/050.png"}}, {"ply": 51, "move_number": 26, "color": "white", "san": "Rh3", "uci": "h1h3", "fen": "1r3rk1/4bppp/3p4/3Pn1P1/4q2P/1Q5R/PPP5/1KNR1B2 b - - 8 26", "comment": "The rook escapes the queen while staying protected along the third rank.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 664, "output_tokens": 8837, "seconds": 101.0, "cost_usd": 0.26843, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/051.png", "black": "frames/black/051.png"}}, {"ply": 52, "move_number": 26, "color": "black", "san": "Rxb3", "uci": "b8b3", "fen": "5rk1/4bppp/3p4/3Pn1P1/4q2P/1r5R/PPP5/1KNR1B2 w - - 0 27", "comment": "The b-file is open, so the rook simply wins White's queen.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1131, "output_tokens": 701, "seconds": 7.8, "cost_usd": 0.01854, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/052.png", "black": "frames/black/052.png"}}, {"ply": 53, "move_number": 27, "color": "white", "san": "Rxb3", "uci": "h3b3", "fen": "5rk1/4bppp/3p4/3Pn1P1/4q2P/1R6/PPP5/1KNR1B2 b - - 0 27", "comment": "The rook recaptures, preserving the queenside pawn shield and activating along the b-file.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 640, "output_tokens": 8939, "seconds": 97.2, "cost_usd": 0.27137, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/053.png", "black": "frames/black/053.png"}}, {"ply": 54, "move_number": 27, "color": "black", "san": "Qxh4", "uci": "e4h4", "fen": "5rk1/4bppp/3p4/3Pn1P1/7q/1R6/PPP5/1KNR1B2 w - - 0 28", "comment": "Grabbing a free pawn while targeting the weak g5 pawn next.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1097, "output_tokens": 815, "seconds": 9.0, "cost_usd": 0.02069, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/054.png", "black": "frames/black/054.png"}}, {"ply": 55, "move_number": 28, "color": "white", "san": "Rh3", "uci": "b3h3", "fen": "5rk1/4bppp/3p4/3Pn1P1/7q/7R/PPP5/1KNR1B2 b - - 1 28", "comment": "The rook attacks the queen while staying protected and activating against Black\u2019s king.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 659, "output_tokens": 12362, "seconds": 133.7, "cost_usd": 0.37416, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/055.png", "black": "frames/black/055.png"}}, {"ply": 56, "move_number": 28, "color": "black", "san": "Qxg5", "uci": "h4g5", "fen": "5rk1/4bppp/3p4/3Pn1q1/8/7R/PPP5/1KNR1B2 w - - 0 29", "comment": "Sidestepping the rook attack while grabbing a free pawn.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1085, "output_tokens": 490, "seconds": 5.5, "cost_usd": 0.01414, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/056.png", "black": "frames/black/056.png"}}, {"ply": 57, "move_number": 29, "color": "white", "san": "Nd3", "uci": "c1d3", "fen": "5rk1/4bppp/3p4/3Pn1q1/8/3N3R/PPP5/1K1R1B2 b - - 1 29", "comment": "This challenges Black's key knight and activates the bishop after an exchange.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 669, "output_tokens": 6735, "seconds": 80.6, "cost_usd": 0.20539, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/057.png", "black": "frames/black/057.png"}}, {"ply": 58, "move_number": 29, "color": "black", "san": "Nxd3", "uci": "e5d3", "fen": "5rk1/4bppp/3p4/3P2q1/8/3n3R/PPP5/1K1R1B2 w - - 0 30", "comment": "Trading off White's active knight to simplify while up a queen for a rook.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1093, "output_tokens": 535, "seconds": 6.2, "cost_usd": 0.01507, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/058.png", "black": "frames/black/058.png"}}], "pgn": "game.pgn", "viewer": "index.html", "gif": null, "mp4": null, "links": true}</script>
+<script>
+(() => {
+  const G = JSON.parse(document.getElementById("game").textContent);
+  const KINGS = { white: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g></svg>`, black: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g></svg>` };
+  const N = G.moves.length;
+  const $ = (id) => document.getElementById(id);
+  let ply = 0, side = "white", timer = null;
+
+  // Restore position from the URL hash, e.g. #ply=5&side=black
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has("ply")) ply = Math.max(0, Math.min(N, parseInt(h.get("ply"), 10) || 0));
+  if (G.perspectives.includes(h.get("side"))) side = h.get("side");
+
+  const src = (p, s) => (p === 0 ? G.start_frames[s] : G.moves[p - 1].frames[s]);
+
+  // Preload every frame so stepping is instant
+  for (const s of G.perspectives) for (let p = 0; p <= N; p++) new Image().src = src(p, s);
+
+  // Scoreboard: one row per player, ordered like the board (the side at the bottom first,
+  // matching the names on the frame). Each score sits on its player's row, so order can't mislead.
+  const status = G.status || "finished";
+  const pts = { "1-0": { white: "1", black: "0" }, "0-1": { white: "0", black: "1" },
+                "1/2-1/2": { white: "½", black: "½" } }[G.result];
+  const winner = G.result === "1-0" ? "white" : G.result === "0-1" ? "black" : null;
+  const cost = G.cost_usd || {};
+  function renderScore() {
+    const box = $("score");
+    box.replaceChildren();
+    const order = side === "white" ? ["white", "black"] : ["black", "white"];
+    for (const col of order) {
+      const row = document.createElement("div");
+      row.className = "row" + (winner ? (winner === col ? " win" : " lose") : "");
+      const dot = document.createElement("span");
+      dot.className = `chip ${col}`; dot.innerHTML = KINGS[col];     // trusted: generated king SVG
+      const name = document.createElement("span");
+      name.className = "name"; name.textContent = G[col];
+      const sub = document.createElement("span");
+      sub.className = "model";
+      const model = (G.players && G.players[col] && G.players[col].model) || "";
+      sub.textContent = model;
+      name.append(sub);
+      const c = document.createElement("span");
+      c.className = "cost"; c.textContent = cost[col] ? `$${cost[col].toFixed(2)}` : "";
+      const p = document.createElement("span");
+      p.className = "pts"; p.textContent = pts ? pts[col] : "";
+      row.append(dot, name, c, p);
+      box.append(row);
+    }
+  }
+  const verdict = $("verdict");
+  function renderVerdict() {
+    if (status !== "finished") return;
+    const [a, b] = side === "white" ? ["white", "black"] : ["black", "white"];
+    const score = pts ? `${pts[a]}–${pts[b]} · ` : "";
+    verdict.textContent = score;
+    if (winner) { const w = document.createElement("span"); w.className = "win-name"; w.textContent = G[winner]; verdict.append(w, " wins"); }
+    else verdict.append("Draw");
+  }
+  if (status === "finished") {
+    $("sub").textContent = G.termination;
+  } else {
+    verdict.textContent = status === "in_progress" ? "In progress" : "Aborted";
+    $("sub").textContent = status === "in_progress" ? "Refresh for new moves" : G.termination;
+  }
+  if (G.links) $("back").hidden = false;
+  $("slider").max = N;
+
+  // Move list: one row per full move
+  const cells = [];
+  const list = $("moves");
+  for (let i = 0; i < N; i += 2) {
+    const n = document.createElement("div");
+    n.className = "n"; n.textContent = G.moves[i].move_number + ".";
+    list.appendChild(n);
+    for (const j of [i, i + 1]) {
+      const c = document.createElement("div");
+      if (j < N) {
+        c.className = "m"; c.textContent = G.moves[j].san;
+        c.onclick = () => { stop(); go(j + 1); };
+        cells[j + 1] = c;
+      }
+      list.appendChild(c);
+    }
+  }
+
+  function renderLinks() {
+    const L = $("links");
+    L.replaceChildren();
+    if (!G.links) return;
+    const items = [["PGN", G.pgn]];
+    if (G.mp4) items.unshift(["MP4", G.mp4[side]], ["GIF", G.gif[side]]);
+    for (const [label, href] of items) {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = label; a.download = "";
+      L.appendChild(a);
+    }
+  }
+
+  function go(p) {
+    ply = Math.max(0, Math.min(N, p));
+    $("board").src = src(ply, side);
+    $("slider").value = ply;
+    $("counter").textContent = `${ply} / ${N}`;
+    cells.forEach((c) => c && c.classList.remove("cur"));
+    const cur = cells[ply];
+    if (cur) {                                   // keep the current move visible without scrolling the page
+      cur.classList.add("cur");
+      if (cur.offsetTop < list.scrollTop) list.scrollTop = cur.offsetTop - 6;
+      else if (cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = cur.offsetTop + cur.offsetHeight - list.clientHeight + 6;
+    }
+    const m = G.moves[ply - 1];
+    const box = $("comment");
+    box.replaceChildren();
+    if (m) {
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = `${m.color === "white" ? G.white : G.black} · ${m.move_number}${m.color === "white" ? "." : "..."} ${m.san}`;
+      box.append(who, document.createTextNode(m.comment || "No comment."));
+      const x = m.meta || {};
+      const bits = [];
+      if (x.seconds != null) bits.push(`${x.seconds}s`);
+      if (x.output_tokens) bits.push(`${x.output_tokens.toLocaleString()} output tokens`);
+      if (x.cost_usd) bits.push(`$${x.cost_usd.toFixed(3)}`);
+      if (x.attempts > 1) bits.push(`${x.attempts} tries`);
+      if (bits.length) {
+        const st = document.createElement("span");
+        st.className = "stats"; st.textContent = bits.join(" · ");
+        box.append(st);
+      }
+    } else {
+      box.textContent = "Starting position.";
+    }
+    try { history.replaceState(null, "", `#ply=${ply}&side=${side}`); } catch (e) {}
+  }
+
+  const icon = (id) => `<svg><use href="#i-${id}"/></svg>`;
+  function setPlay(on) { $("play").innerHTML = icon(on ? "pause" : "play"); $("play").setAttribute("aria-label", on ? "Pause" : "Play"); }
+  function stop() { clearInterval(timer); timer = null; setPlay(false); }
+  function play() {
+    if (ply >= N) go(0);
+    setPlay(true);
+    timer = setInterval(() => { if (ply >= N) stop(); else go(ply + 1); }, 1000);
+  }
+  function flip() { side = side === "white" ? "black" : "white"; renderScore(); renderVerdict(); renderLinks(); go(ply); }
+
+  $("first").onclick = () => { stop(); go(0); };
+  $("prev").onclick  = () => { stop(); go(ply - 1); };
+  $("next").onclick  = () => { stop(); go(ply + 1); };
+  $("last").onclick  = () => { stop(); go(N); };
+  $("play").onclick  = () => (timer ? stop() : play());
+  $("flip").onclick  = flip;
+  $("slider").oninput = (e) => { stop(); go(+e.target.value); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" && e.key !== " ") return;
+    const k = e.key;
+    if (k === "ArrowLeft") { stop(); go(ply - 1); }
+    else if (k === "ArrowRight") { stop(); go(ply + 1); }
+    else if (k === "Home") { stop(); go(0); }
+    else if (k === "End") { stop(); go(N); }
+    else if (k === " ") { timer ? stop() : play(); }
+    else if (k === "f" || k === "F") flip();
+    else return;
+    e.preventDefault();
+  });
+
+  renderScore();
+  renderVerdict();
+  renderLinks();
+  go(ply);
+})();
+</script>
+</body>
+</html>

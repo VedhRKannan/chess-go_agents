@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-5.6 Sol vs Stockfish 19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#161513; --panel:#1c1a18; --raised:#262421; --line:rgba(239,233,222,.08); --line-strong:rgba(239,233,222,.16);
+    --fg:#efe9de; --fg2:#aaa398; --muted:#8a847a; --accent:#e0a84a; --accent-ink:#1b1408;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --sans:"Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:400 15px/20px var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  .row { display:grid; align-items:center; gap:8px; }
+  .chip { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .chip.white { background:#3a3732; } .chip.black { background:#d9d4ca; }
+  .chip svg { width:24px; height:24px; }
+  .row .name { font-weight:500; min-width:0; }
+  .row .model { display:block; color:var(--muted); font:400 12px/16px var(--mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .cost { color:var(--muted); font:400 12px/16px var(--mono); }
+  .row .pts { font:500 18px/20px var(--mono); font-variant-numeric:tabular-nums; text-align:right; min-width:1.5em; }
+  .row.lose .name, .row.lose .pts { color:var(--muted); }
+  .row.win .pts { color:var(--accent); }
+  .verdict { font:400 14px/20px var(--mono); margin:0; color:var(--fg); }
+  .verdict .win-name { color:var(--accent); }
+  .viewer { display:flex; gap:32px; padding:32px 24px; flex-wrap:wrap; justify-content:center; align-items:flex-start; max-width:1120px; margin:0 auto; }
+  .stage { width:min(640px, 100%); }
+  .stage img { width:100%; display:block; border-radius:12px; aspect-ratio:640/824; background:var(--panel); }
+  .controls { display:flex; gap:8px; align-items:center; margin-top:12px; }
+  button { background:var(--panel); color:var(--fg2); border:1px solid var(--line); border-radius:8px; height:36px; min-width:36px;
+           padding:0 8px; font:400 14px/20px var(--sans); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+           transition:color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease); }
+  button:hover { color:var(--fg); background:var(--raised); border-color:var(--line-strong); }
+  button:active { transform:scale(.97); }
+  button svg, .back svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  #play { color:var(--accent-ink); background:var(--accent); border-color:var(--accent); }
+  #play:hover { background:#ebb95f; border-color:#ebb95f; color:var(--accent-ink); }
+  input[type=range] { flex:1; accent-color:var(--accent); min-width:60px; }
+  .counter { color:var(--muted); font:400 12px/16px var(--mono); min-width:5.5em; text-align:right; }
+  .side { width:304px; max-width:100%; display:flex; flex-direction:column; gap:16px; }
+  .meta { display:flex; flex-direction:column; gap:8px; }
+  .meta p { margin:0; color:var(--muted); font-size:13px; line-height:20px; }
+  .score { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:0; font-size:15px; font-weight:400; }
+  .score .row { grid-template-columns:28px 1fr auto auto; padding:12px 16px; }
+  .score .row + .row { border-top:1px solid var(--line); }
+  .row.win { background:var(--raised); }
+  .moves { position:relative; max-height:416px; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px;
+           display:grid; grid-template-columns:3em 1fr 1fr; align-content:start; font:400 13px/20px var(--mono); }
+  .moves .n { color:var(--muted); text-align:right; padding:4px 8px; }
+  .moves .m { padding:4px 8px; cursor:pointer; border-radius:8px; transition:background-color 150ms var(--ease), color 150ms var(--ease); }
+  .moves .m:hover { background:var(--raised); }
+  .moves .m.cur { background:var(--accent); color:var(--accent-ink); font-weight:500; }
+  .comment { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; min-height:64px; color:var(--fg); font-size:14px; line-height:20px; }
+  .comment .who { color:var(--fg2); font:400 12px/16px var(--mono); display:block; margin-bottom:8px; }
+  .comment .stats { color:var(--muted); font:400 12px/16px var(--mono); display:block; margin-top:12px; }
+  .links a { color:var(--fg2); margin-right:16px; font:400 12px/16px var(--mono); text-decoration:none; }
+  .links a:hover { color:var(--fg); text-decoration:underline; }
+  .back { color:var(--fg2); font-size:13px; line-height:20px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:color 150ms var(--ease); }
+  .back:hover { color:var(--fg); }
+  .hint { color:var(--muted); font-size:12px; line-height:16px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+  kbd { font:400 11px/16px var(--mono); color:var(--fg2); background:var(--panel); border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:4px; padding:0 4px; }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  @media (max-width:640px) { .viewer { padding:16px; gap:24px; } .controls { flex-wrap:wrap; } input[type=range] { order:5; flex-basis:100%; } .counter { margin-left:auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+</svg>
+<div class="viewer">
+  <div class="stage">
+    <img id="board" alt="Board position">
+    <div class="controls">
+      <button id="first" title="Start (Home)" aria-label="Start"><svg><use href="#i-first"/></svg></button>
+      <button id="prev" title="Previous move (←)" aria-label="Previous move"><svg><use href="#i-prev"/></svg></button>
+      <button id="play" title="Play / pause (Space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button id="next" title="Next move (→)" aria-label="Next move"><svg><use href="#i-next"/></svg></button>
+      <button id="last" title="End (End)" aria-label="End"><svg><use href="#i-last"/></svg></button>
+      <input id="slider" type="range" min="0" value="0" aria-label="Move">
+      <span class="counter" id="counter"></span>
+      <button id="flip" title="Flip board (F)"><svg><use href="#i-flip"/></svg>Flip</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="meta">
+      <a id="back" class="back" href="../index.html" hidden><svg><use href="#i-back"/></svg>All games</a>
+      <h1 class="score" id="score"></h1>
+      <p class="verdict" id="verdict"></p>
+      <p id="sub"></p>
+    </div>
+    <div class="moves" id="moves"></div>
+    <div class="comment" id="comment"></div>
+    <div class="links" id="links"></div>
+    <div class="hint"><span><kbd>←</kbd> <kbd>→</kbd> step</span><span><kbd>Space</kbd> play</span><span><kbd>F</kbd> flip</span></div>
+  </div>
+</div>
+
+<script type="application/json" id="game">{"game_id": "openai_vs_stockfish", "event": "LLM chess", "white": "GPT-5.6 Sol", "black": "Stockfish 19", "players": {"white": {"name": "GPT-5.6 Sol", "provider": "openai", "model": "gpt-5.6-sol", "effort": "high", "price_per_mtok": [5.0, 30.0]}, "black": {"name": "Stockfish 19", "provider": "stockfish", "model": "Stockfish 19", "strength": "full", "think_time_s": 1.0}}, "status": "in_progress", "result": "*", "termination": "In progress", "started": "2026-12-22T23:53:45", "ended": null, "cost_usd": {"white": 2.0363, "black": 0.0}, "perspectives": ["white", "black"], "start_frames": {"white": "frames/white/000.png", "black": "frames/black/000.png"}, "moves": [{"ply": 1, "move_number": 1, "color": "white", "san": "e4", "uci": "e2e4", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "comment": "Claims central space and opens lines for the queen and bishop.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 405, "output_tokens": 55, "seconds": 1.8, "cost_usd": 0.00367, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/001.png", "black": "frames/black/001.png"}}, {"ply": 2, "move_number": 1, "color": "black", "san": "e5", "uci": "e7e5", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "comment": "Engine eval: +0.28 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.2, "cost_usd": 0.0, "eval_white_cp": 28}, "frames": {"white": "frames/white/002.png", "black": "frames/black/002.png"}}, {"ply": 3, "move_number": 2, "color": "white", "san": "Nf3", "uci": "g1f3", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2", "comment": "Develops a knight, attacks e5, and prepares quick kingside castling.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 445, "output_tokens": 56, "seconds": 0.8, "cost_usd": 0.00391, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/003.png", "black": "frames/black/003.png"}}, {"ply": 4, "move_number": 2, "color": "black", "san": "Nc6", "uci": "b8c6", "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", "comment": "Engine eval: +0.15 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 15}, "frames": {"white": "frames/white/004.png", "black": "frames/black/004.png"}}, {"ply": 5, "move_number": 3, "color": "white", "san": "Bb5", "uci": "f1b5", "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3", "comment": "The Ruy Lopez pressures the knight defending Black's central e5-pawn.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 450, "output_tokens": 67, "seconds": 1.0, "cost_usd": 0.00426, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/005.png", "black": "frames/black/005.png"}}, {"ply": 6, "move_number": 3, "color": "black", "san": "Nf6", "uci": "g8f6", "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", "comment": "Engine eval: +0.18 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 18}, "frames": {"white": "frames/white/006.png", "black": "frames/black/006.png"}}, {"ply": 7, "move_number": 4, "color": "white", "san": "O-O", "uci": "e1g1", "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4", "comment": "White secures the king and prepares to contest the center.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 481, "output_tokens": 77, "seconds": 2.1, "cost_usd": 0.00471, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/007.png", "black": "frames/black/007.png"}}, {"ply": 8, "move_number": 4, "color": "black", "san": "Nxe4", "uci": "f6e4", "fen": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5", "comment": "Engine eval: +0.17 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 17}, "frames": {"white": "frames/white/008.png", "black": "frames/black/008.png"}}, {"ply": 9, "move_number": 5, "color": "white", "san": "Re1", "uci": "f1e1", "fen": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5", "comment": "Pins the knight to the king and prepares to recover the pawn.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 472, "output_tokens": 89, "seconds": 3.6, "cost_usd": 0.00503, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/009.png", "black": "frames/black/009.png"}}, {"ply": 10, "move_number": 5, "color": "black", "san": "Nd6", "uci": "e4d6", "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2p3/8/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6", "comment": "Engine eval: +0.20 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 20}, "frames": {"white": "frames/white/010.png", "black": "frames/black/010.png"}}, {"ply": 11, "move_number": 6, "color": "white", "san": "Nxe5", "uci": "f3e5", "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 6", "comment": "White regains the pawn while maintaining central pressure and active development.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 492, "output_tokens": 249, "seconds": 3.1, "cost_usd": 0.00993, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/011.png", "black": "frames/black/011.png"}}, {"ply": 12, "move_number": 6, "color": "black", "san": "Be7", "uci": "f8e7", "fen": "r1bqk2r/ppppbppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 w kq - 1 7", "comment": "Engine eval: +0.09 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 9}, "frames": {"white": "frames/white/012.png", "black": "frames/black/012.png"}}, {"ply": 13, "move_number": 7, "color": "white", "san": "Bf1", "uci": "b5f1", "fen": "r1bqk2r/ppppbppp/2nn4/4N3/8/8/PPPP1PPP/RNBQRBK1 b kq - 2 7", "comment": "The bishop retreats safely while preserving pressure and preparing a favorable central recapture.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 527, "output_tokens": 311, "seconds": 3.8, "cost_usd": 0.01196, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/013.png", "black": "frames/black/013.png"}}, {"ply": 14, "move_number": 7, "color": "black", "san": "Nxe5", "uci": "c6e5", "fen": "r1bqk2r/ppppbppp/3n4/4n3/8/8/PPPP1PPP/RNBQRBK1 w kq - 0 8", "comment": "Engine eval: +0.17 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 17}, "frames": {"white": "frames/white/014.png", "black": "frames/black/014.png"}}, {"ply": 15, "move_number": 8, "color": "white", "san": "Rxe5", "uci": "e1e5", "fen": "r1bqk2r/ppppbppp/3n4/4R3/8/8/PPPP1PPP/RNBQ1BK1 b kq - 0 8", "comment": "White recaptures the knight, restoring material balance while centralizing the rook.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 493, "output_tokens": 384, "seconds": 4.9, "cost_usd": 0.01398, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/015.png", "black": "frames/black/015.png"}}, {"ply": 16, "move_number": 8, "color": "black", "san": "O-O", "uci": "e8g8", "fen": "r1bq1rk1/ppppbppp/3n4/4R3/8/8/PPPP1PPP/RNBQ1BK1 w - - 1 9", "comment": "Engine eval: +0.11 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 11}, "frames": {"white": "frames/white/016.png", "black": "frames/black/016.png"}}, {"ply": 17, "move_number": 9, "color": "white", "san": "d4", "uci": "d2d4", "fen": "r1bq1rk1/ppppbppp/3n4/4R3/3P4/8/PPP2PPP/RNBQ1BK1 b - - 0 9", "comment": "White claims the center and opens development while supporting the active rook.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 534, "output_tokens": 350, "seconds": 3.8, "cost_usd": 0.01317, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/017.png", "black": "frames/black/017.png"}}, {"ply": 18, "move_number": 9, "color": "black", "san": "Bf6", "uci": "e7f6", "fen": "r1bq1rk1/pppp1ppp/3n1b2/4R3/3P4/8/PPP2PPP/RNBQ1BK1 w - - 1 10", "comment": "Engine eval: +0.15 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 15}, "frames": {"white": "frames/white/018.png", "black": "frames/black/018.png"}}, {"ply": 19, "move_number": 10, "color": "white", "san": "Re1", "uci": "e5e1", "fen": "r1bq1rk1/pppp1ppp/3n1b2/8/3P4/8/PPP2PPP/RNBQRBK1 b - - 2 10", "comment": "The rook retreats safely while contesting the open e-file.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 571, "output_tokens": 1947, "seconds": 21.4, "cost_usd": 0.06127, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/019.png", "black": "frames/black/019.png"}}, {"ply": 20, "move_number": 10, "color": "black", "san": "Re8", "uci": "f8e8", "fen": "r1bqr1k1/pppp1ppp/3n1b2/8/3P4/8/PPP2PPP/RNBQRBK1 w - - 3 11", "comment": "Engine eval: +0.14 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 14}, "frames": {"white": "frames/white/020.png", "black": "frames/black/020.png"}}, {"ply": 21, "move_number": 11, "color": "white", "san": "Rxe8+", "uci": "e1e8", "fen": "r1bqR1k1/pppp1ppp/3n1b2/8/3P4/8/PPP2PPP/RNBQ1BK1 b - - 0 11", "comment": "The rook trade disrupts Black\u2019s coordination and eases White\u2019s development.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 548, "output_tokens": 2066, "seconds": 22.0, "cost_usd": 0.06472, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/021.png", "black": "frames/black/021.png"}}, {"ply": 22, "move_number": 11, "color": "black", "san": "Nxe8", "uci": "d6e8", "fen": "r1bqn1k1/pppp1ppp/5b2/8/3P4/8/PPP2PPP/RNBQ1BK1 w - - 0 12", "comment": "Engine eval: +0.10 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 10}, "frames": {"white": "frames/white/022.png", "black": "frames/black/022.png"}}, {"ply": 23, "move_number": 12, "color": "white", "san": "c3", "uci": "c2c3", "fen": "r1bqn1k1/pppp1ppp/5b2/8/3P4/2P5/PP3PPP/RNBQ1BK1 b - - 0 12", "comment": "Reinforces the center and prepares smooth development while restricting Black's options.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 539, "output_tokens": 474, "seconds": 5.8, "cost_usd": 0.01691, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/023.png", "black": "frames/black/023.png"}}, {"ply": 24, "move_number": 12, "color": "black", "san": "d5", "uci": "d7d5", "fen": "r1bqn1k1/ppp2ppp/5b2/3p4/3P4/2P5/PP3PPP/RNBQ1BK1 w - - 0 13", "comment": "Engine eval: +0.06 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 6}, "frames": {"white": "frames/white/024.png", "black": "frames/black/024.png"}}, {"ply": 25, "move_number": 13, "color": "white", "san": "Bf4", "uci": "c1f4", "fen": "r1bqn1k1/ppp2ppp/5b2/3p4/3P1B2/2P5/PP3PPP/RN1Q1BK1 b - - 1 13", "comment": "Develops actively, controls key central squares, and prepares Nd2 without blocking the bishop.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 552, "output_tokens": 490, "seconds": 4.8, "cost_usd": 0.01746, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/025.png", "black": "frames/black/025.png"}}, {"ply": 26, "move_number": 13, "color": "black", "san": "Be7", "uci": "f6e7", "fen": "r1bqn1k1/ppp1bppp/8/3p4/3P1B2/2P5/PP3PPP/RN1Q1BK1 w - - 2 14", "comment": "Engine eval: +0.04 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 4}, "frames": {"white": "frames/white/026.png", "black": "frames/black/026.png"}}, {"ply": 27, "move_number": 14, "color": "white", "san": "Nd2", "uci": "b1d2", "fen": "r1bqn1k1/ppp1bppp/8/3p4/3P1B2/2P5/PP1N1PPP/R2Q1BK1 b - - 3 14", "comment": "The knight develops toward f3 while supporting central play and completing White\u2019s coordination.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 576, "output_tokens": 2868, "seconds": 34.0, "cost_usd": 0.08892, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/027.png", "black": "frames/black/027.png"}}, {"ply": 28, "move_number": 14, "color": "black", "san": "Bd6", "uci": "e7d6", "fen": "r1bqn1k1/ppp2ppp/3b4/3p4/3P1B2/2P5/PP1N1PPP/R2Q1BK1 w - - 4 15", "comment": "Engine eval: +0.00 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 0}, "frames": {"white": "frames/white/028.png", "black": "frames/black/028.png"}}, {"ply": 29, "move_number": 15, "color": "white", "san": "Bxd6", "uci": "f4d6", "fen": "r1bqn1k1/ppp2ppp/3B4/3p4/3P4/2P5/PP1N1PPP/R2Q1BK1 b - - 0 15", "comment": "White removes Black\u2019s active bishop and prepares smoother development.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 588, "output_tokens": 1119, "seconds": 13.4, "cost_usd": 0.03651, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/029.png", "black": "frames/black/029.png"}}, {"ply": 30, "move_number": 15, "color": "black", "san": "Nxd6", "uci": "e8d6", "fen": "r1bq2k1/ppp2ppp/3n4/3p4/3P4/2P5/PP1N1PPP/R2Q1BK1 w - - 0 16", "comment": "Engine eval: -0.01 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -1}, "frames": {"white": "frames/white/030.png", "black": "frames/black/030.png"}}, {"ply": 31, "move_number": 16, "color": "white", "san": "Bd3", "uci": "f1d3", "fen": "r1bq2k1/ppp2ppp/3n4/3p4/3P4/2PB4/PP1N1PPP/R2Q2K1 b - - 1 16", "comment": "Develops the bishop actively and creates pressure against Black's kingside.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 579, "output_tokens": 1068, "seconds": 12.9, "cost_usd": 0.03494, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/031.png", "black": "frames/black/031.png"}}, {"ply": 32, "move_number": 16, "color": "black", "san": "Qf6", "uci": "d8f6", "fen": "r1b3k1/ppp2ppp/3n1q2/3p4/3P4/2PB4/PP1N1PPP/R2Q2K1 w - - 2 17", "comment": "Engine eval: -0.06 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -6}, "frames": {"white": "frames/white/032.png", "black": "frames/black/032.png"}}, {"ply": 33, "move_number": 17, "color": "white", "san": "Qf3", "uci": "d1f3", "fen": "r1b3k1/ppp2ppp/3n1q2/3p4/3P4/2PB1Q2/PP1N1PPP/R5K1 b - - 3 17", "comment": "Challenges Black\u2019s queen while supporting the bishop and clearing d1 for the rook.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 622, "output_tokens": 10201, "seconds": 105.0, "cost_usd": 0.30914, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/033.png", "black": "frames/black/033.png"}}, {"ply": 34, "move_number": 17, "color": "black", "san": "Qxf3", "uci": "f6f3", "fen": "r1b3k1/ppp2ppp/3n4/3p4/3P4/2PB1q2/PP1N1PPP/R5K1 w - - 0 18", "comment": "Engine eval: -0.04 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -4}, "frames": {"white": "frames/white/034.png", "black": "frames/black/034.png"}}, {"ply": 35, "move_number": 18, "color": "white", "san": "Nxf3", "uci": "d2f3", "fen": "r1b3k1/ppp2ppp/3n4/3p4/3P4/2PB1N2/PP3PPP/R5K1 b - - 0 18", "comment": "The knight recaptures the queen while preserving White's kingside pawn structure.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 594, "output_tokens": 201, "seconds": 2.7, "cost_usd": 0.009, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/035.png", "black": "frames/black/035.png"}}, {"ply": 36, "move_number": 18, "color": "black", "san": "f6", "uci": "f7f6", "fen": "r1b3k1/ppp3pp/3n1p2/3p4/3P4/2PB1N2/PP3PPP/R5K1 w - - 0 19", "comment": "Engine eval: +0.00 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 0}, "frames": {"white": "frames/white/036.png", "black": "frames/black/036.png"}}, {"ply": 37, "move_number": 19, "color": "white", "san": "Re1", "uci": "a1e1", "fen": "r1b3k1/ppp3pp/3n1p2/3p4/3P4/2PB1N2/PP3PPP/4R1K1 b - - 1 19", "comment": "Centralizes the rook on the open file and threatens active penetration.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 592, "output_tokens": 1684, "seconds": 18.9, "cost_usd": 0.05348, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/037.png", "black": "frames/black/037.png"}}, {"ply": 38, "move_number": 19, "color": "black", "san": "a5", "uci": "a7a5", "fen": "r1b3k1/1pp3pp/3n1p2/p2p4/3P4/2PB1N2/PP3PPP/4R1K1 w - - 0 20", "comment": "Engine eval: -0.03 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -3}, "frames": {"white": "frames/white/038.png", "black": "frames/black/038.png"}}, {"ply": 39, "move_number": 20, "color": "white", "san": "Re7", "uci": "e1e7", "fen": "r1b3k1/1pp1R1pp/3n1p2/p2p4/3P4/2PB1N2/PP3PPP/6K1 b - - 1 20", "comment": "The rook invades the seventh rank, pressuring c7 and forcing a defensive concession.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 619, "output_tokens": 8357, "seconds": 87.8, "cost_usd": 0.25381, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/039.png", "black": "frames/black/039.png"}}, {"ply": 40, "move_number": 20, "color": "black", "san": "c6", "uci": "c7c6", "fen": "r1b3k1/1p2R1pp/2pn1p2/p2p4/3P4/2PB1N2/PP3PPP/6K1 w - - 0 21", "comment": "Engine eval: -0.21 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -21}, "frames": {"white": "frames/white/040.png", "black": "frames/black/040.png"}}, {"ply": 41, "move_number": 21, "color": "white", "san": "b3", "uci": "b2b3", "fen": "r1b3k1/1p2R1pp/2pn1p2/p2p4/3P4/1PPB1N2/P4PPP/6K1 b - - 0 21", "comment": "b3 prepares c4 to challenge Black's central pawn chain before the rook retreats.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 630, "output_tokens": 14805, "seconds": 158.7, "cost_usd": 0.4473, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/041.png", "black": "frames/black/041.png"}}, {"ply": 42, "move_number": 21, "color": "black", "san": "a4", "uci": "a5a4", "fen": "r1b3k1/1p2R1pp/2pn1p2/3p4/p2P4/1PPB1N2/P4PPP/6K1 w - - 0 22", "comment": "Engine eval: -0.56 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -56}, "frames": {"white": "frames/white/042.png", "black": "frames/black/042.png"}}, {"ply": 43, "move_number": 22, "color": "white", "san": "b4", "uci": "b3b4", "fen": "r1b3k1/1p2R1pp/2pn1p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 b - - 0 22", "comment": "Clamps the queenside and keeps Black's rook sealed behind the advanced a-pawn.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 635, "output_tokens": 12811, "seconds": 146.6, "cost_usd": 0.3875, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/043.png", "black": "frames/black/043.png"}}, {"ply": 44, "move_number": 22, "color": "black", "san": "Kf8", "uci": "g8f8", "fen": "r1b2k2/1p2R1pp/2pn1p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 w - - 1 23", "comment": "Engine eval: -0.30 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -30}, "frames": {"white": "frames/white/044.png", "black": "frames/black/044.png"}}, {"ply": 45, "move_number": 23, "color": "white", "san": "Rc7", "uci": "e7c7", "fen": "r1b2k2/1pR3pp/2pn1p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 b - - 2 23", "comment": "The rook stays active on the seventh rank while escaping the king's attack.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 639, "output_tokens": 1646, "seconds": 21.6, "cost_usd": 0.05257, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/045.png", "black": "frames/black/045.png"}}, {"ply": 46, "move_number": 23, "color": "black", "san": "Ne8", "uci": "d6e8", "fen": "r1b1nk2/1pR3pp/2p2p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 w - - 3 24", "comment": "Engine eval: -4.72 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -472}, "frames": {"white": "frames/white/046.png", "black": "frames/black/046.png"}}, {"ply": 47, "move_number": 24, "color": "white", "san": "Rxb7", "uci": "c7b7", "fen": "r1b1nk2/1R4pp/2p2p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 b - - 0 24", "comment": "The trapped rook grabs a pawn before exchanging itself for Black's bishop.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 632, "output_tokens": 2451, "seconds": 29.1, "cost_usd": 0.07669, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/047.png", "black": "frames/black/047.png"}}, {"ply": 48, "move_number": 24, "color": "black", "san": "Bxb7", "uci": "c8b7", "fen": "r3nk2/1b4pp/2p2p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 w - - 0 25", "comment": "Engine eval: -6.80 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -680}, "frames": {"white": "frames/white/048.png", "black": "frames/black/048.png"}}, {"ply": 49, "move_number": 25, "color": "white", "san": "Bxh7", "uci": "d3h7", "fen": "r3nk2/1b4pB/2p2p2/3p4/pP1P4/2P2N2/P4PPP/6K1 b - - 0 25", "comment": "White grabs an undefended pawn while keeping the bishop a clear retreat path.", "meta": {"agent": "GPT-5.6 Sol", "model": "gpt-5.6-sol", "input_tokens": 612, "output_tokens": 1747, "seconds": 23.0, "cost_usd": 0.05547, "attempts": 1, "rejected": [], "served_by": "gpt-5.6-sol"}, "frames": {"white": "frames/white/049.png", "black": "frames/black/049.png"}}, {"ply": 50, "move_number": 25, "color": "black", "san": "Nd6", "uci": "e8d6", "fen": "r4k2/1b4pB/2pn1p2/3p4/pP1P4/2P2N2/P4PPP/6K1 w - - 1 26", "comment": "Engine eval: -6.61 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": -661}, "frames": {"white": "frames/white/050.png", "black": "frames/black/050.png"}}], "pgn": "game.pgn", "viewer": "index.html", "gif": null, "mp4": null, "links": true}</script>
+<script>
+(() => {
+  const G = JSON.parse(document.getElementById("game").textContent);
+  const KINGS = { white: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g></svg>`, black: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g></svg>` };
+  const N = G.moves.length;
+  const $ = (id) => document.getElementById(id);
+  let ply = 0, side = "white", timer = null;
+
+  // Restore position from the URL hash, e.g. #ply=5&side=black
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has("ply")) ply = Math.max(0, Math.min(N, parseInt(h.get("ply"), 10) || 0));
+  if (G.perspectives.includes(h.get("side"))) side = h.get("side");
+
+  const src = (p, s) => (p === 0 ? G.start_frames[s] : G.moves[p - 1].frames[s]);
+
+  // Preload every frame so stepping is instant
+  for (const s of G.perspectives) for (let p = 0; p <= N; p++) new Image().src = src(p, s);
+
+  // Scoreboard: one row per player, ordered like the board (the side at the bottom first,
+  // matching the names on the frame). Each score sits on its player's row, so order can't mislead.
+  const status = G.status || "finished";
+  const pts = { "1-0": { white: "1", black: "0" }, "0-1": { white: "0", black: "1" },
+                "1/2-1/2": { white: "½", black: "½" } }[G.result];
+  const winner = G.result === "1-0" ? "white" : G.result === "0-1" ? "black" : null;
+  const cost = G.cost_usd || {};
+  function renderScore() {
+    const box = $("score");
+    box.replaceChildren();
+    const order = side === "white" ? ["white", "black"] : ["black", "white"];
+    for (const col of order) {
+      const row = document.createElement("div");
+      row.className = "row" + (winner ? (winner === col ? " win" : " lose") : "");
+      const dot = document.createElement("span");
+      dot.className = `chip ${col}`; dot.innerHTML = KINGS[col];     // trusted: generated king SVG
+      const name = document.createElement("span");
+      name.className = "name"; name.textContent = G[col];
+      const sub = document.createElement("span");
+      sub.className = "model";
+      const model = (G.players && G.players[col] && G.players[col].model) || "";
+      sub.textContent = model;
+      name.append(sub);
+      const c = document.createElement("span");
+      c.className = "cost"; c.textContent = cost[col] ? `$${cost[col].toFixed(2)}` : "";
+      const p = document.createElement("span");
+      p.className = "pts"; p.textContent = pts ? pts[col] : "";
+      row.append(dot, name, c, p);
+      box.append(row);
+    }
+  }
+  const verdict = $("verdict");
+  function renderVerdict() {
+    if (status !== "finished") return;
+    const [a, b] = side === "white" ? ["white", "black"] : ["black", "white"];
+    const score = pts ? `${pts[a]}–${pts[b]} · ` : "";
+    verdict.textContent = score;
+    if (winner) { const w = document.createElement("span"); w.className = "win-name"; w.textContent = G[winner]; verdict.append(w, " wins"); }
+    else verdict.append("Draw");
+  }
+  if (status === "finished") {
+    $("sub").textContent = G.termination;
+  } else {
+    verdict.textContent = status === "in_progress" ? "In progress" : "Aborted";
+    $("sub").textContent = status === "in_progress" ? "Refresh for new moves" : G.termination;
+  }
+  if (G.links) $("back").hidden = false;
+  $("slider").max = N;
+
+  // Move list: one row per full move
+  const cells = [];
+  const list = $("moves");
+  for (let i = 0; i < N; i += 2) {
+    const n = document.createElement("div");
+    n.className = "n"; n.textContent = G.moves[i].move_number + ".";
+    list.appendChild(n);
+    for (const j of [i, i + 1]) {
+      const c = document.createElement("div");
+      if (j < N) {
+        c.className = "m"; c.textContent = G.moves[j].san;
+        c.onclick = () => { stop(); go(j + 1); };
+        cells[j + 1] = c;
+      }
+      list.appendChild(c);
+    }
+  }
+
+  function renderLinks() {
+    const L = $("links");
+    L.replaceChildren();
+    if (!G.links) return;
+    const items = [["PGN", G.pgn]];
+    if (G.mp4) items.unshift(["MP4", G.mp4[side]], ["GIF", G.gif[side]]);
+    for (const [label, href] of items) {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = label; a.download = "";
+      L.appendChild(a);
+    }
+  }
+
+  function go(p) {
+    ply = Math.max(0, Math.min(N, p));
+    $("board").src = src(ply, side);
+    $("slider").value = ply;
+    $("counter").textContent = `${ply} / ${N}`;
+    cells.forEach((c) => c && c.classList.remove("cur"));
+    const cur = cells[ply];
+    if (cur) {                                   // keep the current move visible without scrolling the page
+      cur.classList.add("cur");
+      if (cur.offsetTop < list.scrollTop) list.scrollTop = cur.offsetTop - 6;
+      else if (cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = cur.offsetTop + cur.offsetHeight - list.clientHeight + 6;
+    }
+    const m = G.moves[ply - 1];
+    const box = $("comment");
+    box.replaceChildren();
+    if (m) {
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = `${m.color === "white" ? G.white : G.black} · ${m.move_number}${m.color === "white" ? "." : "..."} ${m.san}`;
+      box.append(who, document.createTextNode(m.comment || "No comment."));
+      const x = m.meta || {};
+      const bits = [];
+      if (x.seconds != null) bits.push(`${x.seconds}s`);
+      if (x.output_tokens) bits.push(`${x.output_tokens.toLocaleString()} output tokens`);
+      if (x.cost_usd) bits.push(`$${x.cost_usd.toFixed(3)}`);
+      if (x.attempts > 1) bits.push(`${x.attempts} tries`);
+      if (bits.length) {
+        const st = document.createElement("span");
+        st.className = "stats"; st.textContent = bits.join(" · ");
+        box.append(st);
+      }
+    } else {
+      box.textContent = "Starting position.";
+    }
+    try { history.replaceState(null, "", `#ply=${ply}&side=${side}`); } catch (e) {}
+  }
+
+  const icon = (id) => `<svg><use href="#i-${id}"/></svg>`;
+  function setPlay(on) { $("play").innerHTML = icon(on ? "pause" : "play"); $("play").setAttribute("aria-label", on ? "Pause" : "Play"); }
+  function stop() { clearInterval(timer); timer = null; setPlay(false); }
+  function play() {
+    if (ply >= N) go(0);
+    setPlay(true);
+    timer = setInterval(() => { if (ply >= N) stop(); else go(ply + 1); }, 1000);
+  }
+  function flip() { side = side === "white" ? "black" : "white"; renderScore(); renderVerdict(); renderLinks(); go(ply); }
+
+  $("first").onclick = () => { stop(); go(0); };
+  $("prev").onclick  = () => { stop(); go(ply - 1); };
+  $("next").onclick  = () => { stop(); go(ply + 1); };
+  $("last").onclick  = () => { stop(); go(N); };
+  $("play").onclick  = () => (timer ? stop() : play());
+  $("flip").onclick  = flip;
+  $("slider").oninput = (e) => { stop(); go(+e.target.value); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" && e.key !== " ") return;
+    const k = e.key;
+    if (k === "ArrowLeft") { stop(); go(ply - 1); }
+    else if (k === "ArrowRight") { stop(); go(ply + 1); }
+    else if (k === "Home") { stop(); go(0); }
+    else if (k === "End") { stop(); go(N); }
+    else if (k === " ") { timer ? stop() : play(); }
+    else if (k === "f" || k === "F") flip();
+    else return;
+    e.preventDefault();
+  });
+
+  renderScore();
+  renderVerdict();
+  renderLinks();
+  go(ply);
+})();
+</script>
+</body>
+</html>

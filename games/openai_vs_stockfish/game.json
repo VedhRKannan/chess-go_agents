@@ -1,0 +1,1148 @@
+{
+  "game_id": "openai_vs_stockfish",
+  "event": "LLM chess",
+  "white": "GPT-5.6 Sol",
+  "black": "Stockfish 19",
+  "players": {
+    "white": {
+      "name": "GPT-5.6 Sol",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "price_per_mtok": [
+        5.0,
+        30.0
+      ]
+    },
+    "black": {
+      "name": "Stockfish 19",
+      "provider": "stockfish",
+      "model": "Stockfish 19",
+      "strength": "full",
+      "think_time_s": 1.0
+    }
+  },
+  "status": "in_progress",
+  "result": "*",
+  "termination": "In progress",
+  "started": "2026-12-22T23:53:45",
+  "ended": null,
+  "cost_usd": {
+    "white": 2.0363,
+    "black": 0.0
+  },
+  "perspectives": [
+    "white",
+    "black"
+  ],
+  "start_frames": {
+    "white": "frames/white/000.png",
+    "black": "frames/black/000.png"
+  },
+  "moves": [
+    {
+      "ply": 1,
+      "move_number": 1,
+      "color": "white",
+      "san": "e4",
+      "uci": "e2e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "comment": "Claims central space and opens lines for the queen and bishop.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 405,
+        "output_tokens": 55,
+        "seconds": 1.8,
+        "cost_usd": 0.00367,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/001.png",
+        "black": "frames/black/001.png"
+      }
+    },
+    {
+      "ply": 2,
+      "move_number": 1,
+      "color": "black",
+      "san": "e5",
+      "uci": "e7e5",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "comment": "Engine eval: +0.28 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.2,
+        "cost_usd": 0.0,
+        "eval_white_cp": 28
+      },
+      "frames": {
+        "white": "frames/white/002.png",
+        "black": "frames/black/002.png"
+      }
+    },
+    {
+      "ply": 3,
+      "move_number": 2,
+      "color": "white",
+      "san": "Nf3",
+      "uci": "g1f3",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "comment": "Develops a knight, attacks e5, and prepares quick kingside castling.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 445,
+        "output_tokens": 56,
+        "seconds": 0.8,
+        "cost_usd": 0.00391,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/003.png",
+        "black": "frames/black/003.png"
+      }
+    },
+    {
+      "ply": 4,
+      "move_number": 2,
+      "color": "black",
+      "san": "Nc6",
+      "uci": "b8c6",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "comment": "Engine eval: +0.15 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 15
+      },
+      "frames": {
+        "white": "frames/white/004.png",
+        "black": "frames/black/004.png"
+      }
+    },
+    {
+      "ply": 5,
+      "move_number": 3,
+      "color": "white",
+      "san": "Bb5",
+      "uci": "f1b5",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "comment": "The Ruy Lopez pressures the knight defending Black's central e5-pawn.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 450,
+        "output_tokens": 67,
+        "seconds": 1.0,
+        "cost_usd": 0.00426,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/005.png",
+        "black": "frames/black/005.png"
+      }
+    },
+    {
+      "ply": 6,
+      "move_number": 3,
+      "color": "black",
+      "san": "Nf6",
+      "uci": "g8f6",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "comment": "Engine eval: +0.18 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 18
+      },
+      "frames": {
+        "white": "frames/white/006.png",
+        "black": "frames/black/006.png"
+      }
+    },
+    {
+      "ply": 7,
+      "move_number": 4,
+      "color": "white",
+      "san": "O-O",
+      "uci": "e1g1",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+      "comment": "White secures the king and prepares to contest the center.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 481,
+        "output_tokens": 77,
+        "seconds": 2.1,
+        "cost_usd": 0.00471,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/007.png",
+        "black": "frames/black/007.png"
+      }
+    },
+    {
+      "ply": 8,
+      "move_number": 4,
+      "color": "black",
+      "san": "Nxe4",
+      "uci": "f6e4",
+      "fen": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+      "comment": "Engine eval: +0.17 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 17
+      },
+      "frames": {
+        "white": "frames/white/008.png",
+        "black": "frames/black/008.png"
+      }
+    },
+    {
+      "ply": 9,
+      "move_number": 5,
+      "color": "white",
+      "san": "Re1",
+      "uci": "f1e1",
+      "fen": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQR1K1 b kq - 1 5",
+      "comment": "Pins the knight to the king and prepares to recover the pawn.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 472,
+        "output_tokens": 89,
+        "seconds": 3.6,
+        "cost_usd": 0.00503,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/009.png",
+        "black": "frames/black/009.png"
+      }
+    },
+    {
+      "ply": 10,
+      "move_number": 5,
+      "color": "black",
+      "san": "Nd6",
+      "uci": "e4d6",
+      "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2p3/8/5N2/PPPP1PPP/RNBQR1K1 w kq - 2 6",
+      "comment": "Engine eval: +0.20 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 20
+      },
+      "frames": {
+        "white": "frames/white/010.png",
+        "black": "frames/black/010.png"
+      }
+    },
+    {
+      "ply": 11,
+      "move_number": 6,
+      "color": "white",
+      "san": "Nxe5",
+      "uci": "f3e5",
+      "fen": "r1bqkb1r/pppp1ppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 b kq - 0 6",
+      "comment": "White regains the pawn while maintaining central pressure and active development.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 492,
+        "output_tokens": 249,
+        "seconds": 3.1,
+        "cost_usd": 0.00993,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/011.png",
+        "black": "frames/black/011.png"
+      }
+    },
+    {
+      "ply": 12,
+      "move_number": 6,
+      "color": "black",
+      "san": "Be7",
+      "uci": "f8e7",
+      "fen": "r1bqk2r/ppppbppp/2nn4/1B2N3/8/8/PPPP1PPP/RNBQR1K1 w kq - 1 7",
+      "comment": "Engine eval: +0.09 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 9
+      },
+      "frames": {
+        "white": "frames/white/012.png",
+        "black": "frames/black/012.png"
+      }
+    },
+    {
+      "ply": 13,
+      "move_number": 7,
+      "color": "white",
+      "san": "Bf1",
+      "uci": "b5f1",
+      "fen": "r1bqk2r/ppppbppp/2nn4/4N3/8/8/PPPP1PPP/RNBQRBK1 b kq - 2 7",
+      "comment": "The bishop retreats safely while preserving pressure and preparing a favorable central recapture.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 527,
+        "output_tokens": 311,
+        "seconds": 3.8,
+        "cost_usd": 0.01196,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/013.png",
+        "black": "frames/black/013.png"
+      }
+    },
+    {
+      "ply": 14,
+      "move_number": 7,
+      "color": "black",
+      "san": "Nxe5",
+      "uci": "c6e5",
+      "fen": "r1bqk2r/ppppbppp/3n4/4n3/8/8/PPPP1PPP/RNBQRBK1 w kq - 0 8",
+      "comment": "Engine eval: +0.17 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 17
+      },
+      "frames": {
+        "white": "frames/white/014.png",
+        "black": "frames/black/014.png"
+      }
+    },
+    {
+      "ply": 15,
+      "move_number": 8,
+      "color": "white",
+      "san": "Rxe5",
+      "uci": "e1e5",
+      "fen": "r1bqk2r/ppppbppp/3n4/4R3/8/8/PPPP1PPP/RNBQ1BK1 b kq - 0 8",
+      "comment": "White recaptures the knight, restoring material balance while centralizing the rook.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 493,
+        "output_tokens": 384,
+        "seconds": 4.9,
+        "cost_usd": 0.01398,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/015.png",
+        "black": "frames/black/015.png"
+      }
+    },
+    {
+      "ply": 16,
+      "move_number": 8,
+      "color": "black",
+      "san": "O-O",
+      "uci": "e8g8",
+      "fen": "r1bq1rk1/ppppbppp/3n4/4R3/8/8/PPPP1PPP/RNBQ1BK1 w - - 1 9",
+      "comment": "Engine eval: +0.11 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 11
+      },
+      "frames": {
+        "white": "frames/white/016.png",
+        "black": "frames/black/016.png"
+      }
+    },
+    {
+      "ply": 17,
+      "move_number": 9,
+      "color": "white",
+      "san": "d4",
+      "uci": "d2d4",
+      "fen": "r1bq1rk1/ppppbppp/3n4/4R3/3P4/8/PPP2PPP/RNBQ1BK1 b - - 0 9",
+      "comment": "White claims the center and opens development while supporting the active rook.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 534,
+        "output_tokens": 350,
+        "seconds": 3.8,
+        "cost_usd": 0.01317,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/017.png",
+        "black": "frames/black/017.png"
+      }
+    },
+    {
+      "ply": 18,
+      "move_number": 9,
+      "color": "black",
+      "san": "Bf6",
+      "uci": "e7f6",
+      "fen": "r1bq1rk1/pppp1ppp/3n1b2/4R3/3P4/8/PPP2PPP/RNBQ1BK1 w - - 1 10",
+      "comment": "Engine eval: +0.15 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 15
+      },
+      "frames": {
+        "white": "frames/white/018.png",
+        "black": "frames/black/018.png"
+      }
+    },
+    {
+      "ply": 19,
+      "move_number": 10,
+      "color": "white",
+      "san": "Re1",
+      "uci": "e5e1",
+      "fen": "r1bq1rk1/pppp1ppp/3n1b2/8/3P4/8/PPP2PPP/RNBQRBK1 b - - 2 10",
+      "comment": "The rook retreats safely while contesting the open e-file.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 571,
+        "output_tokens": 1947,
+        "seconds": 21.4,
+        "cost_usd": 0.06127,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/019.png",
+        "black": "frames/black/019.png"
+      }
+    },
+    {
+      "ply": 20,
+      "move_number": 10,
+      "color": "black",
+      "san": "Re8",
+      "uci": "f8e8",
+      "fen": "r1bqr1k1/pppp1ppp/3n1b2/8/3P4/8/PPP2PPP/RNBQRBK1 w - - 3 11",
+      "comment": "Engine eval: +0.14 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 14
+      },
+      "frames": {
+        "white": "frames/white/020.png",
+        "black": "frames/black/020.png"
+      }
+    },
+    {
+      "ply": 21,
+      "move_number": 11,
+      "color": "white",
+      "san": "Rxe8+",
+      "uci": "e1e8",
+      "fen": "r1bqR1k1/pppp1ppp/3n1b2/8/3P4/8/PPP2PPP/RNBQ1BK1 b - - 0 11",
+      "comment": "The rook trade disrupts Black\u2019s coordination and eases White\u2019s development.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 548,
+        "output_tokens": 2066,
+        "seconds": 22.0,
+        "cost_usd": 0.06472,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/021.png",
+        "black": "frames/black/021.png"
+      }
+    },
+    {
+      "ply": 22,
+      "move_number": 11,
+      "color": "black",
+      "san": "Nxe8",
+      "uci": "d6e8",
+      "fen": "r1bqn1k1/pppp1ppp/5b2/8/3P4/8/PPP2PPP/RNBQ1BK1 w - - 0 12",
+      "comment": "Engine eval: +0.10 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 10
+      },
+      "frames": {
+        "white": "frames/white/022.png",
+        "black": "frames/black/022.png"
+      }
+    },
+    {
+      "ply": 23,
+      "move_number": 12,
+      "color": "white",
+      "san": "c3",
+      "uci": "c2c3",
+      "fen": "r1bqn1k1/pppp1ppp/5b2/8/3P4/2P5/PP3PPP/RNBQ1BK1 b - - 0 12",
+      "comment": "Reinforces the center and prepares smooth development while restricting Black's options.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 539,
+        "output_tokens": 474,
+        "seconds": 5.8,
+        "cost_usd": 0.01691,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/023.png",
+        "black": "frames/black/023.png"
+      }
+    },
+    {
+      "ply": 24,
+      "move_number": 12,
+      "color": "black",
+      "san": "d5",
+      "uci": "d7d5",
+      "fen": "r1bqn1k1/ppp2ppp/5b2/3p4/3P4/2P5/PP3PPP/RNBQ1BK1 w - - 0 13",
+      "comment": "Engine eval: +0.06 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 6
+      },
+      "frames": {
+        "white": "frames/white/024.png",
+        "black": "frames/black/024.png"
+      }
+    },
+    {
+      "ply": 25,
+      "move_number": 13,
+      "color": "white",
+      "san": "Bf4",
+      "uci": "c1f4",
+      "fen": "r1bqn1k1/ppp2ppp/5b2/3p4/3P1B2/2P5/PP3PPP/RN1Q1BK1 b - - 1 13",
+      "comment": "Develops actively, controls key central squares, and prepares Nd2 without blocking the bishop.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 552,
+        "output_tokens": 490,
+        "seconds": 4.8,
+        "cost_usd": 0.01746,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/025.png",
+        "black": "frames/black/025.png"
+      }
+    },
+    {
+      "ply": 26,
+      "move_number": 13,
+      "color": "black",
+      "san": "Be7",
+      "uci": "f6e7",
+      "fen": "r1bqn1k1/ppp1bppp/8/3p4/3P1B2/2P5/PP3PPP/RN1Q1BK1 w - - 2 14",
+      "comment": "Engine eval: +0.04 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 4
+      },
+      "frames": {
+        "white": "frames/white/026.png",
+        "black": "frames/black/026.png"
+      }
+    },
+    {
+      "ply": 27,
+      "move_number": 14,
+      "color": "white",
+      "san": "Nd2",
+      "uci": "b1d2",
+      "fen": "r1bqn1k1/ppp1bppp/8/3p4/3P1B2/2P5/PP1N1PPP/R2Q1BK1 b - - 3 14",
+      "comment": "The knight develops toward f3 while supporting central play and completing White\u2019s coordination.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 576,
+        "output_tokens": 2868,
+        "seconds": 34.0,
+        "cost_usd": 0.08892,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/027.png",
+        "black": "frames/black/027.png"
+      }
+    },
+    {
+      "ply": 28,
+      "move_number": 14,
+      "color": "black",
+      "san": "Bd6",
+      "uci": "e7d6",
+      "fen": "r1bqn1k1/ppp2ppp/3b4/3p4/3P1B2/2P5/PP1N1PPP/R2Q1BK1 w - - 4 15",
+      "comment": "Engine eval: +0.00 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 0
+      },
+      "frames": {
+        "white": "frames/white/028.png",
+        "black": "frames/black/028.png"
+      }
+    },
+    {
+      "ply": 29,
+      "move_number": 15,
+      "color": "white",
+      "san": "Bxd6",
+      "uci": "f4d6",
+      "fen": "r1bqn1k1/ppp2ppp/3B4/3p4/3P4/2P5/PP1N1PPP/R2Q1BK1 b - - 0 15",
+      "comment": "White removes Black\u2019s active bishop and prepares smoother development.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 588,
+        "output_tokens": 1119,
+        "seconds": 13.4,
+        "cost_usd": 0.03651,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/029.png",
+        "black": "frames/black/029.png"
+      }
+    },
+    {
+      "ply": 30,
+      "move_number": 15,
+      "color": "black",
+      "san": "Nxd6",
+      "uci": "e8d6",
+      "fen": "r1bq2k1/ppp2ppp/3n4/3p4/3P4/2P5/PP1N1PPP/R2Q1BK1 w - - 0 16",
+      "comment": "Engine eval: -0.01 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -1
+      },
+      "frames": {
+        "white": "frames/white/030.png",
+        "black": "frames/black/030.png"
+      }
+    },
+    {
+      "ply": 31,
+      "move_number": 16,
+      "color": "white",
+      "san": "Bd3",
+      "uci": "f1d3",
+      "fen": "r1bq2k1/ppp2ppp/3n4/3p4/3P4/2PB4/PP1N1PPP/R2Q2K1 b - - 1 16",
+      "comment": "Develops the bishop actively and creates pressure against Black's kingside.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 579,
+        "output_tokens": 1068,
+        "seconds": 12.9,
+        "cost_usd": 0.03494,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/031.png",
+        "black": "frames/black/031.png"
+      }
+    },
+    {
+      "ply": 32,
+      "move_number": 16,
+      "color": "black",
+      "san": "Qf6",
+      "uci": "d8f6",
+      "fen": "r1b3k1/ppp2ppp/3n1q2/3p4/3P4/2PB4/PP1N1PPP/R2Q2K1 w - - 2 17",
+      "comment": "Engine eval: -0.06 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -6
+      },
+      "frames": {
+        "white": "frames/white/032.png",
+        "black": "frames/black/032.png"
+      }
+    },
+    {
+      "ply": 33,
+      "move_number": 17,
+      "color": "white",
+      "san": "Qf3",
+      "uci": "d1f3",
+      "fen": "r1b3k1/ppp2ppp/3n1q2/3p4/3P4/2PB1Q2/PP1N1PPP/R5K1 b - - 3 17",
+      "comment": "Challenges Black\u2019s queen while supporting the bishop and clearing d1 for the rook.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 622,
+        "output_tokens": 10201,
+        "seconds": 105.0,
+        "cost_usd": 0.30914,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/033.png",
+        "black": "frames/black/033.png"
+      }
+    },
+    {
+      "ply": 34,
+      "move_number": 17,
+      "color": "black",
+      "san": "Qxf3",
+      "uci": "f6f3",
+      "fen": "r1b3k1/ppp2ppp/3n4/3p4/3P4/2PB1q2/PP1N1PPP/R5K1 w - - 0 18",
+      "comment": "Engine eval: -0.04 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -4
+      },
+      "frames": {
+        "white": "frames/white/034.png",
+        "black": "frames/black/034.png"
+      }
+    },
+    {
+      "ply": 35,
+      "move_number": 18,
+      "color": "white",
+      "san": "Nxf3",
+      "uci": "d2f3",
+      "fen": "r1b3k1/ppp2ppp/3n4/3p4/3P4/2PB1N2/PP3PPP/R5K1 b - - 0 18",
+      "comment": "The knight recaptures the queen while preserving White's kingside pawn structure.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 594,
+        "output_tokens": 201,
+        "seconds": 2.7,
+        "cost_usd": 0.009,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/035.png",
+        "black": "frames/black/035.png"
+      }
+    },
+    {
+      "ply": 36,
+      "move_number": 18,
+      "color": "black",
+      "san": "f6",
+      "uci": "f7f6",
+      "fen": "r1b3k1/ppp3pp/3n1p2/3p4/3P4/2PB1N2/PP3PPP/R5K1 w - - 0 19",
+      "comment": "Engine eval: +0.00 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": 0
+      },
+      "frames": {
+        "white": "frames/white/036.png",
+        "black": "frames/black/036.png"
+      }
+    },
+    {
+      "ply": 37,
+      "move_number": 19,
+      "color": "white",
+      "san": "Re1",
+      "uci": "a1e1",
+      "fen": "r1b3k1/ppp3pp/3n1p2/3p4/3P4/2PB1N2/PP3PPP/4R1K1 b - - 1 19",
+      "comment": "Centralizes the rook on the open file and threatens active penetration.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 592,
+        "output_tokens": 1684,
+        "seconds": 18.9,
+        "cost_usd": 0.05348,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/037.png",
+        "black": "frames/black/037.png"
+      }
+    },
+    {
+      "ply": 38,
+      "move_number": 19,
+      "color": "black",
+      "san": "a5",
+      "uci": "a7a5",
+      "fen": "r1b3k1/1pp3pp/3n1p2/p2p4/3P4/2PB1N2/PP3PPP/4R1K1 w - - 0 20",
+      "comment": "Engine eval: -0.03 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -3
+      },
+      "frames": {
+        "white": "frames/white/038.png",
+        "black": "frames/black/038.png"
+      }
+    },
+    {
+      "ply": 39,
+      "move_number": 20,
+      "color": "white",
+      "san": "Re7",
+      "uci": "e1e7",
+      "fen": "r1b3k1/1pp1R1pp/3n1p2/p2p4/3P4/2PB1N2/PP3PPP/6K1 b - - 1 20",
+      "comment": "The rook invades the seventh rank, pressuring c7 and forcing a defensive concession.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 619,
+        "output_tokens": 8357,
+        "seconds": 87.8,
+        "cost_usd": 0.25381,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/039.png",
+        "black": "frames/black/039.png"
+      }
+    },
+    {
+      "ply": 40,
+      "move_number": 20,
+      "color": "black",
+      "san": "c6",
+      "uci": "c7c6",
+      "fen": "r1b3k1/1p2R1pp/2pn1p2/p2p4/3P4/2PB1N2/PP3PPP/6K1 w - - 0 21",
+      "comment": "Engine eval: -0.21 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -21
+      },
+      "frames": {
+        "white": "frames/white/040.png",
+        "black": "frames/black/040.png"
+      }
+    },
+    {
+      "ply": 41,
+      "move_number": 21,
+      "color": "white",
+      "san": "b3",
+      "uci": "b2b3",
+      "fen": "r1b3k1/1p2R1pp/2pn1p2/p2p4/3P4/1PPB1N2/P4PPP/6K1 b - - 0 21",
+      "comment": "b3 prepares c4 to challenge Black's central pawn chain before the rook retreats.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 630,
+        "output_tokens": 14805,
+        "seconds": 158.7,
+        "cost_usd": 0.4473,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/041.png",
+        "black": "frames/black/041.png"
+      }
+    },
+    {
+      "ply": 42,
+      "move_number": 21,
+      "color": "black",
+      "san": "a4",
+      "uci": "a5a4",
+      "fen": "r1b3k1/1p2R1pp/2pn1p2/3p4/p2P4/1PPB1N2/P4PPP/6K1 w - - 0 22",
+      "comment": "Engine eval: -0.56 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -56
+      },
+      "frames": {
+        "white": "frames/white/042.png",
+        "black": "frames/black/042.png"
+      }
+    },
+    {
+      "ply": 43,
+      "move_number": 22,
+      "color": "white",
+      "san": "b4",
+      "uci": "b3b4",
+      "fen": "r1b3k1/1p2R1pp/2pn1p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 b - - 0 22",
+      "comment": "Clamps the queenside and keeps Black's rook sealed behind the advanced a-pawn.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 635,
+        "output_tokens": 12811,
+        "seconds": 146.6,
+        "cost_usd": 0.3875,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/043.png",
+        "black": "frames/black/043.png"
+      }
+    },
+    {
+      "ply": 44,
+      "move_number": 22,
+      "color": "black",
+      "san": "Kf8",
+      "uci": "g8f8",
+      "fen": "r1b2k2/1p2R1pp/2pn1p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 w - - 1 23",
+      "comment": "Engine eval: -0.30 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -30
+      },
+      "frames": {
+        "white": "frames/white/044.png",
+        "black": "frames/black/044.png"
+      }
+    },
+    {
+      "ply": 45,
+      "move_number": 23,
+      "color": "white",
+      "san": "Rc7",
+      "uci": "e7c7",
+      "fen": "r1b2k2/1pR3pp/2pn1p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 b - - 2 23",
+      "comment": "The rook stays active on the seventh rank while escaping the king's attack.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 639,
+        "output_tokens": 1646,
+        "seconds": 21.6,
+        "cost_usd": 0.05257,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/045.png",
+        "black": "frames/black/045.png"
+      }
+    },
+    {
+      "ply": 46,
+      "move_number": 23,
+      "color": "black",
+      "san": "Ne8",
+      "uci": "d6e8",
+      "fen": "r1b1nk2/1pR3pp/2p2p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 w - - 3 24",
+      "comment": "Engine eval: -4.72 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -472
+      },
+      "frames": {
+        "white": "frames/white/046.png",
+        "black": "frames/black/046.png"
+      }
+    },
+    {
+      "ply": 47,
+      "move_number": 24,
+      "color": "white",
+      "san": "Rxb7",
+      "uci": "c7b7",
+      "fen": "r1b1nk2/1R4pp/2p2p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 b - - 0 24",
+      "comment": "The trapped rook grabs a pawn before exchanging itself for Black's bishop.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 632,
+        "output_tokens": 2451,
+        "seconds": 29.1,
+        "cost_usd": 0.07669,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/047.png",
+        "black": "frames/black/047.png"
+      }
+    },
+    {
+      "ply": 48,
+      "move_number": 24,
+      "color": "black",
+      "san": "Bxb7",
+      "uci": "c8b7",
+      "fen": "r3nk2/1b4pp/2p2p2/3p4/pP1P4/2PB1N2/P4PPP/6K1 w - - 0 25",
+      "comment": "Engine eval: -6.80 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -680
+      },
+      "frames": {
+        "white": "frames/white/048.png",
+        "black": "frames/black/048.png"
+      }
+    },
+    {
+      "ply": 49,
+      "move_number": 25,
+      "color": "white",
+      "san": "Bxh7",
+      "uci": "d3h7",
+      "fen": "r3nk2/1b4pB/2p2p2/3p4/pP1P4/2P2N2/P4PPP/6K1 b - - 0 25",
+      "comment": "White grabs an undefended pawn while keeping the bishop a clear retreat path.",
+      "meta": {
+        "agent": "GPT-5.6 Sol",
+        "model": "gpt-5.6-sol",
+        "input_tokens": 612,
+        "output_tokens": 1747,
+        "seconds": 23.0,
+        "cost_usd": 0.05547,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-sol"
+      },
+      "frames": {
+        "white": "frames/white/049.png",
+        "black": "frames/black/049.png"
+      }
+    },
+    {
+      "ply": 50,
+      "move_number": 25,
+      "color": "black",
+      "san": "Nd6",
+      "uci": "e8d6",
+      "fen": "r4k2/1b4pB/2pn1p2/3p4/pP1P4/2P2N2/P4PPP/6K1 w - - 1 26",
+      "comment": "Engine eval: -6.61 (White's view).",
+      "meta": {
+        "agent": "Stockfish 19",
+        "model": "stockfish",
+        "seconds": 1.0,
+        "cost_usd": 0.0,
+        "eval_white_cp": -661
+      },
+      "frames": {
+        "white": "frames/white/050.png",
+        "black": "frames/black/050.png"
+      }
+    }
+  ],
+  "pgn": "game.pgn",
+  "viewer": "index.html",
+  "gif": null,
+  "mp4": null
+}

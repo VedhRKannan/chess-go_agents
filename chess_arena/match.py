@@ -25,11 +25,19 @@ def adjudicate(board, max_full_moves=MAX_FULL_MOVES, stockfish_path="stockfish")
     return "1/2-1/2", f"Move limit ({max_full_moves}), Stockfish eval {shown}"
 
 
-def play_game(white, black, game_id, out_root="games", event="LLM chess", max_full_moves=MAX_FULL_MOVES):
-    rec = GameRecorder(white.name, black.name, game_id, out_root=out_root, event=event,
-                       players={"white": white.info(), "black": black.info()})
+def play_game(white, black, game_id, out_root="games", event="LLM chess", max_full_moves=MAX_FULL_MOVES,
+              resume=False):
+    if resume:                                   # continue an aborted game from its last move
+        rec = GameRecorder.load(f"{out_root}/{game_id}")
+        if (rec.white, rec.black) != (white.name, black.name):
+            raise ValueError(f"{game_id} was {rec.white} vs {rec.black}, not {white.name} vs {black.name}")
+        rec.resume()
+    else:
+        rec = GameRecorder(white.name, black.name, game_id, out_root=out_root, event=event,
+                           players={"white": white.info(), "black": black.info()})
     build_index(out_root)
-    print(f"{white.name} (White) vs {black.name} (Black) -> {rec.dir}")
+    note = f" (resumed after {len(rec.moves)} half-moves)" if resume else ""
+    print(f"{white.name} (White) vs {black.name} (Black) -> {rec.dir}{note}")
     try:
         while True:
             if rec.board.is_game_over(claim_draw=True):

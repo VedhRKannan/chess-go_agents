@@ -25,3 +25,6 @@ __pycache__/
 
 # Scratch notebook with ~3 MB of embedded outputs
 test.ipynb
+
+# unslop story video (design pass artifacts)
+unslop-story/

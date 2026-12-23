@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockfish 19 vs Claude Opus 5.5</title>
+<style>
+  :root { --bg:#18181b; --panel:#232327; --line:#3a3a40; --fg:#f0f0f0; --muted:#a0a0aa; --accent:#baca2b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  .viewer { display:flex; gap:20px; padding:20px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+  .stage { width:min(640px, 100%); }
+  .stage img { width:100%; display:block; border-radius:6px; aspect-ratio:640/824; background:var(--panel); }
+  .controls { display:flex; gap:6px; align-items:center; margin-top:10px; }
+  button { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px;
+           padding:6px 10px; font:inherit; cursor:pointer; min-width:40px; }
+  button:hover { border-color:var(--muted); }
+  input[type=range] { flex:1; accent-color:var(--accent); min-width:60px; }
+  .counter { color:var(--muted); font-variant-numeric:tabular-nums; min-width:4.5em; text-align:right; }
+  .side { width:280px; max-width:100%; display:flex; flex-direction:column; gap:10px; }
+  .meta p { margin:0; color:var(--muted); }
+  .score { background:var(--panel); border-radius:6px; overflow:hidden; margin:0 0 8px; font-size:15px; }
+  .row { display:grid; grid-template-columns:30px 1fr auto auto 1.6em; align-items:center; gap:6px; padding:7px 10px; }
+  .row + .row { border-top:1px solid var(--line); }
+  .row .name { font-weight:600; }
+  .chip { width:30px; height:30px; border-radius:5px; display:flex; align-items:center; justify-content:center; }
+  .chip.white { background:#3a3a40; } .chip.black { background:#d4d4d8; }
+  .chip svg { width:28px; height:28px; }
+  .tag { font-size:11px; font-weight:700; letter-spacing:.04em; padding:2px 6px; border-radius:4px; }
+  .tag.white { background:#f0f0f0; color:#18181b; } .tag.black { background:#0a0a0c; color:#f0f0f0; border:1px solid #5a5a62; }
+  .row .col { display:block; color:var(--muted); font-size:12px; font-weight:400; }
+  .row .cost { color:var(--muted); font-size:12px; font-weight:400; }
+  .row .pts { font-weight:700; font-size:18px; text-align:right; font-variant-numeric:tabular-nums; }
+  .row.win { background:#3a3520; }
+  .row.win .name, .row.win .pts { color:#f6d365; }
+  .row.lose .name, .row.lose .pts { color:var(--muted); }
+  .verdict { font-weight:600; margin:0 0 2px; }
+  .verdict.win { color:#f6d365; }
+  .moves { position:relative; max-height:420px; overflow:auto; background:var(--panel); border-radius:6px; padding:6px 0;
+           display:grid; grid-template-columns:3em 1fr 1fr; align-content:start; }
+  .moves .n { color:var(--muted); text-align:right; padding:3px 8px; }
+  .moves .m { padding:3px 8px; margin:0 4px; cursor:pointer; border-radius:4px; }
+  .moves .m:hover { background:#2f2f35; }
+  .moves .m.cur { background:var(--accent); color:#111; font-weight:600; }
+  .comment { background:var(--panel); border-radius:6px; padding:10px; min-height:3em; color:var(--fg); }
+  .comment .who { color:var(--muted); font-size:13px; display:block; margin-bottom:2px; }
+  .links a { color:var(--muted); margin-right:12px; font-size:13px; }
+  .back { color:var(--muted); font-size:13px; text-decoration:none; display:inline-block; margin-bottom:6px; }
+  .back:hover { color:var(--fg); }
+  .comment .stats { color:var(--muted); font-size:12px; display:block; margin-top:6px; }
+  .hint { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="viewer">
+  <div class="stage">
+    <img id="board" alt="Board position">
+    <div class="controls">
+      <button id="first" title="Start (Home)">⏮</button>
+      <button id="prev" title="Previous move (←)">◀</button>
+      <button id="play" title="Play / pause (Space)">▶</button>
+      <button id="next" title="Next move (→)">▶︎|</button>
+      <button id="last" title="End (End)">⏭</button>
+      <input id="slider" type="range" min="0" value="0" aria-label="Move">
+      <span class="counter" id="counter"></span>
+      <button id="flip" title="Flip board (F)">⇅ Flip</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="meta">
+      <a id="back" class="back" href="../index.html" hidden>← All games</a>
+      <h1 class="score" id="score"></h1>
+      <p class="verdict" id="verdict"></p>
+      <p id="sub"></p>
+    </div>
+    <div class="moves" id="moves"></div>
+    <div class="comment" id="comment"></div>
+    <div class="links" id="links"></div>
+    <div class="hint">← → step · Space play · F flip · click any move</div>
+  </div>
+</div>
+
+<script type="application/json" id="game">{"game_id": "stockfish_vs_claude", "event": "LLM chess", "white": "Stockfish 19", "black": "Claude Opus 5.5", "players": {"white": {"name": "Stockfish 19", "provider": "stockfish", "model": "Stockfish 19", "strength": "full", "think_time_s": 1.0}, "black": {"name": "Claude Opus 5.5", "provider": "anthropic", "model": "claude-opus-5-5", "effort": "high", "price_per_mtok": [4.0, 20.0]}}, "status": "finished", "result": "1-0", "termination": "Checkmate", "started": "2026-12-22T23:24:26", "ended": "2026-12-22T23:28:30", "cost_usd": {"white": 0.0, "black": 0.4641}, "perspectives": ["white", "black"], "start_frames": {"white": "frames/white/000.png", "black": "frames/black/000.png"}, "moves": [{"ply": 1, "move_number": 1, "color": "white", "san": "e4", "uci": "e2e4", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "comment": "Engine eval: +0.24 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 24}, "frames": {"white": "frames/white/001.png", "black": "frames/black/001.png"}}, {"ply": 2, "move_number": 1, "color": "black", "san": "c5", "uci": "c7c5", "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "comment": "The Sicilian Defense, fighting for d4 and seeking an unbalanced game.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 690, "output_tokens": 45, "seconds": 1.0, "cost_usd": 0.00366, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/002.png", "black": "frames/black/002.png"}}, {"ply": 3, "move_number": 2, "color": "white", "san": "Nf3", "uci": "g1f3", "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2", "comment": "Engine eval: +0.34 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 34}, "frames": {"white": "frames/white/003.png", "black": "frames/black/003.png"}}, {"ply": 4, "move_number": 2, "color": "black", "san": "d6", "uci": "d7d6", "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3", "comment": "Classical Sicilian setup, preparing Nf6 and controlling e5.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 718, "output_tokens": 42, "seconds": 1.1, "cost_usd": 0.00371, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/004.png", "black": "frames/black/004.png"}}, {"ply": 5, "move_number": 3, "color": "white", "san": "d4", "uci": "d2d4", "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3", "comment": "Engine eval: +0.34 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 34}, "frames": {"white": "frames/white/005.png", "black": "frames/black/005.png"}}, {"ply": 6, "move_number": 3, "color": "black", "san": "cxd4", "uci": "c5d4", "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4", "comment": "Standard Open Sicilian: trading the c-pawn for White's central d-pawn.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 769, "output_tokens": 47, "seconds": 0.9, "cost_usd": 0.00402, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/006.png", "black": "frames/black/006.png"}}, {"ply": 7, "move_number": 4, "color": "white", "san": "Nxd4", "uci": "f3d4", "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4", "comment": "Engine eval: +0.35 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 35}, "frames": {"white": "frames/white/007.png", "black": "frames/black/007.png"}}, {"ply": 8, "move_number": 4, "color": "black", "san": "Nf6", "uci": "g8f6", "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5", "comment": "Standard Open Sicilian development, attacking e4 and preparing for Najdorf or Dragon setups.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 770, "output_tokens": 54, "seconds": 0.8, "cost_usd": 0.00416, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/008.png", "black": "frames/black/008.png"}}, {"ply": 9, "move_number": 5, "color": "white", "san": "Nc3", "uci": "b1c3", "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5", "comment": "Engine eval: +0.38 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 38}, "frames": {"white": "frames/white/009.png", "black": "frames/black/009.png"}}, {"ply": 10, "move_number": 5, "color": "black", "san": "a6", "uci": "a7a6", "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6", "comment": "The Najdorf: controlling b5 and preparing flexible queenside expansion.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 807, "output_tokens": 43, "seconds": 0.9, "cost_usd": 0.00409, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/010.png", "black": "frames/black/010.png"}}, {"ply": 11, "move_number": 6, "color": "white", "san": "f3", "uci": "f2f3", "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N2P2/PPP3PP/R1BQKB1R b KQkq - 0 6", "comment": "Engine eval: +0.35 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 35}, "frames": {"white": "frames/white/011.png", "black": "frames/black/011.png"}}, {"ply": 12, "move_number": 6, "color": "black", "san": "e5", "uci": "e7e5", "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N2P2/PPP3PP/R1BQKB1R w KQkq - 0 7", "comment": "Kicking the knight and staking a central claim, standard Najdorf play.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 815, "output_tokens": 40, "seconds": 1.0, "cost_usd": 0.00406, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/012.png", "black": "frames/black/012.png"}}, {"ply": 13, "move_number": 7, "color": "white", "san": "Nb3", "uci": "d4b3", "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN2P2/PPP3PP/R1BQKB1R b KQkq - 1 7", "comment": "Engine eval: +0.23 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 23}, "frames": {"white": "frames/white/013.png", "black": "frames/black/013.png"}}, {"ply": 14, "move_number": 7, "color": "black", "san": "Be6", "uci": "c8e6", "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN2P2/PPP3PP/R1BQKB1R w KQkq - 2 8", "comment": "Standard English Attack setup: developing the bishop and eyeing ...d5 later.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 835, "output_tokens": 45, "seconds": 1.0, "cost_usd": 0.00424, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/014.png", "black": "frames/black/014.png"}}, {"ply": 15, "move_number": 8, "color": "white", "san": "Be3", "uci": "c1e3", "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R b KQkq - 3 8", "comment": "Engine eval: +0.22 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 22}, "frames": {"white": "frames/white/015.png", "black": "frames/black/015.png"}}, {"ply": 16, "move_number": 8, "color": "black", "san": "Be7", "uci": "f8e7", "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R w KQkq - 4 9", "comment": "Develops the bishop and prepares castling in this English Attack Najdorf.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 867, "output_tokens": 42, "seconds": 1.0, "cost_usd": 0.00431, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/016.png", "black": "frames/black/016.png"}}, {"ply": 17, "move_number": 9, "color": "white", "san": "Qd2", "uci": "d1d2", "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R b KQkq - 5 9", "comment": "Engine eval: +0.25 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 25}, "frames": {"white": "frames/white/017.png", "black": "frames/black/017.png"}}, {"ply": 18, "move_number": 9, "color": "black", "san": "O-O", "uci": "e8g8", "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQ - 6 10", "comment": "Castling to safety before White's queenside castling and kingside pawn storm.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 883, "output_tokens": 41, "seconds": 0.9, "cost_usd": 0.00435, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/018.png", "black": "frames/black/018.png"}}, {"ply": 19, "move_number": 10, "color": "white", "san": "O-O-O", "uci": "e1c1", "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R b - - 7 10", "comment": "Engine eval: +0.34 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 34}, "frames": {"white": "frames/white/019.png", "black": "frames/black/019.png"}}, {"ply": 20, "move_number": 10, "color": "black", "san": "Nbd7", "uci": "b8d7", "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 8 11", "comment": "Developing the knight, preparing ...b5 for a queenside pawn storm.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 879, "output_tokens": 116, "seconds": 1.6, "cost_usd": 0.00584, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/020.png", "black": "frames/black/020.png"}}, {"ply": 21, "move_number": 11, "color": "white", "san": "g4", "uci": "g2g4", "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11", "comment": "Engine eval: +0.28 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 28}, "frames": {"white": "frames/white/021.png", "black": "frames/black/021.png"}}, {"ply": 22, "move_number": 11, "color": "black", "san": "b5", "uci": "b7b5", "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12", "comment": "Standard Najdorf counterplay: launching the queenside pawns toward White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 885, "output_tokens": 110, "seconds": 1.6, "cost_usd": 0.00574, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/022.png", "black": "frames/black/022.png"}}, {"ply": 23, "move_number": 12, "color": "white", "san": "g5", "uci": "g4g5", "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p1P1/4P3/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 12", "comment": "Engine eval: +0.33 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 33}, "frames": {"white": "frames/white/023.png", "black": "frames/black/023.png"}}, {"ply": 24, "move_number": 12, "color": "black", "san": "b4", "uci": "b5b4", "fen": "r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13", "comment": "Counterattacking the c3 knight, racing on the queenside before White's kingside attack lands.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 890, "output_tokens": 205, "seconds": 2.9, "cost_usd": 0.00766, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/024.png", "black": "frames/black/024.png"}}, {"ply": 25, "move_number": 13, "color": "white", "san": "Ne2", "uci": "c3e2", "fen": "r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1N2BP2/PPPQN2P/2KR1B1R b - - 1 13", "comment": "Engine eval: +0.31 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 31}, "frames": {"white": "frames/white/025.png", "black": "frames/black/025.png"}}, {"ply": 26, "move_number": 13, "color": "black", "san": "Ne8", "uci": "f6e8", "fen": "r2qnrk1/3nbppp/p2pb3/4p1P1/1p2P3/1N2BP2/PPPQN2P/2KR1B1R w - - 2 14", "comment": "Standard retreat in the English Attack, keeping the knight safe and preparing ...a5.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 896, "output_tokens": 154, "seconds": 2.1, "cost_usd": 0.00666, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/026.png", "black": "frames/black/026.png"}}, {"ply": 27, "move_number": 14, "color": "white", "san": "f4", "uci": "f3f4", "fen": "r2qnrk1/3nbppp/p2pb3/4p1P1/1p2PP2/1N2B3/PPPQN2P/2KR1B1R b - - 0 14", "comment": "Engine eval: +0.47 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 47}, "frames": {"white": "frames/white/027.png", "black": "frames/black/027.png"}}, {"ply": 28, "move_number": 14, "color": "black", "san": "a5", "uci": "a6a5", "fen": "r2qnrk1/3nbppp/3pb3/p3p1P1/1p2PP2/1N2B3/PPPQN2P/2KR1B1R w - - 0 15", "comment": "Racing on the queenside: a5-a4 hits the b3 knight and opens lines toward White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 907, "output_tokens": 269, "seconds": 3.6, "cost_usd": 0.00901, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/028.png", "black": "frames/black/028.png"}}, {"ply": 29, "move_number": 15, "color": "white", "san": "f5", "uci": "f4f5", "fen": "r2qnrk1/3nbppp/3pb3/p3pPP1/1p2P3/1N2B3/PPPQN2P/2KR1B1R b - - 0 15", "comment": "Engine eval: +0.33 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 33}, "frames": {"white": "frames/white/029.png", "black": "frames/black/029.png"}}, {"ply": 30, "move_number": 15, "color": "black", "san": "a4", "uci": "a5a4", "fen": "r2qnrk1/3nbppp/3pb3/4pPP1/pp2P3/1N2B3/PPPQN2P/2KR1B1R w - - 0 16", "comment": "Counterattack: if fxe6, axb3 rips open White's queenside king cover.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 898, "output_tokens": 394, "seconds": 4.6, "cost_usd": 0.01147, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/030.png", "black": "frames/black/030.png"}}, {"ply": 31, "move_number": 16, "color": "white", "san": "fxe6", "uci": "f5e6", "fen": "r2qnrk1/3nbppp/3pP3/4p1P1/pp2P3/1N2B3/PPPQN2P/2KR1B1R b - - 0 16", "comment": "Engine eval: +0.44 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 44}, "frames": {"white": "frames/white/031.png", "black": "frames/black/031.png"}}, {"ply": 32, "move_number": 16, "color": "black", "san": "axb3", "uci": "a4b3", "fen": "r2qnrk1/3nbppp/3pP3/4p1P1/1p2P3/1p2B3/PPPQN2P/2KR1B1R w - - 0 17", "comment": "Grabbing the b3 knight immediately, opening lines toward White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 907, "output_tokens": 248, "seconds": 3.6, "cost_usd": 0.00859, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/032.png", "black": "frames/black/032.png"}}, {"ply": 33, "move_number": 17, "color": "white", "san": "cxb3", "uci": "c2b3", "fen": "r2qnrk1/3nbppp/3pP3/4p1P1/1p2P3/1P2B3/PP1QN2P/2KR1B1R b - - 0 17", "comment": "Engine eval: +0.40 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 40}, "frames": {"white": "frames/white/033.png", "black": "frames/black/033.png"}}, {"ply": 34, "move_number": 17, "color": "black", "san": "fxe6", "uci": "f7e6", "fen": "r2qnrk1/3nb1pp/3pp3/4p1P1/1p2P3/1P2B3/PP1QN2P/2KR1B1R w - - 0 18", "comment": "Removes the intruding e6 pawn, saving my knight and opening the f-file.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 930, "output_tokens": 779, "seconds": 9.2, "cost_usd": 0.0193, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/034.png", "black": "frames/black/034.png"}}, {"ply": 35, "move_number": 18, "color": "white", "san": "Bh3", "uci": "f1h3", "fen": "r2qnrk1/3nb1pp/3pp3/4p1P1/1p2P3/1P2B2B/PP1QN2P/2KR3R b - - 1 18", "comment": "Engine eval: +0.35 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 35}, "frames": {"white": "frames/white/035.png", "black": "frames/black/035.png"}}, {"ply": 36, "move_number": 18, "color": "black", "san": "Rxa2", "uci": "a8a2", "fen": "3qnrk1/3nb1pp/3pp3/4p1P1/1p2P3/1P2B2B/rP1QN2P/2KR3R w - - 0 19", "comment": "Grabbing the undefended a2 pawn and opening lines toward White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 971, "output_tokens": 804, "seconds": 9.1, "cost_usd": 0.01996, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/036.png", "black": "frames/black/036.png"}}, {"ply": 37, "move_number": 19, "color": "white", "san": "Bxe6+", "uci": "h3e6", "fen": "3qnrk1/3nb1pp/3pB3/4p1P1/1p2P3/1P2B3/rP1QN2P/2KR3R b - - 0 19", "comment": "Engine eval: +0.39 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 39}, "frames": {"white": "frames/white/037.png", "black": "frames/black/037.png"}}, {"ply": 38, "move_number": 19, "color": "black", "san": "Kh8", "uci": "g8h8", "fen": "3qnr1k/3nb1pp/3pB3/4p1P1/1p2P3/1P2B3/rP1QN2P/2KR3R w - - 1 20", "comment": "Sidestepping the check while keeping the rook active and eyeing a1.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 827, "output_tokens": 157, "seconds": 2.3, "cost_usd": 0.00645, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/038.png", "black": "frames/black/038.png"}}, {"ply": 39, "move_number": 20, "color": "white", "san": "Ng3", "uci": "e2g3", "fen": "3qnr1k/3nb1pp/3pB3/4p1P1/1p2P3/1P2B1N1/rP1Q3P/2KR3R b - - 2 20", "comment": "Engine eval: +0.36 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 36}, "frames": {"white": "frames/white/039.png", "black": "frames/black/039.png"}}, {"ply": 40, "move_number": 20, "color": "black", "san": "Qc7+", "uci": "d8c7", "fen": "4nr1k/2qnb1pp/3pB3/4p1P1/1p2P3/1P2B1N1/rP1Q3P/2KR3R w - - 3 21", "comment": "Checking along the c-file to pry open White's king, eyeing the sacrifice Rxb2+.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 999, "output_tokens": 2315, "seconds": 25.8, "cost_usd": 0.0503, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/040.png", "black": "frames/black/040.png"}}, {"ply": 41, "move_number": 21, "color": "white", "san": "Kb1", "uci": "c1b1", "fen": "4nr1k/2qnb1pp/3pB3/4p1P1/1p2P3/1P2B1N1/rP1Q3P/1K1R3R b - - 4 21", "comment": "Engine eval: +1.22 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 122}, "frames": {"white": "frames/white/041.png", "black": "frames/black/041.png"}}, {"ply": 42, "move_number": 21, "color": "black", "san": "Nc5", "uci": "d7c5", "fen": "4nr1k/2q1b1pp/3pB3/2n1p1P1/1p2P3/1P2B1N1/rP1Q3P/1K1R3R w - - 5 22", "comment": "The knight hits the e6 bishop, b3 and e4, adding pressure near White's king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1050, "output_tokens": 1882, "seconds": 20.5, "cost_usd": 0.04184, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/042.png", "black": "frames/black/042.png"}}, {"ply": 43, "move_number": 22, "color": "white", "san": "Kxa2", "uci": "b1a2", "fen": "4nr1k/2q1b1pp/3pB3/2n1p1P1/1p2P3/1P2B1N1/KP1Q3P/3R3R b - - 0 22", "comment": "Engine eval: +4.71 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 471}, "frames": {"white": "frames/white/043.png", "black": "frames/black/043.png"}}, {"ply": 44, "move_number": 22, "color": "black", "san": "Qa5+", "uci": "c7a5", "fen": "4nr1k/4b1pp/3pB3/q1n1p1P1/1p2P3/1P2B1N1/KP1Q3P/3R3R w - - 1 23", "comment": "Checking the exposed king and preparing Nxb3 to attack the queen and king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1020, "output_tokens": 2179, "seconds": 25.4, "cost_usd": 0.04766, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/044.png", "black": "frames/black/044.png"}}, {"ply": 45, "move_number": 23, "color": "white", "san": "Kb1", "uci": "a2b1", "fen": "4nr1k/4b1pp/3pB3/q1n1p1P1/1p2P3/1P2B1N1/1P1Q3P/1K1R3R b - - 2 23", "comment": "Engine eval: +5.33 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 533}, "frames": {"white": "frames/white/045.png", "black": "frames/black/045.png"}}, {"ply": 46, "move_number": 23, "color": "black", "san": "Nxe6", "uci": "c5e6", "fen": "4nr1k/4b1pp/3pn3/q3p1P1/1p2P3/1P2B1N1/1P1Q3P/1K1R3R w - - 0 24", "comment": "Eliminating White's powerful e6 bishop and restoring material balance with active knights.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1050, "output_tokens": 1783, "seconds": 20.1, "cost_usd": 0.03986, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/046.png", "black": "frames/black/046.png"}}, {"ply": 47, "move_number": 24, "color": "white", "san": "Nf5", "uci": "g3f5", "fen": "4nr1k/4b1pp/3pn3/q3pNP1/1p2P3/1P2B3/1P1Q3P/1K1R3R b - - 1 24", "comment": "Engine eval: +5.72 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 572}, "frames": {"white": "frames/white/047.png", "black": "frames/black/047.png"}}, {"ply": 48, "move_number": 24, "color": "black", "san": "Qa2+", "uci": "a5a2", "fen": "4nr1k/4b1pp/3pn3/4pNP1/1p2P3/1P2B3/qP1Q3P/1K1R3R w - - 2 25", "comment": "Queen invades with check, targeting b2 and b3 around White's exposed king.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1045, "output_tokens": 2185, "seconds": 23.2, "cost_usd": 0.04788, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/048.png", "black": "frames/black/048.png"}}, {"ply": 49, "move_number": 25, "color": "white", "san": "Kxa2", "uci": "b1a2", "fen": "4nr1k/4b1pp/3pn3/4pNP1/1p2P3/1P2B3/KP1Q3P/3R3R b - - 0 25", "comment": "Engine eval: +10.46 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 1046}, "frames": {"white": "frames/white/049.png", "black": "frames/black/049.png"}}, {"ply": 50, "move_number": 25, "color": "black", "san": "Rf7", "uci": "f8f7", "fen": "4n2k/4brpp/3pn3/4pNP1/1p2P3/1P2B3/KP1Q3P/3R3R w - - 1 26", "comment": "Guards the attacked bishop on e7 while keeping d6 protected; solid defense.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 990, "output_tokens": 742, "seconds": 8.3, "cost_usd": 0.0188, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/050.png", "black": "frames/black/050.png"}}, {"ply": 51, "move_number": 26, "color": "white", "san": "Nxe7", "uci": "f5e7", "fen": "4n2k/4Nrpp/3pn3/4p1P1/1p2P3/1P2B3/KP1Q3P/3R3R b - - 0 26", "comment": "Engine eval: +11.44 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 1144}, "frames": {"white": "frames/white/051.png", "black": "frames/black/051.png"}}, {"ply": 52, "move_number": 26, "color": "black", "san": "Rxe7", "uci": "f7e7", "fen": "4n2k/4r1pp/3pn3/4p1P1/1p2P3/1P2B3/KP1Q3P/3R3R w - - 0 27", "comment": "Recapturing the knight to reduce material deficit.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1007, "output_tokens": 100, "seconds": 1.4, "cost_usd": 0.00603, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/052.png", "black": "frames/black/052.png"}}, {"ply": 53, "move_number": 27, "color": "white", "san": "Qxb4", "uci": "d2b4", "fen": "4n2k/4r1pp/3pn3/4p1P1/1Q2P3/1P2B3/KP5P/3R3R b - - 0 27", "comment": "Engine eval: +11.59 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 1159}, "frames": {"white": "frames/white/053.png", "black": "frames/black/053.png"}}, {"ply": 54, "move_number": 27, "color": "black", "san": "Rf7", "uci": "e7f7", "fen": "4n2k/5rpp/3pn3/4p1P1/1Q2P3/1P2B3/KP5P/3R3R w - - 1 28", "comment": "Seizing the open f-file to keep White's rooks out and defend the back rank.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1008, "output_tokens": 449, "seconds": 5.7, "cost_usd": 0.01301, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/054.png", "black": "frames/black/054.png"}}, {"ply": 55, "move_number": 28, "color": "white", "san": "Qc4", "uci": "b4c4", "fen": "4n2k/5rpp/3pn3/4p1P1/2Q1P3/1P2B3/KP5P/3R3R b - - 2 28", "comment": "Engine eval: +12.35 (White's view).", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 1235}, "frames": {"white": "frames/white/055.png", "black": "frames/black/055.png"}}, {"ply": 56, "move_number": 28, "color": "black", "san": "Nf4", "uci": "e6f4", "fen": "4n2k/5rpp/3p4/4p1P1/2Q1Pn2/1P2B3/KP5P/3R3R w - - 3 29", "comment": "Rescuing the attacked knight to a strong outpost defended by pawn and rook.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1053, "output_tokens": 482, "seconds": 5.3, "cost_usd": 0.01385, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/056.png", "black": "frames/black/056.png"}}, {"ply": 57, "move_number": 29, "color": "white", "san": "Qxf7", "uci": "c4f7", "fen": "4n2k/5Qpp/3p4/4p1P1/4Pn2/1P2B3/KP5P/3R3R b - - 0 29", "comment": "Engine eval: mate in 6 for White.", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 1.0, "cost_usd": 0.0, "eval_white_cp": 99994}, "frames": {"white": "frames/white/057.png", "black": "frames/black/057.png"}}, {"ply": 58, "move_number": 29, "color": "black", "san": "Nf6", "uci": "e8f6", "fen": "7k/5Qpp/3p1n2/4p1P1/4Pn2/1P2B3/KP5P/3R3R w - - 1 30", "comment": "Rescuing the attacked knight while still covering g8 against Qf8 mate.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1004, "output_tokens": 985, "seconds": 11.7, "cost_usd": 0.02372, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/058.png", "black": "frames/black/058.png"}}, {"ply": 59, "move_number": 30, "color": "white", "san": "gxf6", "uci": "g5f6", "fen": "7k/5Qpp/3p1P2/4p3/4Pn2/1P2B3/KP5P/3R3R b - - 0 30", "comment": "Engine eval: mate in 3 for White.", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 0.1, "cost_usd": 0.0, "eval_white_cp": 99997}, "frames": {"white": "frames/white/059.png", "black": "frames/black/059.png"}}, {"ply": 60, "move_number": 30, "color": "black", "san": "Ne6", "uci": "f4e6", "fen": "7k/5Qpp/3pnP2/4p3/4P3/1P2B3/KP5P/3R3R w - - 1 31", "comment": "The only defense: the knight guards g7 and f8 against immediate mate.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 1012, "output_tokens": 761, "seconds": 8.3, "cost_usd": 0.01927, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/060.png", "black": "frames/black/060.png"}}, {"ply": 61, "move_number": 31, "color": "white", "san": "Qe8+", "uci": "f7e8", "fen": "4Q2k/6pp/3pnP2/4p3/4P3/1P2B3/KP5P/3R3R b - - 2 31", "comment": "Engine eval: mate in 2 for White.", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 0.0, "cost_usd": 0.0, "eval_white_cp": 99998}, "frames": {"white": "frames/white/061.png", "black": "frames/black/061.png"}}, {"ply": 62, "move_number": 31, "color": "black", "san": "Nf8", "uci": "e6f8", "fen": "4Qn1k/6pp/3p1P2/4p3/4P3/1P2B3/KP5P/3R3R w - - 3 32", "comment": "The only legal move, blocking the check with the knight.", "meta": {"agent": "Claude Opus 5.5", "model": "claude-opus-5-5", "input_tokens": 969, "output_tokens": 34, "seconds": 0.8, "cost_usd": 0.00456, "attempts": 1, "rejected": [], "served_by": "claude-opus-5-5"}, "frames": {"white": "frames/white/062.png", "black": "frames/black/062.png"}}, {"ply": 63, "move_number": 32, "color": "white", "san": "Qxf8#", "uci": "e8f8", "fen": "5Q1k/6pp/3p1P2/4p3/4P3/1P2B3/KP5P/3R3R b - - 0 32", "comment": "Engine eval: mate in 1 for White.", "meta": {"agent": "Stockfish 19", "model": "stockfish", "seconds": 0.0, "cost_usd": 0.0, "eval_white_cp": 99999}, "frames": {"white": "frames/white/063.png", "black": "frames/black/063.png"}}], "pgn": "game.pgn", "viewer": "index.html", "gif": {"white": "game_white.gif", "black": "game_black.gif"}, "mp4": {"white": "game_white.mp4", "black": "game_black.mp4"}, "links": true}</script>
+<script>
+(() => {
+  const G = JSON.parse(document.getElementById("game").textContent);
+  const KINGS = { white: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g></svg>`, black: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 45 45" width="28" height="28"><g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g></svg>` };
+  const N = G.moves.length;
+  const $ = (id) => document.getElementById(id);
+  let ply = 0, side = "white", timer = null;
+
+  // Restore position from the URL hash, e.g. #ply=5&side=black
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has("ply")) ply = Math.max(0, Math.min(N, parseInt(h.get("ply"), 10) || 0));
+  if (G.perspectives.includes(h.get("side"))) side = h.get("side");
+
+  const src = (p, s) => (p === 0 ? G.start_frames[s] : G.moves[p - 1].frames[s]);
+
+  // Preload every frame so stepping is instant
+  for (const s of G.perspectives) for (let p = 0; p <= N; p++) new Image().src = src(p, s);
+
+  // Scoreboard: one row per player, ordered like the board (the side at the bottom first,
+  // matching the names on the frame). Each score sits on its player's row, so order can't mislead.
+  const status = G.status || "finished";
+  const pts = { "1-0": { white: "1", black: "0" }, "0-1": { white: "0", black: "1" },
+                "1/2-1/2": { white: "½", black: "½" } }[G.result];
+  const winner = G.result === "1-0" ? "white" : G.result === "0-1" ? "black" : null;
+  const cost = G.cost_usd || {};
+  function renderScore() {
+    const box = $("score");
+    box.replaceChildren();
+    const order = side === "white" ? ["white", "black"] : ["black", "white"];
+    for (const col of order) {
+      const row = document.createElement("div");
+      row.className = "row" + (winner ? (winner === col ? " win" : " lose") : "");
+      const dot = document.createElement("span");
+      dot.className = `chip ${col}`; dot.innerHTML = KINGS[col];     // trusted: generated king SVG
+      const name = document.createElement("span");
+      name.className = "name"; name.textContent = (winner === col ? "🏆 " : "") + G[col];
+      const sub = document.createElement("span");
+      sub.className = "col";
+      const model = (G.players && G.players[col] && G.players[col].model) || "";
+      sub.textContent = model;
+      name.append(sub);
+      const c = document.createElement("span");
+      c.className = "cost"; c.textContent = cost[col] ? `$${cost[col].toFixed(2)}` : "";
+      const p = document.createElement("span");
+      p.className = "pts"; p.textContent = pts ? pts[col] : "";
+      const tag = document.createElement("span");
+      tag.className = `tag ${col}`; tag.textContent = col.toUpperCase();
+      row.append(dot, name, c, tag, p);
+      box.append(row);
+    }
+  }
+  const verdict = $("verdict");
+  function renderVerdict() {
+    if (status !== "finished") return;
+    const [a, b] = side === "white" ? ["white", "black"] : ["black", "white"];
+    const score = pts ? `${pts[a]}–${pts[b]} · ` : "";
+    verdict.textContent = score + (winner ? `${G[winner]} wins` : "Draw");
+  }
+  if (status === "finished") {
+    if (winner) verdict.classList.add("win");
+    $("sub").textContent = G.termination;
+  } else {
+    verdict.textContent = status === "in_progress" ? "● In progress" : "Aborted";
+    $("sub").textContent = status === "in_progress" ? "Refresh for new moves" : G.termination;
+  }
+  if (G.links) $("back").hidden = false;
+  $("slider").max = N;
+
+  // Move list: one row per full move
+  const cells = [];
+  const list = $("moves");
+  for (let i = 0; i < N; i += 2) {
+    const n = document.createElement("div");
+    n.className = "n"; n.textContent = G.moves[i].move_number + ".";
+    list.appendChild(n);
+    for (const j of [i, i + 1]) {
+      const c = document.createElement("div");
+      if (j < N) {
+        c.className = "m"; c.textContent = G.moves[j].san;
+        c.onclick = () => { stop(); go(j + 1); };
+        cells[j + 1] = c;
+      }
+      list.appendChild(c);
+    }
+  }
+
+  function renderLinks() {
+    const L = $("links");
+    L.replaceChildren();
+    if (!G.links) return;
+    const items = [["PGN", G.pgn]];
+    if (G.mp4) items.unshift(["MP4", G.mp4[side]], ["GIF", G.gif[side]]);
+    for (const [label, href] of items) {
+      const a = document.createElement("a");
+      a.href = href; a.textContent = label; a.download = "";
+      L.appendChild(a);
+    }
+  }
+
+  function go(p) {
+    ply = Math.max(0, Math.min(N, p));
+    $("board").src = src(ply, side);
+    $("slider").value = ply;
+    $("counter").textContent = `${ply} / ${N}`;
+    cells.forEach((c) => c && c.classList.remove("cur"));
+    const cur = cells[ply];
+    if (cur) {                                   // keep the current move visible without scrolling the page
+      cur.classList.add("cur");
+      if (cur.offsetTop < list.scrollTop) list.scrollTop = cur.offsetTop - 6;
+      else if (cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = cur.offsetTop + cur.offsetHeight - list.clientHeight + 6;
+    }
+    const m = G.moves[ply - 1];
+    const box = $("comment");
+    box.replaceChildren();
+    if (m) {
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = `${m.color === "white" ? G.white : G.black} · ${m.move_number}${m.color === "white" ? "." : "..."} ${m.san}`;
+      box.append(who, document.createTextNode(m.comment || "No comment."));
+      const x = m.meta || {};
+      const bits = [];
+      if (x.seconds != null) bits.push(`${x.seconds}s`);
+      if (x.output_tokens) bits.push(`${x.output_tokens.toLocaleString()} output tokens`);
+      if (x.cost_usd) bits.push(`$${x.cost_usd.toFixed(3)}`);
+      if (x.attempts > 1) bits.push(`${x.attempts} tries`);
+      if (bits.length) {
+        const st = document.createElement("span");
+        st.className = "stats"; st.textContent = bits.join(" · ");
+        box.append(st);
+      }
+    } else {
+      box.textContent = "Starting position.";
+    }
+    try { history.replaceState(null, "", `#ply=${ply}&side=${side}`); } catch (e) {}
+  }
+
+  function stop() { clearInterval(timer); timer = null; $("play").textContent = "▶"; }
+  function play() {
+    if (ply >= N) go(0);
+    $("play").textContent = "⏸";
+    timer = setInterval(() => { if (ply >= N) stop(); else go(ply + 1); }, 1000);
+  }
+  function flip() { side = side === "white" ? "black" : "white"; renderScore(); renderVerdict(); renderLinks(); go(ply); }
+
+  $("first").onclick = () => { stop(); go(0); };
+  $("prev").onclick  = () => { stop(); go(ply - 1); };
+  $("next").onclick  = () => { stop(); go(ply + 1); };
+  $("last").onclick  = () => { stop(); go(N); };
+  $("play").onclick  = () => (timer ? stop() : play());
+  $("flip").onclick  = flip;
+  $("slider").oninput = (e) => { stop(); go(+e.target.value); };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" && e.key !== " ") return;
+    const k = e.key;
+    if (k === "ArrowLeft") { stop(); go(ply - 1); }
+    else if (k === "ArrowRight") { stop(); go(ply + 1); }
+    else if (k === "Home") { stop(); go(0); }
+    else if (k === "End") { stop(); go(N); }
+    else if (k === " ") { timer ? stop() : play(); }
+    else if (k === "f" || k === "F") flip();
+    else return;
+    e.preventDefault();
+  });
+
+  renderScore();
+  renderVerdict();
+  renderLinks();
+  go(ply);
+})();
+</script>
+</body>
+</html>

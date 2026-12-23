@@ -28,19 +28,23 @@ def main():
     ap.add_argument("--out", default="games")
     ap.add_argument("--max-moves", type=int, default=MAX_FULL_MOVES)
     ap.add_argument("--overwrite", action="store_true", help="replace an existing game folder with the same id")
+    ap.add_argument("--resume", action="store_true", help="continue an aborted game from its last move")
     a = ap.parse_args()
 
     game_id = a.id or f"{a.white}_vs_{a.black}"
     gdir = Path(a.out) / game_id
-    if gdir.exists():
+    if a.resume:
+        if not (gdir / "game.json").exists():
+            sys.exit(f"{gdir} has no game to resume")
+    elif gdir.exists():
         if not a.overwrite:
             sys.exit(f"{gdir} already exists; pass --overwrite or choose another --id")
         shutil.rmtree(gdir)
-    gdir.mkdir(parents=True)
+    gdir.mkdir(parents=True, exist_ok=a.resume)
     log = gdir / "api_log.jsonl"
     white, black = make(a.white, log), make(a.black, log)
     try:
-        play_game(white, black, game_id, out_root=a.out, max_full_moves=a.max_moves)
+        play_game(white, black, game_id, out_root=a.out, max_full_moves=a.max_moves, resume=a.resume)
     finally:
         for p in (white, black):
             if hasattr(p, "close"):

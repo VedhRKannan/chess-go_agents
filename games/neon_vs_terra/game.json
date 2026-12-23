@@ -25,14 +25,14 @@
       ]
     }
   },
-  "status": "in_progress",
+  "status": "aborted",
   "result": "*",
-  "termination": "In progress",
+  "termination": "Aborted: AgentAPIError: GPT-5.6 Terra: APIConnectionError: Connection error.",
   "started": "2026-12-22T23:53:15",
-  "ended": null,
+  "ended": "2026-12-23T01:21:19",
   "cost_usd": {
-    "white": 0.4082,
-    "black": 0.3329
+    "white": 3.6331,
+    "black": 1.1925
   },
   "perspectives": [
     "white",
@@ -833,6 +833,870 @@
       "frames": {
         "white": "frames/white/033.png",
         "black": "frames/black/033.png"
+      }
+    },
+    {
+      "ply": 34,
+      "move_number": 17,
+      "color": "black",
+      "san": "Rb6",
+      "uci": "b4b6",
+      "fen": "3qnrk1/2ppbppp/Br6/4P3/P7/2NQ4/1Pp2PPP/R1B1R1K1 w - - 4 18",
+      "comment": "The rook attacks the bishop, gaining time to reinforce Black's active pawn and center.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 590,
+        "output_tokens": 6107,
+        "seconds": 131.9,
+        "cost_usd": 0.07446,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/034.png",
+        "black": "frames/black/034.png"
+      }
+    },
+    {
+      "ply": 35,
+      "move_number": 18,
+      "color": "white",
+      "san": "Nd5",
+      "uci": "c3d5",
+      "fen": "3qnrk1/2ppbppp/Br6/3NP3/P7/3Q4/1Pp2PPP/R1B1R1K1 b - - 5 18",
+      "comment": "Centralizing the knight with tempo, attacking Black's rook and bishop simultaneously.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 828,
+        "output_tokens": 3235,
+        "seconds": 27.8,
+        "cost_usd": 0.05101,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/035.png",
+        "black": "frames/black/035.png"
+      }
+    },
+    {
+      "ply": 36,
+      "move_number": 18,
+      "color": "black",
+      "san": "Rc6",
+      "uci": "b6c6",
+      "fen": "3qnrk1/2ppbppp/B1r5/3NP3/P7/3Q4/1Pp2PPP/R1B1R1K1 w - - 6 19",
+      "comment": "The rook escapes the knight while defending the dangerous passed pawn on c2.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 600,
+        "output_tokens": 2586,
+        "seconds": 65.9,
+        "cost_usd": 0.03223,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/036.png",
+        "black": "frames/black/036.png"
+      }
+    },
+    {
+      "ply": 37,
+      "move_number": 19,
+      "color": "white",
+      "san": "Bb5",
+      "uci": "a6b5",
+      "fen": "3qnrk1/2ppbppp/2r5/1B1NP3/P7/3Q4/1Pp2PPP/R1B1R1K1 b - - 7 19",
+      "comment": "Attacks the rook on c6 to displace it from defending the c2 pawn.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 841,
+        "output_tokens": 5072,
+        "seconds": 41.4,
+        "cost_usd": 0.0786,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/037.png",
+        "black": "frames/black/037.png"
+      }
+    },
+    {
+      "ply": 38,
+      "move_number": 19,
+      "color": "black",
+      "san": "Rc5",
+      "uci": "c6c5",
+      "fen": "3qnrk1/2ppbppp/8/1BrNP3/P7/3Q4/1Pp2PPP/R1B1R1K1 w - - 8 20",
+      "comment": "The rook sidesteps the bishop attack while gaining tempo against White's bishop.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 589,
+        "output_tokens": 1069,
+        "seconds": 27.7,
+        "cost_usd": 0.01401,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/038.png",
+        "black": "frames/black/038.png"
+      }
+    },
+    {
+      "ply": 39,
+      "move_number": 20,
+      "color": "white",
+      "san": "b4",
+      "uci": "b2b4",
+      "fen": "3qnrk1/2ppbppp/8/1BrNP3/PP6/3Q4/2p2PPP/R1B1R1K1 b - - 0 20",
+      "comment": "Trapping Black's rook in the center of the board to win decisive material.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 844,
+        "output_tokens": 6826,
+        "seconds": 52.9,
+        "cost_usd": 0.10492,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/039.png",
+        "black": "frames/black/039.png"
+      }
+    },
+    {
+      "ply": 40,
+      "move_number": 20,
+      "color": "black",
+      "san": "Rxd5",
+      "uci": "c5d5",
+      "fen": "3qnrk1/2ppbppp/8/1B1rP3/PP6/3Q4/2p2PPP/R1B1R1K1 w - - 0 21",
+      "comment": "The rook eliminates White's powerful centralized knight before being driven away.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 570,
+        "output_tokens": 4976,
+        "seconds": 100.7,
+        "cost_usd": 0.06085,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/040.png",
+        "black": "frames/black/040.png"
+      }
+    },
+    {
+      "ply": 41,
+      "move_number": 21,
+      "color": "white",
+      "san": "Qxd5",
+      "uci": "d3d5",
+      "fen": "3qnrk1/2ppbppp/8/1B1QP3/PP6/8/2p2PPP/R1B1R1K1 b - - 0 21",
+      "comment": "I capture the undefended rook on d5 while attacking Black's d7 pawn.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 833,
+        "output_tokens": 1130,
+        "seconds": 11.4,
+        "cost_usd": 0.01945,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/041.png",
+        "black": "frames/black/041.png"
+      }
+    },
+    {
+      "ply": 42,
+      "move_number": 21,
+      "color": "black",
+      "san": "c6",
+      "uci": "c7c6",
+      "fen": "3qnrk1/3pbppp/2p5/1B1QP3/PP6/8/2p2PPP/R1B1R1K1 w - - 0 22",
+      "comment": "The pawn forks White\u2019s queen and bishop, recovering material immediately.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 566,
+        "output_tokens": 1394,
+        "seconds": 30.4,
+        "cost_usd": 0.01786,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/042.png",
+        "black": "frames/black/042.png"
+      }
+    },
+    {
+      "ply": 43,
+      "move_number": 22,
+      "color": "white",
+      "san": "Qxd7",
+      "uci": "d5d7",
+      "fen": "3qnrk1/3Qbppp/2p5/1B2P3/PP6/8/2p2PPP/R1B1R1K1 b - - 0 22",
+      "comment": "Escaping the pawn fork by grabbing d7 and forcing a favorable queen trade.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 834,
+        "output_tokens": 3742,
+        "seconds": 31.8,
+        "cost_usd": 0.05863,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/043.png",
+        "black": "frames/black/043.png"
+      }
+    },
+    {
+      "ply": 44,
+      "move_number": 22,
+      "color": "black",
+      "san": "Qxd7",
+      "uci": "d8d7",
+      "fen": "4nrk1/3qbppp/2p5/1B2P3/PP6/8/2p2PPP/R1B1R1K1 w - - 0 23",
+      "comment": "Black trades queens and preserves the dangerous c-pawn deep in White's camp.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 598,
+        "output_tokens": 255,
+        "seconds": 5.8,
+        "cost_usd": 0.00426,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/044.png",
+        "black": "frames/black/044.png"
+      }
+    },
+    {
+      "ply": 45,
+      "move_number": 23,
+      "color": "white",
+      "san": "Bf1",
+      "uci": "b5f1",
+      "fen": "4nrk1/3qbppp/2p5/4P3/PP6/8/2p2PPP/R1B1RBK1 b - - 1 23",
+      "comment": "Retreating the bishop safely while keeping the e-file open for rook counterplay.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 796,
+        "output_tokens": 14771,
+        "seconds": 112.1,
+        "cost_usd": 0.22395,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/045.png",
+        "black": "frames/black/045.png"
+      }
+    },
+    {
+      "ply": 46,
+      "move_number": 23,
+      "color": "black",
+      "san": "Qd1",
+      "uci": "d7d1",
+      "fen": "4nrk1/4bppp/2p5/4P3/PP6/8/2p2PPP/R1BqRBK1 w - - 2 24",
+      "comment": "The queen invades d1, exploiting the c-pawn\u2019s promotion threat after any rook capture.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 634,
+        "output_tokens": 2105,
+        "seconds": 43.1,
+        "cost_usd": 0.02653,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/046.png",
+        "black": "frames/black/046.png"
+      }
+    },
+    {
+      "ply": 47,
+      "move_number": 24,
+      "color": "white",
+      "san": "Be3",
+      "uci": "c1e3",
+      "fen": "4nrk1/4bppp/2p5/4P3/PP6/4B3/2p2PPP/R2qRBK1 b - - 3 24",
+      "comment": "Connects the rooks to threaten Rxd1 while securely controlling d2 and d4.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 794,
+        "output_tokens": 5954,
+        "seconds": 47.3,
+        "cost_usd": 0.09169,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/047.png",
+        "black": "frames/black/047.png"
+      }
+    },
+    {
+      "ply": 48,
+      "move_number": 24,
+      "color": "black",
+      "san": "c1=Q",
+      "uci": "c2c1q",
+      "fen": "4nrk1/4bppp/2p5/4P3/PP6/4B3/5PPP/R1qqRBK1 w - - 0 25",
+      "comment": "Promotion deflects the rook, while the original queen recaptures on c1.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 662,
+        "output_tokens": 2072,
+        "seconds": 38.2,
+        "cost_usd": 0.02619,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/048.png",
+        "black": "frames/black/048.png"
+      }
+    },
+    {
+      "ply": 49,
+      "move_number": 25,
+      "color": "white",
+      "san": "Rxd1",
+      "uci": "e1d1",
+      "fen": "4nrk1/4bppp/2p5/4P3/PP6/4B3/5PPP/R1qR1BK1 b - - 0 25",
+      "comment": "Captures the active queen, seizes the open d-file, and keeps the a4 pawn defended.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 807,
+        "output_tokens": 5099,
+        "seconds": 39.7,
+        "cost_usd": 0.07891,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/049.png",
+        "black": "frames/black/049.png"
+      }
+    },
+    {
+      "ply": 50,
+      "move_number": 25,
+      "color": "black",
+      "san": "Qc3",
+      "uci": "c1c3",
+      "fen": "4nrk1/4bppp/2p5/4P3/PP6/2q1B3/5PPP/R2R1BK1 w - - 1 26",
+      "comment": "The promoted queen escapes the rook and attacks both b4 and e5.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 636,
+        "output_tokens": 4882,
+        "seconds": 100.3,
+        "cost_usd": 0.05986,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/050.png",
+        "black": "frames/black/050.png"
+      }
+    },
+    {
+      "ply": 51,
+      "move_number": 26,
+      "color": "white",
+      "san": "b5",
+      "uci": "b4b5",
+      "fen": "4nrk1/4bppp/2p5/1P2P3/P7/2q1B3/5PPP/R2R1BK1 b - - 0 26",
+      "comment": "Saving the b-pawn while advancing the queenside majority to create dangerous passed pawns.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 843,
+        "output_tokens": 9424,
+        "seconds": 72.5,
+        "cost_usd": 0.14389,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/051.png",
+        "black": "frames/black/051.png"
+      }
+    },
+    {
+      "ply": 52,
+      "move_number": 26,
+      "color": "black",
+      "san": "Qxe5",
+      "uci": "c3e5",
+      "fen": "4nrk1/4bppp/2p5/1P2q3/P7/4B3/5PPP/R2R1BK1 w - - 0 27",
+      "comment": "The queen safely collects the central pawn, increasing Black's already decisive material advantage.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 671,
+        "output_tokens": 3661,
+        "seconds": 71.9,
+        "cost_usd": 0.04527,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/052.png",
+        "black": "frames/black/052.png"
+      }
+    },
+    {
+      "ply": 53,
+      "move_number": 27,
+      "color": "white",
+      "san": "bxc6",
+      "uci": "b5c6",
+      "fen": "4nrk1/4bppp/2P5/4q3/P7/4B3/5PPP/R2R1BK1 b - - 0 27",
+      "comment": "Captures the c6 pawn to create two dangerous queenside passed pawns for strong counterplay.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 845,
+        "output_tokens": 15323,
+        "seconds": 137.8,
+        "cost_usd": 0.23238,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/053.png",
+        "black": "frames/black/053.png"
+      }
+    },
+    {
+      "ply": 54,
+      "move_number": 27,
+      "color": "black",
+      "san": "Nc7",
+      "uci": "e8c7",
+      "fen": "5rk1/2n1bppp/2P5/4q3/P7/4B3/5PPP/R2R1BK1 w - - 1 28",
+      "comment": "The knight blockades White\u2019s dangerous passed c-pawn while improving Black\u2019s coordination.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 690,
+        "output_tokens": 3423,
+        "seconds": 72.7,
+        "cost_usd": 0.04246,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/054.png",
+        "black": "frames/black/054.png"
+      }
+    },
+    {
+      "ply": 55,
+      "move_number": 28,
+      "color": "white",
+      "san": "Bd4",
+      "uci": "e3d4",
+      "fen": "5rk1/2n1bppp/2P5/4q3/P2B4/8/5PPP/R2R1BK1 b - - 2 28",
+      "comment": "Centralizes the bishop with tempo, blocking the diagonal and preparing to invade with Rd7.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 852,
+        "output_tokens": 8132,
+        "seconds": 62.6,
+        "cost_usd": 0.12454,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/055.png",
+        "black": "frames/black/055.png"
+      }
+    },
+    {
+      "ply": 56,
+      "move_number": 28,
+      "color": "black",
+      "san": "Qe4",
+      "uci": "e5e4",
+      "fen": "5rk1/2n1bppp/2P5/8/P2Bq3/8/5PPP/R2R1BK1 w - - 3 29",
+      "comment": "The queen sidesteps the bishop attack while pressuring the exposed bishop on d4.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 710,
+        "output_tokens": 2940,
+        "seconds": 66.0,
+        "cost_usd": 0.0367,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/056.png",
+        "black": "frames/black/056.png"
+      }
+    },
+    {
+      "ply": 57,
+      "move_number": 29,
+      "color": "white",
+      "san": "Bb5",
+      "uci": "f1b5",
+      "fen": "5rk1/2n1bppp/2P5/1B6/P2Bq3/8/5PPP/R2R2K1 b - - 4 29",
+      "comment": "Defends both the a4 and c6 pawns while threatening connected passed pawns.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 843,
+        "output_tokens": 7506,
+        "seconds": 58.7,
+        "cost_usd": 0.11512,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/057.png",
+        "black": "frames/black/057.png"
+      }
+    },
+    {
+      "ply": 58,
+      "move_number": 29,
+      "color": "black",
+      "san": "Nxb5",
+      "uci": "c7b5",
+      "fen": "5rk1/4bppp/2P5/1n6/P2Bq3/8/5PPP/R2R2K1 w - - 0 30",
+      "comment": "The knight takes the bishop, then Black can eliminate White's dangerous passed pawn.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 722,
+        "output_tokens": 2303,
+        "seconds": 48.5,
+        "cost_usd": 0.02908,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/058.png",
+        "black": "frames/black/058.png"
+      }
+    },
+    {
+      "ply": 59,
+      "move_number": 30,
+      "color": "white",
+      "san": "axb5",
+      "uci": "a4b5",
+      "fen": "5rk1/4bppp/2P5/1P6/3Bq3/8/5PPP/R2R2K1 b - - 0 30",
+      "comment": "Recapturing the knight to establish two powerful connected passed pawns on the queenside.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 848,
+        "output_tokens": 692,
+        "seconds": 7.9,
+        "cost_usd": 0.01292,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/059.png",
+        "black": "frames/black/059.png"
+      }
+    },
+    {
+      "ply": 60,
+      "move_number": 30,
+      "color": "black",
+      "san": "Rc8",
+      "uci": "f8c8",
+      "fen": "2r3k1/4bppp/2P5/1P6/3Bq3/8/5PPP/R2R2K1 w - - 1 31",
+      "comment": "The rook blockades White's dangerous c-pawn and prepares to eliminate it.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 710,
+        "output_tokens": 2133,
+        "seconds": 43.1,
+        "cost_usd": 0.02702,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/060.png",
+        "black": "frames/black/060.png"
+      }
+    },
+    {
+      "ply": 61,
+      "move_number": 31,
+      "color": "white",
+      "san": "Ra6",
+      "uci": "a1a6",
+      "fen": "2r3k1/4bppp/R1P5/1P6/3Bq3/8/5PPP/3R2K1 b - - 2 31",
+      "comment": "Defends the c6 pawn to prepare b6, making the connected passed pawns unstoppable.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 869,
+        "output_tokens": 46883,
+        "seconds": 348.4,
+        "cost_usd": 0.70585,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/061.png",
+        "black": "frames/black/061.png"
+      }
+    },
+    {
+      "ply": 62,
+      "move_number": 31,
+      "color": "black",
+      "san": "Bd6",
+      "uci": "e7d6",
+      "fen": "2r3k1/5ppp/R1Pb4/1P6/3Bq3/8/5PPP/3R2K1 w - - 3 32",
+      "comment": "The bishop blockades the c-pawn and prepares to contain White's dangerous connected passers.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 735,
+        "output_tokens": 8202,
+        "seconds": 165.4,
+        "cost_usd": 0.09989,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/062.png",
+        "black": "frames/black/062.png"
+      }
+    },
+    {
+      "ply": 63,
+      "move_number": 32,
+      "color": "white",
+      "san": "Be3",
+      "uci": "d4e3",
+      "fen": "2r3k1/5ppp/R1Pb4/1P6/4q3/4B3/5PPP/3R2K1 b - - 4 32",
+      "comment": "Unblocks the d-file to attack the bishop while shielding the e-file against back-rank mate.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 879,
+        "output_tokens": 20074,
+        "seconds": 151.8,
+        "cost_usd": 0.30375,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/063.png",
+        "black": "frames/black/063.png"
+      }
+    },
+    {
+      "ply": 64,
+      "move_number": 32,
+      "color": "black",
+      "san": "Qb4",
+      "uci": "e4b4",
+      "fen": "2r3k1/5ppp/R1Pb4/1P6/1q6/4B3/5PPP/3R2K1 w - - 5 33",
+      "comment": "The queen attacks b5 and clamps down on both dangerous passed pawns.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 761,
+        "output_tokens": 7785,
+        "seconds": 157.1,
+        "cost_usd": 0.09494,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/064.png",
+        "black": "frames/black/064.png"
+      }
+    },
+    {
+      "ply": 65,
+      "move_number": 33,
+      "color": "white",
+      "san": "g3",
+      "uci": "g2g3",
+      "fen": "2r3k1/5ppp/R1Pb4/1P6/1q6/4B1P1/5P1P/3R2K1 b - - 0 33",
+      "comment": "Eliminating back-rank mate threats to unleash Rxd6 and push the connected passed pawns.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 895,
+        "output_tokens": 45792,
+        "seconds": 339.3,
+        "cost_usd": 0.68956,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/065.png",
+        "black": "frames/black/065.png"
+      }
+    },
+    {
+      "ply": 66,
+      "move_number": 33,
+      "color": "black",
+      "san": "Qxb5",
+      "uci": "b4b5",
+      "fen": "2r3k1/5ppp/R1Pb4/1q6/8/4B1P1/5P1P/3R2K1 w - - 0 34",
+      "comment": "The queen takes a pawn with tempo by attacking White\u2019s rook on a6.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 746,
+        "output_tokens": 1309,
+        "seconds": 26.2,
+        "cost_usd": 0.0172,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/066.png",
+        "black": "frames/black/066.png"
+      }
+    },
+    {
+      "ply": 67,
+      "move_number": 34,
+      "color": "white",
+      "san": "Rb6",
+      "uci": "a6b6",
+      "fen": "2r3k1/5ppp/1RPb4/1q6/8/4B1P1/5P1P/3R2K1 b - - 1 34",
+      "comment": "Attacks the queen while defending c6 and keeping pressure on the hanging d6 bishop.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 899,
+        "output_tokens": 10850,
+        "seconds": 86.6,
+        "cost_usd": 0.16545,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/067.png",
+        "black": "frames/black/067.png"
+      }
+    },
+    {
+      "ply": 68,
+      "move_number": 34,
+      "color": "black",
+      "san": "Qa4",
+      "uci": "b5a4",
+      "fen": "2r3k1/5ppp/1RPb4/8/q7/4B1P1/5P1P/3R2K1 w - - 2 35",
+      "comment": "The queen sidesteps the rook and increases pressure on White\u2019s dangerous c-pawn.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 768,
+        "output_tokens": 12432,
+        "seconds": 253.2,
+        "cost_usd": 0.15072,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/068.png",
+        "black": "frames/black/068.png"
+      }
+    },
+    {
+      "ply": 69,
+      "move_number": 35,
+      "color": "white",
+      "san": "Rxd6",
+      "uci": "d1d6",
+      "fen": "2r3k1/5ppp/1RPR4/8/q7/4B1P1/5P1P/6K1 b - - 0 35",
+      "comment": "Captures the undefended bishop while saving the rook and keeping strong back-rank threats.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 903,
+        "output_tokens": 1437,
+        "seconds": 13.7,
+        "cost_usd": 0.02426,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/069.png",
+        "black": "frames/black/069.png"
       }
     }
   ],

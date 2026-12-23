@@ -25,14 +25,14 @@
       ]
     }
   },
-  "status": "in_progress",
-  "result": "*",
-  "termination": "In progress",
+  "status": "finished",
+  "result": "1-0",
+  "termination": "Checkmate",
   "started": "2026-12-22T23:39:19",
-  "ended": null,
+  "ended": "2026-12-23T00:22:43",
   "cost_usd": {
-    "white": 0.2517,
-    "black": 0.3685
+    "white": 0.4331,
+    "black": 0.9073
   },
   "resumes": [
     {
@@ -1177,10 +1177,640 @@
         "white": "frames/white/047.png",
         "black": "frames/black/047.png"
       }
+    },
+    {
+      "ply": 48,
+      "move_number": 24,
+      "color": "black",
+      "san": "Rd2",
+      "uci": "d8d2",
+      "fen": "8/6kp/p3p3/1p3p2/4pp2/8/PPPrB1PP/2K4R w - - 2 25",
+      "comment": "The rook attacks the bishop and drives it from its ideal blockade square.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 620,
+        "output_tokens": 5193,
+        "seconds": 119.8,
+        "cost_usd": 0.06356,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/048.png",
+        "black": "frames/black/048.png"
+      }
+    },
+    {
+      "ply": 49,
+      "move_number": 25,
+      "color": "white",
+      "san": "Kxd2",
+      "uci": "c1d2",
+      "fen": "8/6kp/p3p3/1p3p2/4pp2/8/PPPKB1PP/7R b - - 0 25",
+      "comment": "The rook on d2 is undefended, so the king simply captures it.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 981,
+        "output_tokens": 203,
+        "seconds": 2.5,
+        "cost_usd": 0.00798,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/049.png",
+        "black": "frames/black/049.png"
+      }
+    },
+    {
+      "ply": 50,
+      "move_number": 25,
+      "color": "black",
+      "san": "e3+",
+      "uci": "e4e3",
+      "fen": "8/6kp/p3p3/1p3p2/5p2/4p3/PPPKB1PP/7R w - - 0 26",
+      "comment": "The protected passed pawn advances with check, driving the king back.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 579,
+        "output_tokens": 257,
+        "seconds": 6.3,
+        "cost_usd": 0.00424,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/050.png",
+        "black": "frames/black/050.png"
+      }
+    },
+    {
+      "ply": 51,
+      "move_number": 26,
+      "color": "white",
+      "san": "Kd3",
+      "uci": "d2d3",
+      "fen": "8/6kp/p3p3/1p3p2/5p2/3Kp3/PPP1B1PP/7R b - - 1 26",
+      "comment": "The king blockades Black's passed pawns; White's extra rook should decide.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 916,
+        "output_tokens": 312,
+        "seconds": 4.3,
+        "cost_usd": 0.0099,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/051.png",
+        "black": "frames/black/051.png"
+      }
+    },
+    {
+      "ply": 52,
+      "move_number": 26,
+      "color": "black",
+      "san": "e5",
+      "uci": "e6e5",
+      "fen": "8/6kp/p7/1p2pp2/5p2/3Kp3/PPP1B1PP/7R w - - 0 27",
+      "comment": "Strengthens the central pawn chain and restricts the white king\u2019s escape squares.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 588,
+        "output_tokens": 3711,
+        "seconds": 80.7,
+        "cost_usd": 0.04571,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/052.png",
+        "black": "frames/black/052.png"
+      }
+    },
+    {
+      "ply": 53,
+      "move_number": 27,
+      "color": "white",
+      "san": "Re1",
+      "uci": "h1e1",
+      "fen": "8/6kp/p7/1p2pp2/5p2/3Kp3/PPP1B1PP/4R3 b - - 1 27",
+      "comment": "Blockading the dangerous e-pawns with the rook before going after them.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 997,
+        "output_tokens": 860,
+        "seconds": 9.9,
+        "cost_usd": 0.02119,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/053.png",
+        "black": "frames/black/053.png"
+      }
+    },
+    {
+      "ply": 54,
+      "move_number": 27,
+      "color": "black",
+      "san": "e4+",
+      "uci": "e5e4",
+      "fen": "8/6kp/p7/1p3p2/4pp2/3Kp3/PPP1B1PP/4R3 w - - 0 28",
+      "comment": "The check creates a protected ...f3 breakthrough and traps the bishop.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 593,
+        "output_tokens": 4529,
+        "seconds": 111.6,
+        "cost_usd": 0.05553,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/054.png",
+        "black": "frames/black/054.png"
+      }
+    },
+    {
+      "ply": 55,
+      "move_number": 28,
+      "color": "white",
+      "san": "Kd4",
+      "uci": "d3d4",
+      "fen": "8/6kp/p7/1p3p2/3Kpp2/4p3/PPP1B1PP/4R3 b - - 1 28",
+      "comment": "Centralizing the king to blockade Black's advanced central pawns.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 925,
+        "output_tokens": 404,
+        "seconds": 5.1,
+        "cost_usd": 0.01178,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/055.png",
+        "black": "frames/black/055.png"
+      }
+    },
+    {
+      "ply": 56,
+      "move_number": 28,
+      "color": "black",
+      "san": "Kf6",
+      "uci": "g7f6",
+      "fen": "8/7p/p4k2/1p3p2/3Kpp2/4p3/PPP1B1PP/4R3 w - - 2 29",
+      "comment": "The king centralizes to support the advanced pawns and increase their pressure.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 599,
+        "output_tokens": 8768,
+        "seconds": 179.0,
+        "cost_usd": 0.10641,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/056.png",
+        "black": "frames/black/056.png"
+      }
+    },
+    {
+      "ply": 57,
+      "move_number": 29,
+      "color": "white",
+      "san": "Rf1",
+      "uci": "e1f1",
+      "fen": "8/7p/p4k2/1p3p2/3Kpp2/4p3/PPP1B1PP/5R2 b - - 3 29",
+      "comment": "The rook targets the loose f4 pawn and stops Black's pawn advances.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1050,
+        "output_tokens": 1481,
+        "seconds": 17.0,
+        "cost_usd": 0.03382,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/057.png",
+        "black": "frames/black/057.png"
+      }
+    },
+    {
+      "ply": 58,
+      "move_number": 29,
+      "color": "black",
+      "san": "h5",
+      "uci": "h7h5",
+      "fen": "8/8/p4k2/1p3p1p/3Kpp2/4p3/PPP1B1PP/5R2 w - - 0 30",
+      "comment": "Black gains kingside space and prepares to create a dangerous outside passed pawn.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 605,
+        "output_tokens": 8062,
+        "seconds": 154.1,
+        "cost_usd": 0.09795,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/058.png",
+        "black": "frames/black/058.png"
+      }
+    },
+    {
+      "ply": 59,
+      "move_number": 30,
+      "color": "white",
+      "san": "Rxf4",
+      "uci": "f1f4",
+      "fen": "8/8/p4k2/1p3p1p/3KpR2/4p3/PPP1B1PP/8 b - - 0 30",
+      "comment": "Grabbing the undefended f4 pawn, dismantling Black's pawn mass while keeping control.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1071,
+        "output_tokens": 437,
+        "seconds": 4.9,
+        "cost_usd": 0.01302,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/059.png",
+        "black": "frames/black/059.png"
+      }
+    },
+    {
+      "ply": 60,
+      "move_number": 30,
+      "color": "black",
+      "san": "Kg5",
+      "uci": "f6g5",
+      "fen": "8/8/p7/1p3pkp/3KpR2/4p3/PPP1B1PP/8 w - - 1 31",
+      "comment": "The king attacks the rook, forcing it away so the f-pawn can support e3.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 606,
+        "output_tokens": 1659,
+        "seconds": 33.4,
+        "cost_usd": 0.02112,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/060.png",
+        "black": "frames/black/060.png"
+      }
+    },
+    {
+      "ply": 61,
+      "move_number": 31,
+      "color": "white",
+      "san": "Kxe3",
+      "uci": "d4e3",
+      "fen": "8/8/p7/1p3pkp/4pR2/4K3/PPP1B1PP/8 b - - 0 31",
+      "comment": "Grabbing the e3 pawn while defending the attacked rook on f4.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1085,
+        "output_tokens": 333,
+        "seconds": 4.4,
+        "cost_usd": 0.011,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/061.png",
+        "black": "frames/black/061.png"
+      }
+    },
+    {
+      "ply": 62,
+      "move_number": 31,
+      "color": "black",
+      "san": "h4",
+      "uci": "h5h4",
+      "fen": "8/8/p7/1p3pk1/4pR1p/4K3/PPP1B1PP/8 w - - 0 32",
+      "comment": "Advance the h-pawn to prevent a bishop sacrifice that would strip both kingside pawns.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 601,
+        "output_tokens": 4350,
+        "seconds": 85.9,
+        "cost_usd": 0.0534,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/062.png",
+        "black": "frames/black/062.png"
+      }
+    },
+    {
+      "ply": 63,
+      "move_number": 32,
+      "color": "white",
+      "san": "Rf1",
+      "uci": "f4f1",
+      "fen": "8/8/p7/1p3pk1/4p2p/4K3/PPP1B1PP/5R2 b - - 1 32",
+      "comment": "Retreating the attacked rook to safety while keeping pressure on f5.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1081,
+        "output_tokens": 309,
+        "seconds": 4.1,
+        "cost_usd": 0.0105,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/063.png",
+        "black": "frames/black/063.png"
+      }
+    },
+    {
+      "ply": 64,
+      "move_number": 32,
+      "color": "black",
+      "san": "f4+",
+      "uci": "f5f4",
+      "fen": "8/8/p7/1p4k1/4pp1p/4K3/PPP1B1PP/5R2 w - - 0 33",
+      "comment": "The protected passed pawn checks and drives the king from key central squares.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 614,
+        "output_tokens": 1326,
+        "seconds": 29.5,
+        "cost_usd": 0.01714,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/064.png",
+        "black": "frames/black/064.png"
+      }
+    },
+    {
+      "ply": 65,
+      "move_number": 33,
+      "color": "white",
+      "san": "Kxe4",
+      "uci": "e3e4",
+      "fen": "8/8/p7/1p4k1/4Kp1p/8/PPP1B1PP/5R2 b - - 0 33",
+      "comment": "King grabs the loose e4 pawn, centralizing and pressuring f4.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 997,
+        "output_tokens": 234,
+        "seconds": 3.2,
+        "cost_usd": 0.00867,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/065.png",
+        "black": "frames/black/065.png"
+      }
+    },
+    {
+      "ply": 66,
+      "move_number": 33,
+      "color": "black",
+      "san": "b4",
+      "uci": "b5b4",
+      "fen": "8/8/p7/6k1/1p2Kp1p/8/PPP1B1PP/5R2 w - - 0 34",
+      "comment": "Advance the queenside pawn to create counterplay before White consolidates.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 622,
+        "output_tokens": 2476,
+        "seconds": 51.5,
+        "cost_usd": 0.03096,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/066.png",
+        "black": "frames/black/066.png"
+      }
+    },
+    {
+      "ply": 67,
+      "move_number": 34,
+      "color": "white",
+      "san": "Rxf4",
+      "uci": "f1f4",
+      "fen": "8/8/p7/6k1/1p2KR1p/8/PPP1B1PP/8 b - - 0 34",
+      "comment": "Grabbing another pawn safely, protected by the king, heading for an easy win.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1121,
+        "output_tokens": 197,
+        "seconds": 2.8,
+        "cost_usd": 0.00842,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/067.png",
+        "black": "frames/black/067.png"
+      }
+    },
+    {
+      "ply": 68,
+      "move_number": 34,
+      "color": "black",
+      "san": "a5",
+      "uci": "a6a5",
+      "fen": "8/8/8/p5k1/1p2KR1p/8/PPP1B1PP/8 w - - 0 35",
+      "comment": "Keeps the king defending h4 while advancing the queenside passer.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 620,
+        "output_tokens": 1303,
+        "seconds": 25.9,
+        "cost_usd": 0.01688,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/068.png",
+        "black": "frames/black/068.png"
+      }
+    },
+    {
+      "ply": 69,
+      "move_number": 35,
+      "color": "white",
+      "san": "Rg4+",
+      "uci": "f4g4",
+      "fen": "8/8/8/p5k1/1p2K1Rp/8/PPP1B1PP/8 b - - 1 35",
+      "comment": "Check drives the king back, preparing to win the h-pawn and convert.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1136,
+        "output_tokens": 432,
+        "seconds": 5.7,
+        "cost_usd": 0.01318,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/069.png",
+        "black": "frames/black/069.png"
+      }
+    },
+    {
+      "ply": 70,
+      "move_number": 35,
+      "color": "black",
+      "san": "Kh5",
+      "uci": "g5h5",
+      "fen": "8/8/8/p6k/1p2K1Rp/8/PPP1B1PP/8 w - - 2 36",
+      "comment": "The king shelters the advanced h-pawn and prevents an immediate rook capture.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 623,
+        "output_tokens": 609,
+        "seconds": 13.0,
+        "cost_usd": 0.00855,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/070.png",
+        "black": "frames/black/070.png"
+      }
+    },
+    {
+      "ply": 71,
+      "move_number": 36,
+      "color": "white",
+      "san": "Kf5",
+      "uci": "e4f5",
+      "fen": "8/8/8/p4K1k/1p4Rp/8/PPP1B1PP/8 b - - 3 36",
+      "comment": "Boxing in Black's king, threatening Rxh4 mate.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1141,
+        "output_tokens": 796,
+        "seconds": 9.6,
+        "cost_usd": 0.02048,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/071.png",
+        "black": "frames/black/071.png"
+      }
+    },
+    {
+      "ply": 72,
+      "move_number": 36,
+      "color": "black",
+      "san": "a4",
+      "uci": "a5a4",
+      "fen": "8/8/8/5K1k/pp4Rp/8/PPP1B1PP/8 w - - 0 37",
+      "comment": "Advance the queenside passer while keeping the h-pawn shielded by the king.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 634,
+        "output_tokens": 1336,
+        "seconds": 30.9,
+        "cost_usd": 0.0173,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/072.png",
+        "black": "frames/black/072.png"
+      }
+    },
+    {
+      "ply": 73,
+      "move_number": 37,
+      "color": "white",
+      "san": "Rg6#",
+      "uci": "g4g6",
+      "fen": "8/8/6R1/5K1k/pp5p/8/PPP1B1PP/8 b - - 1 37",
+      "comment": "Discovered check from the bishop; the rook and king seal every escape square.",
+      "meta": {
+        "agent": "Claude Opus 5.5",
+        "model": "claude-opus-5-5",
+        "input_tokens": 1156,
+        "output_tokens": 342,
+        "seconds": 4.7,
+        "cost_usd": 0.01146,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "claude-opus-5-5"
+      },
+      "frames": {
+        "white": "frames/white/073.png",
+        "black": "frames/black/073.png"
+      }
     }
   ],
   "pgn": "game.pgn",
   "viewer": "index.html",
-  "gif": null,
-  "mp4": null
+  "gif": {
+    "white": "game_white.gif",
+    "black": "game_black.gif"
+  },
+  "mp4": {
+    "white": "game_white.mp4",
+    "black": "game_black.mp4"
+  }
 }

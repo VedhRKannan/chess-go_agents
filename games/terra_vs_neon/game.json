@@ -25,14 +25,14 @@
       ]
     }
   },
-  "status": "in_progress",
-  "result": "*",
-  "termination": "In progress",
+  "status": "finished",
+  "result": "0-1",
+  "termination": "Checkmate",
   "started": "2026-12-22T23:54:59",
-  "ended": null,
+  "ended": "2026-12-23T00:23:01",
   "cost_usd": {
-    "white": 0.1633,
-    "black": 0.6924
+    "white": 0.4043,
+    "black": 1.8627
   },
   "perspectives": [
     "white",
@@ -906,10 +906,400 @@
         "white": "frames/white/036.png",
         "black": "frames/black/036.png"
       }
+    },
+    {
+      "ply": 37,
+      "move_number": 19,
+      "color": "white",
+      "san": "cxb3",
+      "uci": "c2b3",
+      "fen": "r3nrk1/4bppp/3pb1P1/q1n1p2P/p3P3/1P2BP2/PP1QN3/1KNR1B1R b - - 0 19",
+      "comment": "Eliminate the dangerous passed pawn and open c3 for the knight.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 621,
+        "output_tokens": 5409,
+        "seconds": 114.8,
+        "cost_usd": 0.06615,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/037.png",
+        "black": "frames/black/037.png"
+      }
+    },
+    {
+      "ply": 38,
+      "move_number": 19,
+      "color": "black",
+      "san": "axb3",
+      "uci": "a4b3",
+      "fen": "r3nrk1/4bppp/3pb1P1/q1n1p2P/4P3/1p2BP2/PP1QN3/1KNR1B1R w - - 0 20",
+      "comment": "Opens the a-file and threatens bxa2+ to tear open White's king shelter.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 817,
+        "output_tokens": 22771,
+        "seconds": 173.8,
+        "cost_usd": 0.34402,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/038.png",
+        "black": "frames/black/038.png"
+      }
+    },
+    {
+      "ply": 39,
+      "move_number": 20,
+      "color": "white",
+      "san": "gxf7+",
+      "uci": "g6f7",
+      "fen": "r3nrk1/4bPpp/3pb3/q1n1p2P/4P3/1p2BP2/PP1QN3/1KNR1B1R b - - 0 20",
+      "comment": "The pawn sacrifice forces open lines against Black\u2019s king before the queenside attack arrives.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 628,
+        "output_tokens": 6841,
+        "seconds": 146.8,
+        "cost_usd": 0.08335,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/039.png",
+        "black": "frames/black/039.png"
+      }
+    },
+    {
+      "ply": 40,
+      "move_number": 20,
+      "color": "black",
+      "san": "Rxf7",
+      "uci": "f8f7",
+      "fen": "r3n1k1/4brpp/3pb3/q1n1p2P/4P3/1p2BP2/PP1QN3/1KNR1B1R w - - 0 21",
+      "comment": "Activating the rook on the f-file while immediately targeting White's undefended f3 pawn.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 707,
+        "output_tokens": 12032,
+        "seconds": 92.0,
+        "cost_usd": 0.1826,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/040.png",
+        "black": "frames/black/040.png"
+      }
+    },
+    {
+      "ply": 41,
+      "move_number": 21,
+      "color": "white",
+      "san": "axb3",
+      "uci": "a2b3",
+      "fen": "r3n1k1/4brpp/3pb3/q1n1p2P/4P3/1P2BP2/1P1QN3/1KNR1B1R b - - 0 21",
+      "comment": "White eliminates the dangerous passed pawn and secures the king before continuing the attack.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 628,
+        "output_tokens": 4020,
+        "seconds": 78.2,
+        "cost_usd": 0.0495,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/041.png",
+        "black": "frames/black/041.png"
+      }
+    },
+    {
+      "ply": 42,
+      "move_number": 21,
+      "color": "black",
+      "san": "Qa1+",
+      "uci": "a5a1",
+      "fen": "r3n1k1/4brpp/3pb3/2n1p2P/4P3/1P2BP2/1P1QN3/qKNR1B1R w - - 1 22",
+      "comment": "Invading the back rank to force White's king onto the exposed c2 square.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 857,
+        "output_tokens": 1880,
+        "seconds": 16.3,
+        "cost_usd": 0.03077,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/042.png",
+        "black": "frames/black/042.png"
+      }
+    },
+    {
+      "ply": 43,
+      "move_number": 22,
+      "color": "white",
+      "san": "Kc2",
+      "uci": "b1c2",
+      "fen": "r3n1k1/4brpp/3pb3/2n1p2P/4P3/1P2BP2/1PKQN3/q1NR1B1R b - - 2 22",
+      "comment": "The king steps away from the back-rank check and seeks safety.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 516,
+        "output_tokens": 46,
+        "seconds": 1.5,
+        "cost_usd": 0.00158,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/043.png",
+        "black": "frames/black/043.png"
+      }
+    },
+    {
+      "ply": 44,
+      "move_number": 22,
+      "color": "black",
+      "san": "Nxb3",
+      "uci": "c5b3",
+      "fen": "r3n1k1/4brpp/3pb3/4p2P/4P3/1n2BP2/1PKQN3/q1NR1B1R w - - 0 23",
+      "comment": "Shatters White's queenside pawn shelter and sets up devastating pins along the c-file.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 864,
+        "output_tokens": 21717,
+        "seconds": 166.0,
+        "cost_usd": 0.32835,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/044.png",
+        "black": "frames/black/044.png"
+      }
+    },
+    {
+      "ply": 45,
+      "move_number": 23,
+      "color": "white",
+      "san": "Nxb3",
+      "uci": "c1b3",
+      "fen": "r3n1k1/4brpp/3pb3/4p2P/4P3/1N2BP2/1PKQN3/q2R1B1R b - - 0 23",
+      "comment": "White removes the advanced knight and neutralizes Black's immediate tactical pressure.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 642,
+        "output_tokens": 1253,
+        "seconds": 26.0,
+        "cost_usd": 0.01632,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/045.png",
+        "black": "frames/black/045.png"
+      }
+    },
+    {
+      "ply": 46,
+      "move_number": 23,
+      "color": "black",
+      "san": "Bxb3+",
+      "uci": "e6b3",
+      "fen": "r3n1k1/4brpp/3p4/4p2P/4P3/1b2BP2/1PKQN3/q2R1B1R w - - 0 24",
+      "comment": "Recapturing with check to drag the White king out or win the d1 rook.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 852,
+        "output_tokens": 4920,
+        "seconds": 68.4,
+        "cost_usd": 0.07636,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/046.png",
+        "black": "frames/black/046.png"
+      }
+    },
+    {
+      "ply": 47,
+      "move_number": 24,
+      "color": "white",
+      "san": "Kxb3",
+      "uci": "c2b3",
+      "fen": "r3n1k1/4brpp/3p4/4p2P/4P3/1K2BP2/1P1QN3/q2R1B1R b - - 0 24",
+      "comment": "The king captures the loose bishop, eliminating Black's dangerous attacking piece.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 540,
+        "output_tokens": 220,
+        "seconds": 5.2,
+        "cost_usd": 0.00372,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/047.png",
+        "black": "frames/black/047.png"
+      }
+    },
+    {
+      "ply": 48,
+      "move_number": 24,
+      "color": "black",
+      "san": "Qa4+",
+      "uci": "a1a4",
+      "fen": "r3n1k1/4brpp/3p4/4p2P/q3P3/1K2BP2/1P1QN3/3R1B1R w - - 1 25",
+      "comment": "Forces the White king to c3, setting up a devastating rook check on c8.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 838,
+        "output_tokens": 8394,
+        "seconds": 65.0,
+        "cost_usd": 0.12842,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/048.png",
+        "black": "frames/black/048.png"
+      }
+    },
+    {
+      "ply": 49,
+      "move_number": 25,
+      "color": "white",
+      "san": "Kc3",
+      "uci": "b3c3",
+      "fen": "r3n1k1/4brpp/3p4/4p2P/q3P3/2K1BP2/1P1QN3/3R1B1R b - - 2 25",
+      "comment": "The king escapes the check while staying near the center.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 542,
+        "output_tokens": 46,
+        "seconds": 1.2,
+        "cost_usd": 0.00164,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/049.png",
+        "black": "frames/black/049.png"
+      }
+    },
+    {
+      "ply": 50,
+      "move_number": 25,
+      "color": "black",
+      "san": "Rc8+",
+      "uci": "a8c8",
+      "fen": "2r1n1k1/4brpp/3p4/4p2P/q3P3/2K1BP2/1P1QN3/3R1B1R w - - 3 26",
+      "comment": "Brings the rook with check, forcing Bc5 or checkmate after Kd3 Qc4#.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 856,
+        "output_tokens": 4454,
+        "seconds": 35.5,
+        "cost_usd": 0.06938,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/050.png",
+        "black": "frames/black/050.png"
+      }
+    },
+    {
+      "ply": 51,
+      "move_number": 26,
+      "color": "white",
+      "san": "Kd3",
+      "uci": "c3d3",
+      "fen": "2r1n1k1/4brpp/3p4/4p2P/q3P3/3KBP2/1P1QN3/3R1B1R b - - 4 26",
+      "comment": "The king steps off the c-file and keeps White\u2019s extra bishop intact.",
+      "meta": {
+        "agent": "GPT-5.6 Terra",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 557,
+        "output_tokens": 1467,
+        "seconds": 29.5,
+        "cost_usd": 0.01872,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gpt-5.6-terra"
+      },
+      "frames": {
+        "white": "frames/white/051.png",
+        "black": "frames/black/051.png"
+      }
+    },
+    {
+      "ply": 52,
+      "move_number": 26,
+      "color": "black",
+      "san": "Qc4#",
+      "uci": "a4c4",
+      "fen": "2r1n1k1/4brpp/3p4/4p2P/2q1P3/3KBP2/1P1QN3/3R1B1R w - - 5 27",
+      "comment": "Checkmate! The queen delivers the final blow with support from the rook on c8.",
+      "meta": {
+        "agent": "Gemini 4 Neon",
+        "model": "gemini-4-neon",
+        "input_tokens": 881,
+        "output_tokens": 515,
+        "seconds": 6.7,
+        "cost_usd": 0.01037,
+        "attempts": 1,
+        "rejected": [],
+        "served_by": "gemini-4-neon"
+      },
+      "frames": {
+        "white": "frames/white/052.png",
+        "black": "frames/black/052.png"
+      }
     }
   ],
   "pgn": "game.pgn",
   "viewer": "index.html",
-  "gif": null,
-  "mp4": null
+  "gif": {
+    "white": "game_white.gif",
+    "black": "game_black.gif"
+  },
+  "mp4": {
+    "white": "game_white.mp4",
+    "black": "game_black.mp4"
+  }
 }

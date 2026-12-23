@@ -32,6 +32,7 @@ __SHARED__
   .res { margin-top:8px; padding-top:12px; border-top:1px solid var(--line); }
   .res .verdict { margin:0 0 4px; }
   .small { color:var(--muted); font:400 12px/16px var(--mono); }
+  .verdict .live { color:var(--accent); }
   .empty { color:var(--muted); }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
@@ -101,7 +102,10 @@ def _card(gdir, m):
                     f'<span class="name">{e(m[col])}<span class="model">{sub}</span></span>'
                     f'<span class="pts">{pts[col]}</span></div>')
 
-    if winner:
+    if status == "in_progress":
+        res = ('<p class="verdict"><span class="live">In progress</span></p>'
+               '<div class="small">Refresh for new moves</div>')
+    elif winner:
         res = (f'<p class="verdict">{pts["white"]}\u2013{pts["black"]} \u00B7 '
                f'<span class="win-name">{e(m[winner])}</span> wins</p>'
                f'<div class="small">{e(m["termination"])}</div>')
@@ -117,7 +121,7 @@ def _card(gdir, m):
 
 
 def build_index(out_root="games", only=None):
-    """Index of finished games. `only` limits it to the named game folders (e.g. those committed for Pages)."""
+    """Index of finished and running games (aborted ones are left off). `only` limits it to the named game folders (e.g. those committed for Pages)."""
     root = Path(out_root)
     games = []
     for f in root.glob("*/game.json"):
@@ -129,7 +133,7 @@ def build_index(out_root="games", only=None):
             m = json.loads(f.read_text())
         except (json.JSONDecodeError, OSError):
             continue
-        if m.get("status", "finished") == "finished":      # running and aborted games stay off the index
+        if m.get("status", "finished") in ("finished", "in_progress"):      # aborted games stay off the index
             games.append((f.parent.name, m))
     games.sort(key=lambda g: g[1].get("started") or "", reverse=True)
     cards = "\n".join(_card(d, m) for d, m in games) or '    <p class="empty">No games yet.</p>'
